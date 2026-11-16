@@ -40,7 +40,6 @@ const popularServiceLinks: Array<{ label: string; href: string }> = [
   { label: "Web Developer UAE", href: "/web-developer-uae" },
   { label: "Web Developer London", href: "/web-developer-london" },
   { label: "Laravel Developer UK", href: "/laravel-developer-uk" },
-  { label: "Web Developer Toronto", href: "/web-developer-toronto" },
   { label: "Web Developer Canada", href: "/web-developer-canada" }
 ];
 

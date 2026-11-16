@@ -87,6 +87,16 @@ ServerSignature Off
 
   # Consolidate thin Dubai neighborhood pages into the main Dubai page (301)
   RewriteRule ^web-developer-(al-furjan|jlt|marina|deira|business-bay|downtown-dubai|al-rashidiya)(/(index\.html)?)?$ /web-developer-dubai/ [R=301,L,NC]
+  # Withdrawn 2026-11-16. These 51 service+city pages were already noindex and out
+  # of the sitemap, but they still answered 200, so any crawler that ignores noindex
+  # (the AdSense one does) kept finding near-identical "developer in <city>" pages.
+  # Each now redirects to the one page that covers its market. The slugs are listed
+  # in full, not pattern-matched, so no indexed page can be caught by accident.
+  # Same list as deindexedSlugs in lib/seo.ts.
+  RewriteRule ^(web-developer-sharjah|web-developer-ras-al-khaimah|web-developer-ajman|web-developer-umm-al-quwain|web-developer-abu-dhabi|web-developer-fujairah)(/(index\.html)?)?$ /web-developer-uae/ [R=301,L,NC]
+  RewriteRule ^(fullstack-developer-australia|laravel-developer-australia|nextjs-developer-australia|php-developer-australia|react-developer-australia|shopify-developer-australia|web-developer-adelaide|web-developer-australia|web-developer-brisbane|web-developer-melbourne|web-developer-perth|web-developer-sydney|wordpress-developer-australia)(/(index\.html)?)?$ /blog/web-developer-australia-cities-guide/ [R=301,L,NC]
+  RewriteRule ^(fullstack-developer-canada|laravel-developer-canada|laravel-developer-toronto|nextjs-developer-canada|php-developer-canada|react-developer-canada|shopify-developer-canada|shopify-developer-toronto|web-developer-calgary|web-developer-edmonton|web-developer-montreal|web-developer-ottawa|web-developer-toronto|web-developer-vancouver|wordpress-developer-canada)(/(index\.html)?)?$ /blog/web-developer-canada-cities-guide/ [R=301,L,NC]
+  RewriteRule ^(fullstack-developer-london|laravel-developer-london|nextjs-developer-uk|php-developer-uk|react-developer-uk|shopify-developer-london|shopify-developer-uk|web-developer-birmingham|web-developer-bristol|web-developer-edinburgh|web-developer-glasgow|web-developer-leeds|web-developer-manchester|web-developer-sheffield|web-developer-uk|wordpress-developer-london|wordpress-developer-uk)(/(index\.html)?)?$ /blog/web-developer-uk-cities-guide/ [R=301,L,NC]
   RewriteRule ^(category|tag|author)(/.*)?$ - [G,L,NC]
 </IfModule>
 

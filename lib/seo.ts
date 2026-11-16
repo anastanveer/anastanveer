@@ -376,9 +376,9 @@ export function pageMetadata({
           return { "en-GB": url, "en-AE": absoluteUrl("/"), "en-US": url, "x-default": absoluteUrl("/") };
         }
         if (isCA) {
-          return { "en-CA": url, "en-GB": absoluteUrl("/web-developer-uk"), "en-AE": absoluteUrl("/"), "x-default": absoluteUrl("/") };
+          return { "en-CA": url, "en-GB": absoluteUrl("/web-developer-london"), "en-AE": absoluteUrl("/"), "x-default": absoluteUrl("/") };
         }
-        return { "en-AE": url, "en-US": url, "en-GB": absoluteUrl("/web-developer-uk"), "en-CA": absoluteUrl("/web-developer-canada"), "ar-AE": absoluteUrl("/ar"), "x-default": url };
+        return { "en-AE": url, "en-US": url, "en-GB": absoluteUrl("/web-developer-london"), "en-CA": absoluteUrl("/web-developer-canada"), "ar-AE": absoluteUrl("/ar"), "x-default": url };
       })()
     },
     robots: {
