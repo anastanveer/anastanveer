@@ -198,6 +198,12 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
               {page.heroCta.label}<ArrowRight size={16} />
             </Link>
           )}
+          {page.quickAnswer && (
+            <section aria-label="Quick answer" className="mt-8 rounded-2xl border border-cyan/20 bg-cyan/5 p-6 light:border-blue-200 light:bg-blue-50">
+              <h2 className="font-display text-xl font-semibold text-white light:text-slate-950">{page.quickAnswer.question}</h2>
+              <p className="mt-3 max-w-4xl text-base leading-8 text-silver/80 light:text-slate-700">{page.quickAnswer.answer}</p>
+            </section>
+          )}
 
           {/* Tech stack strip */}
           {stackIcons.length > 0 && (
@@ -219,7 +225,7 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
 
       <section className="section-pad pt-0">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 lg:grid-cols-[0.78fr_0.22fr]">
-          <article className="space-y-6">
+          <article className="min-w-0 space-y-6">
 
             {/* Service overview */}
             <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] p-6 shadow-[0_4px_40px_rgba(0,0,0,0.18)] light:border-slate-200 light:bg-white md:p-8">
@@ -233,6 +239,27 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
                 </div>
               </div>
             </div>
+
+            {page.decisionGuide && (
+              <section className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 light:border-slate-200 light:bg-white md:p-8">
+                <h2 className="font-display text-2xl font-semibold text-white light:text-slate-950">Configure, integrate or build: compare the options</h2>
+                <div className="mt-5 overflow-x-auto">
+                  <table className="w-full min-w-[600px] text-left text-sm leading-7 text-silver/80 light:text-slate-700">
+                    <caption className="sr-only">Compare configuration, integration and custom software development</caption>
+                    <thead><tr className="border-b border-white/15 light:border-slate-200">
+                      <th scope="col" className="p-3">Business need</th><th scope="col" className="p-3">Approach to assess</th><th scope="col" className="p-3">Related service</th>
+                    </tr></thead>
+                    <tbody>{page.decisionGuide.map((row) => (
+                      <tr key={row.need} className="border-b border-white/10 align-top light:border-slate-100">
+                        <th scope="row" className="p-3 font-medium">{row.need}</th>
+                        <td className="p-3">{row.approach}</td>
+                        <td className="p-3"><Link href={row.href} className="text-cyan underline underline-offset-4 light:text-blue-700">{row.label}</Link></td>
+                      </tr>
+                    ))}</tbody>
+                  </table>
+                </div>
+              </section>
+            )}
 
             {/* Problems + Features — 2 col */}
             <div className="grid gap-5 md:grid-cols-2">

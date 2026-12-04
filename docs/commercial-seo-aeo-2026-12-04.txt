@@ -1,0 +1,51 @@
+COMMERCIAL SOFTWARE SEO AND ANSWER-READY CONTENT
+4 December 2026
+Baseline: 150c8bf981bc85c55877ed423b1a69784bbbe206
+
+OBJECTIVE
+Cover broader software-buying intent as well as specialist problem queries. Explain the actual provider, scope and implementation evidence. This release does not claim an agency award, additional offices, a large development team or a top search ranking.
+
+PRIMARY COMMERCIAL CLUSTERS
+Custom software development / business software development / web application development services:
+  /custom-software-development/ is the main service hub.
+Custom software development Dubai / software development services UAE:
+  /web-developer-uae/ explains UAE engagement and links to the shared service hub.
+Custom software development UK / remote application development UK:
+  /web-developer-london/ explains UK engagement and links to the shared service hub.
+Custom software development Canada / Canadian business software development:
+  /web-developer-canada/ explains Canadian engagement and links to the shared service hub.
+ERP / CRM / dashboard / API integration requirements:
+  Existing specialist pages remain the implementation destinations and link to the hub.
+Software development company / choosing a software agency:
+  A genuine buyer FAQ compares working examples, scope, implementation ownership, recurring costs, support and failure handling. It does not falsely label the personal portfolio a large agency or claim a ranking.
+
+EVIDENCE CLASSIFICATION
+Live search-result research showed commercial software and AI automation providers explaining custom applications, workflows, integrations and discovery. This helps identify buyer expectations and competing offer types. It does not establish monthly search volume or this site's ranking for those terms. Exact UAE/UK/Canada volume and keyword-difficulty data remain unverified; the document deliberately does not invent them.
+The dated Search Console country/query observations are in the preceding international strategy document. Repeated releases on the same day do not create new ranking evidence; Google must recrawl and performance must be measured over a meaningful period.
+
+WHAT WAS IMPLEMENTED
+- A substantive custom-software service hub: direct definition, build/configure/integrate comparison table, requirements, delivery, operational costs, project links and genuine purchasing FAQs.
+- Visible concise answer blocks on seven pages: software hub, website repair, assistant integration, UAE automation and three market hubs.
+- Explicit truthful provider and service-area data; existing matching Service, FAQ and breadcrumb schema preserved.
+- Homepage commercial positioning and direct hub discovery; links from relevant specialist and country pages.
+- One new canonical sitemap entry and real revision dates, without creating duplicate city pages or reactivating retired routes.
+- Repeatable export checks for answer visibility, country service areas, sitemap membership and hub discovery, in addition to the existing metadata/link/schema checks.
+
+AEO APPROACH
+Useful answers are normal visible HTML, with specific questions and concise answers, supporting detail, project evidence and a comparison aid. No invented AI citation markup, hidden answer content, llms.txt ranking claim or guarantee of FAQ rich results.
+Google says existing SEO fundamentals apply to AI features and no special schema is required:
+https://developers.google.com/search/docs/appearance/ai-features
+https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+https://developers.google.com/search/docs/essentials/spam-policies
+
+AUTHORING BRIEF USED
+For a business owner comparing software providers, explain what custom development is, when an existing product is preferable, how to scope a first release, how to assess relevant work, which ownership/support questions to ask and what to send for a quote. Use only demonstrated capabilities and clearly identified proposed AI workflows. Map each commercial phrase to one intended destination; use country hubs to explain engagement, not to duplicate the same service page. Answer the question first and keep implementation detail only where it helps a buying decision. Do not invent search volumes, project outcomes, local offices or superiority claims.
+
+MEASUREMENT AND AUTHORITY LIMITS
+Measure main-host organic buyer queries by country and page, received enquiries and qualified opportunities. A contact click is not a qualified lead. Directory rankings, independent recommendations, authentic reviews and earned third-party references are external evidence; they cannot be manufactured by changing metadata or calling the business number one. No external messages, review requests, paid listings or link purchases were sent or commissioned by this release.
+
+VALIDATION / ROLLBACK
+Run npm run typecheck, npm run build and python3 scripts/verify-seo-export.py. Review the comparison table on mobile and confirm the enquiry route. Verify deployed HTTP/canonical/indexing behavior before requesting indexing. Roll back with git revert <release-commit> and deploy the revert.
+
+LOCAL VALIDATION RESULTS
+TypeScript and final production build passed. Export validation passed for 171 HTML pages and 108 sitemap URLs, including visible answer blocks on all seven intended pages, unique titles/descriptions, correct canonical/indexability, matching service areas and all internal targets. Desktop and 375 CSS-pixel mobile preview checked. Comparison-table overflow was fixed with a shrinkable grid article; final mobile page content width 363px within a 375px viewport and table scrolling contained inside its wrapper. Commercial enquiry button opens the existing contact form. No real enquiry submitted.

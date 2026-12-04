@@ -16,7 +16,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = pageMetadata({
-  title: "Web Developer & AI Integrations | UAE, UK & Canada — Anas Tanveer",
+  title: "Custom Software, Web Development & AI | Anas Tanveer",
   description:
     "Dubai-based developer for UAE, UK and Canadian teams. Fix AI-built websites, improve Shopify stores and connect Laravel, CRM and AI workflows. Explore real project work.",
   path: "/",

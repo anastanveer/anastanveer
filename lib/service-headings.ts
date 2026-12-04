@@ -74,6 +74,11 @@ export function serviceKind(slug: string): ServiceKind {
 }
 
 export function serviceHeadings(navLabel: string, slug: string): ServiceHeadings {
+  if (slug === "custom-software-development") return {
+    eyebrow: "Custom software / UAE, UK & Canada", problems: "When existing tools no longer fit the process",
+    features: "A software scope around real workflows", bestFor: "Projects suited to custom development",
+    delivery: "Discovery, a testable first release and handover"
+  };
   const market = {
     "web-developer-london": "UK businesses",
     "web-developer-canada": "Canadian businesses",

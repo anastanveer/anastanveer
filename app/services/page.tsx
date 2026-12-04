@@ -101,6 +101,7 @@ const globalSlugs = [
 ];
 
 const specialtySlugs = [
+  "custom-software-development",
   "fix-ai-generated-website",
   "ai-chatbot-integration",
   "ai-automation-dubai",

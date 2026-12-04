@@ -8,6 +8,7 @@ export function AutomationOverview() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan light:text-blue-700">Practical development / UAE, UK & Canada</p>
           <h2 id="automation-heading" className="mt-3 font-display text-2xl font-semibold text-white light:text-slate-950">What needs to work better in your business?</h2>
           <p className="mt-4 max-w-3xl text-base leading-8 text-silver/80 light:text-slate-700">An unfinished AI-built site, unanswered enquiries or disconnected business tools each need a different solution. Choose the problem, review the relevant work and start with a clear scope.</p>
+          <Link href="/custom-software-development/" className="mt-5 inline-block text-base font-semibold text-cyan underline underline-offset-4 light:text-blue-700">Explore custom software development: ERP, CRM, portals and dashboards</Link>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {[
               { title: "Your AI-built site is not ready", text: "Review broken forms, mobile layouts, indexing and missing backend work before launch.", href: "/fix-ai-generated-website/", label: "Website repair and launch help" },

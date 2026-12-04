@@ -114,7 +114,7 @@ export function Hero() {
             variants={item}
             className="max-w-[24ch] text-balance font-display text-[2.4rem] font-bold leading-[1.04] tracking-[-0.015em] text-white min-[430px]:text-[2.9rem] lg:text-5xl xl:text-[3.4rem]"
           >
-            Web Development & AI Integrations That Solve{" "}
+            Custom Software & AI Integrations That Solve{" "}
             <span className="premium-text">Real Business Problems</span>
           </motion.h1>
 

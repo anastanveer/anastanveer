@@ -15,12 +15,15 @@ class Page(HTMLParser):
         self.meta, self.canonicals, self.alternates = {}, [], []
         self.links, self.schemas, self.h1s, self.buffer = [], [], 0, None
         self.title, self.in_title = "", False
+        self.quick_answer, self.in_quick_answer = "", False
         self.feed(html)
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         if tag == "title":
             self.in_title = True
+        if tag == "section" and attrs.get("aria-label") == "Quick answer":
+            self.in_quick_answer = True
         if tag == "meta":
             self.meta[attrs.get("name", "")] = attrs.get("content", "")
         if tag == "link" and attrs.get("rel") == "canonical":
@@ -37,12 +40,16 @@ class Page(HTMLParser):
     def handle_data(self, value):
         if self.in_title:
             self.title += value
+        if self.in_quick_answer:
+            self.quick_answer += value
         if self.buffer is not None:
             self.buffer += value
 
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag == "section":
+            self.in_quick_answer = False
         if tag == "script" and self.buffer is not None:
             self.schemas.append(json.loads(self.buffer))
             self.buffer = None
@@ -113,6 +120,18 @@ for path in ("/fix-ai-generated-website/", "/ai-chatbot-integration/"):
     assert "/contact/" in pages[path].links
     for source in ("/", "/services/"):
         assert path in pages[source].links, (source, "Missing solution discovery", path)
+
+for slug in ("custom-software-development", "fix-ai-generated-website", "ai-chatbot-integration",
+             "ai-automation-dubai", "web-developer-uae", "web-developer-london", "web-developer-canada"):
+    answer = pages[f"/{slug}/"].quick_answer
+    assert "?" in answer and len(answer) > 100, (slug, "Missing visible direct answer")
+
+hub = "/custom-software-development/"
+assert HOST + hub in urls
+for source in ("/", "/services/", "/web-developer-uae/", "/web-developer-london/", "/web-developer-canada/"):
+    assert hub in pages[source].links, (source, "Missing commercial hub link")
+service = next(item for item in pages[hub].schemas if item.get("@type") == "Service")
+assert {area["name"] for area in service["areaServed"]} == {"United Arab Emirates", "United Kingdom", "Canada"}
 
 print(json.dumps({"html_pages": len(pages), "sitemap_urls": len(urls),
                   "checks": "metadata, hreflang, JSON-LD, sitemap, robots and internal links passed"}, indent=2))

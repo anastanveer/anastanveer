@@ -1,6 +1,8 @@
 import { SeoServicePageView } from "@/components/seo/SeoServicePageView";
-import { automationPage } from "@/data/automation";
+import { getSeoServicePage } from "@/data/seo-pages";
 import { pageMetadata } from "@/lib/seo";
+
+const automationPage = getSeoServicePage("ai-automation-dubai")!;
 
 export const metadata = pageMetadata({
   title: automationPage.metaTitle,

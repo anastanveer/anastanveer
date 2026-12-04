@@ -1,6 +1,8 @@
 import { automationPage } from "@/data/automation";
 import { solutionPages } from "@/data/solution-pages";
 import { internationalMarketUpdates } from "@/data/international-markets";
+import { softwareDevelopmentPage } from "@/data/software-development";
+import { quickAnswers } from "@/data/quick-answers";
 
 export type SeoServicePage = {
   slug: string;
@@ -14,6 +16,8 @@ export type SeoServicePage = {
   heroCta?: { label: string; href: string };
   heroPoints?: string[];
   areasServed?: string[];
+  quickAnswer?: { question: string; answer: string };
+  decisionGuide?: Array<{ need: string; approach: string; href: string; label: string }>;
   intro: string[];
   bestFor: string[];
   problems: string[];
@@ -5293,10 +5297,23 @@ const existingSeoServicePages: SeoServicePage[] = [
   }
 ];
 
+const softwareHubRelated = new Set([
+  "fix-ai-generated-website", "ai-chatbot-integration", "ai-automation-dubai",
+  "web-developer-uae", "web-developer-london", "web-developer-canada",
+  "laravel-developer-dubai", "erp-development-uae", "crm-development-dubai", "dashboard-development-dubai"
+]);
+
 export const seoServicePages: SeoServicePage[] = [
+  softwareDevelopmentPage,
   ...solutionPages,
   ...existingSeoServicePages.map((page) => ({ ...page, ...internationalMarketUpdates[page.slug] }))
-];
+].map((page) => ({
+  ...page,
+  quickAnswer: page.quickAnswer ?? quickAnswers[page.slug],
+  related: softwareHubRelated.has(page.slug)
+    ? [{ label: "Custom software development", href: "/custom-software-development/" }, ...page.related]
+    : page.related
+}));
 
 export function getSeoServicePage(slug: string) {
   return seoServicePages.find((page) => page.slug === slug);

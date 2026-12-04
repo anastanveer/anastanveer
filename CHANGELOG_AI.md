@@ -4,6 +4,18 @@ Read this before every task to understand what was recently changed and why.
 
 ---
 
+## 2026-12-04 — Commercial software hub and visible answer blocks
+
+**Authorization:** User requested broader competitive commercial keywords, full SEO/AEO implementation and software-provider visibility. Eight-part plan presented. Baseline `150c8bf981bc85c55877ed423b1a69784bbbe206`.
+
+**Scope:** Added a substantive custom-software service hub covering applications, ERP/CRM, portals, dashboards and integrations; buyer FAQs, build-vs-buy comparison, project evidence and direct enquiry. Added concise visible answers on seven relevant pages. Homepage and specialist/market links now expose the hub. Canonical sitemap and revision dates updated; retired routes and existing indexing policy preserved.
+
+**Evidence/limits:** Current commercial SERP research informs buyer expectations; exact market search volumes and difficulty are not available. Google's AI-search guidance supports normal useful indexed content, not special AI schema. No top-agency claim, invented results/reviews, extra offices, team size or guaranteed rankings added. Accurate existing service/FAQ/breadcrumb schema remains tied to visible content. Shared template changes are optional content blocks; no new JS, packages, external scripts or contact-security changes.
+
+**Validation/rollback:** Typecheck and production build passed; extended export tests passed for 171 HTML files / 108 sitemap URLs. All seven answer blocks verified. Responsive table overflow found and corrected before release; desktop/mobile layout and contact navigation checked. Live verification follows deployment. Roll back by reverting the release commit and deploying the revert. Commercial keyword mapping and evidence distinctions are in `docs/commercial-seo-aeo-2026-12-04.txt`.
+
+---
+
 ## 2026-12-04 — International solution-led SEO and content
 
 **Authorization/scope:** User explicitly requested deeper implementation for UAE, UK and Canada, professional problem-solving copy, research/content prompts and sitemap updates. Eight-part plan presented before edits. Baseline `18383ab9754543668b91d3844ac4d7c0a4089911`.

@@ -10,6 +10,10 @@ export const dynamic = "force-static";
 // Dates only for pages whose visible content was revised in this release.
 // Unknown modification dates are omitted rather than assigning false freshness.
 const pageUpdates: Record<string, string> = {
+  "/custom-software-development": "2026-12-04",
+  "/laravel-developer-dubai": "2026-12-04",
+  "/erp-development-uae": "2026-12-04",
+  "/crm-development-dubai": "2026-12-04",
   "/fix-ai-generated-website": "2026-12-04",
   "/ai-chatbot-integration": "2026-12-04",
   "/web-developer-london": "2026-12-04",
