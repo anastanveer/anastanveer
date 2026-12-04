@@ -1,3 +1,4 @@
+import { AutomationOverview } from "@/components/sections/AutomationOverview";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, CheckCircle2, Clock } from "lucide-react";
@@ -30,6 +31,7 @@ const homeFaqs = homeFaqItems.map(({ q, a }) => ({ question: q, answer: a }));
 // De-orphan high-value SEO service/location landing pages. Every href below maps
 // to a real, pre-rendered route folder under /app and exists in data/seo-pages.ts.
 const popularServiceLinks: Array<{ label: string; href: string }> = [
+  { label: "AI & Business Automation Dubai", href: "/ai-automation-dubai" },
   { label: "Laravel Developer Dubai", href: "/laravel-developer-dubai" },
   { label: "WordPress Developer Dubai", href: "/wordpress-developer-dubai" },
   { label: "Shopify Developer Dubai", href: "/shopify-developer-dubai" },
@@ -78,6 +80,7 @@ export default function HomePage() {
       </section>
 
       <GuaranteeBar />
+      <AutomationOverview />
 
       {/* ── 01 / Services ────────────────────────────────────── */}
       <section className="section-pad relative overflow-hidden">

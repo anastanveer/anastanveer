@@ -4,6 +4,24 @@ Read this before every task to understand what was recently changed and why.
 
 ---
 
+## 2026-12-04 — UAE automation discovery, crawl signals and enquiry measurement
+
+**Authorization:** User requested implementation after reviewing the SEO audit and asked to complete UAE automation positioning and Git work. Baseline `65a917524bafaf862dabb81afa87762a1cff77f2`. Eight-part plan presented before edits; no new packages.
+
+**Evidence:** Search Console Web, 2 September–1 December 2026: domain property 23 clicks / 6.01K impressions; UAE 9 clicks / 3,032 impressions, average position 42.5. Domain figures include subdomains. UAE examples: freelance web developer Dubai 192 impressions / position 35.6; dashboard development UAE 80 / 22.1; PHP & Laravel development Dubai 66 / 16.7. These are site impressions, not market keyword volumes. Live baseline crawl: all 104 sitemap URLs 200, unique titles/canonicals. ProfilePage error on resume confirmed in GSC and code.
+
+**Technical fixes:** Restricted hreflang to reciprocal English/Arabic homepages; child pages explicitly clear inherited alternates. ProfilePage helper now describes the existing Person as mainEntity. One generated robots policy replaces conflicting wildcard/specific groups and the duplicate public file; thank-you remains noindex but can be fetched. Image sitemap page URLs use canonical trailing slashes. Unsupported shared lastModified dates removed; dates recorded only for visibly revised pages.
+
+**Content and conversion:** One substantive `/ai-automation-dubai/` service page covers CRM routing, approved WhatsApp workflows, document handling, reporting, industry examples, a pilot acceptance process and costs. Proposed examples are distinguished from delivered work; existing ERP/dashboard case studies provide related evidence. PwC UAE CEO survey is linked as adoption context, not search-volume evidence. Homepage/services discovery, related service links, early enquiry CTA and automation project-type option added. Dashboard page gains a concrete operations workflow. Existing templates/style reused with an optional CTA and dedicated automation headings. No mass industry/city pages.
+
+**Measurement:** `generate_lead` fires only after successful contact/audit API acknowledgement; contact clicks use a separate `contact_click` event. Only fixed form/method labels are sent, no message, email, phone or query-bearing URLs. Analytics errors cannot interrupt contact actions. GA4 key-event designation and actual inbox receipt require account/server verification; neither is claimed by source tests.
+
+**Risk/review:** Shared metadata/crawler changes affect all exported pages. URL slugs, existing redirect/noindex sets, contact endpoint, reCAPTCHA, honeypots, rate limits, CSP and dependencies preserved. No new animation loop or third-party script. New page adds one indexable route; no ranking or lead guarantees. Main push triggers production deployment. Rollback with `git revert <release-commit>` and deploy the revert; never reset unrelated changes.
+
+**Validation:** Typecheck and production export passed (172 generated routes). Desktop and 375 CSS-pixel mobile automation preview inspected; final export/schema/link/analytics checks recorded in release evidence. Existing repeated site entities across separate JSON-LD blocks were observed; this release does not introduce a new global schema architecture.
+
+---
+
 ## 2026-10-13 — AdSense content-quality remediation
 
 **Authorization:** User approved the audit's eight-part plan, implementation, GitHub push and automatic production deployment. Work isolated from the original checkout and its pre-existing feed changes.

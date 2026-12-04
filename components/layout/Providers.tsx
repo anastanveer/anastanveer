@@ -2,8 +2,26 @@
 
 import Lenis from "lenis";
 import { useEffect } from "react";
+import { trackContactClick } from "@/lib/analytics";
 
 export function Providers({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    const onContactClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest("a");
+      if (!link) return;
+      if (link.hostname === "wa.me" || link.hostname === "api.whatsapp.com") {
+        trackContactClick("whatsapp");
+      } else if (link.protocol === "mailto:") {
+        trackContactClick("email");
+      } else if (link.protocol === "tel:") {
+        trackContactClick("phone");
+      }
+    };
+    document.addEventListener("click", onContactClick);
+    return () => document.removeEventListener("click", onContactClick);
+  }, []);
+
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

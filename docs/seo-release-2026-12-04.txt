@@ -1,0 +1,49 @@
+UAE SEO AND AUTOMATION RELEASE — 4 DECEMBER 2026
+Baseline: 65a917524bafaf862dabb81afa87762a1cff77f2
+
+WHY ORGANIC ENQUIRIES ARE LIMITED
+Search Console, Web, 2 September–1 December: UAE 3,032 impressions, 9 clicks, 0.3% CTR, average position 42.5. Relevant queries mostly appear below the first page. This explains limited organic visits; it does not establish the cause of every lost lead. Domain totals include games/demo/customer subdomains. Actual email receipt, GA4 key-event settings and lead quality were not verified.
+
+WHAT CHANGED
+- Fixed unrelated inherited hreflang links; only equivalent English/Arabic homepages have reciprocal alternates.
+- Resume ProfilePage now has a typed/named Person mainEntity matching the existing person ID.
+- One robots source/policy; utility thank-you page remains noindex and can be crawled.
+- Image sitemap uses canonical page URLs. Unsupported blanket lastModified dates removed.
+- Added /ai-automation-dubai/: CRM lead routing, WhatsApp Business integrations, document processing, reporting, industry examples and pilot evaluation. Proposed workflows are clearly distinguished from delivered AI client work.
+- Homepage/services discovery, related service links, early enquiry CTA and automation form option.
+- Dashboard workflow example connects reporting to operational decisions.
+- Successful forms emit generate_lead; WhatsApp/email/phone clicks emit contact_click. Only fixed labels, no customer details, form text or link URLs. Analytics failures cannot block enquiries.
+- Added scripts/verify-seo-export.py for repeatable metadata/schema/sitemap/internal-link validation.
+
+UAE QUERY PRIORITIES (SITE IMPRESSIONS, NOT MARKET VOLUME)
+PHP & Laravel development Dubai: 66 impressions, average position 16.7.
+Dashboard development UAE: 80, position 22.1.
+Laravel developers in Dubai: 115, position 32.7.
+Freelance web developer Dubai: 192, position 35.6.
+WordPress developer Dubai: 92, position 40.3.
+Website design cost in Dubai: 135, position 60.3.
+All of these query rows showed zero clicks for the UAE filter. Check each query's actual ranking URLs before attributing it to one page. Prioritize the nearer-page-one dashboard/PHP opportunities and substantive proof over repeating keywords.
+
+AUTOMATION RESEARCH AND LIMITS
+PwC's 2026 UAE CEO findings support business interest in sales/customer-service/operations AI use cases. This is adoption research, not evidence that any automation keyword is the most searched in the UAE. Keyword Planner or another country-specific volume source is still needed to rank market-wide demand. The release does not fabricate volumes, AI project results or new certifications.
+Source: https://www.pwc.com/m1/en/ceosurvey/2026/docs/29th-ceo-survey-uae-findings.pdf
+Google AI search guidance: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+Hreflang: https://developers.google.com/search/docs/specialty/international/localized-versions
+ProfilePage: https://developers.google.com/search/docs/appearance/structured-data/profile-page
+Robots: https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec
+
+VALIDATION
+npm run typecheck: passed.
+npm run build: passed, 172 generated routes; final build required network access for existing Google Fonts.
+python3 scripts/verify-seo-export.py: passed, 168 HTML files, 105 sitemap URLs, all internal targets exist, matching canonical URLs, one H1 for indexable sitemap pages, correct hreflang, valid JSON-LD parsing and IDs within each graph, resume entity and utility noindex verified.
+Analytics helper exercised with gtag present, absent, throwing and no browser window; fixed payload keys checked. Form success-path placement and endpoint/spam guards checked. No real enquiry was submitted.
+Desktop and 375 CSS-pixel mobile automation layout inspected. A local preview restart was needed after the build. Final CTA/heading changes are additionally verified in exported HTML.
+Existing repeated shared entities across separate JSON-LD scripts were observed; this release does not replace the global schema architecture.
+
+FOLLOW-UP MEASUREMENT
+After release: verify live pages and build status; ask Google to recrawl the automation URL and validate the confirmed resume schema fix. Google indexing and ranking changes are asynchronous.
+In GA4, confirm generate_lead is available and designate as a key event if appropriate; keep contact_click separate from a delivered enquiry. Verify actual backend email receipt through a controlled owner-approved test if needed.
+Compare UAE + main-host organic performance and qualified enquiries in successive 28-day periods. Do not attribute all domain clicks to the portfolio. Seek authentic project evidence and relevant references; avoid automated backlink blasts or mass city/industry pages.
+
+ROLLBACK
+Revert the release commit with git revert <release-commit>, then deploy the revert. Existing main-branch push workflow deploys automatically. Do not reset other work.

@@ -189,6 +189,11 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
             label={`${page.navLabel} by Anas Tanveer`}
             points={["Dubai, UAE", "7+ years experience", "Laravel, WordPress, Shopify", "Available for freelance and remote projects"]}
           />
+          {page.heroCta && (
+            <Link href={page.heroCta.href} className="premium-button-gradient mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold">
+              {page.heroCta.label}<ArrowRight size={16} />
+            </Link>
+          )}
 
           {/* Tech stack strip */}
           {stackIcons.length > 0 && (

@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { trackLead } from "@/lib/analytics";
 import { CheckCircle2, ChevronDown, Loader2, Send, Sparkles, XCircle } from "lucide-react";
 
 const fieldClass =
@@ -183,6 +184,7 @@ export function ContactForm() {
       const result = await response.json() as { success: boolean };
       if (!response.ok || !result.success) throw new Error("Mail error");
 
+      trackLead("project_enquiry");
       form.reset();
       router.push("/thank-you");
     } catch {
@@ -218,7 +220,7 @@ export function ContactForm() {
         </Field>
       </div>
       <div className="grid gap-3 md:grid-cols-2 md:gap-4">
-        <SelectField label="Project type" name="projectType" options={["Laravel Web Application", "WordPress Business Website", "Shopify / Ecommerce", "Dashboard / ERP System", "API Integration", "SEO / Speed Optimization"]} />
+        <SelectField label="Project type" name="projectType" options={["AI / Business Automation", "Laravel Web Application", "WordPress Business Website", "Shopify / Ecommerce", "Dashboard / ERP System", "API Integration", "SEO / Speed Optimization"]} />
         <SelectField label="Budget range" name="budget" options={["AED 2.5k - 5k", "AED 5k - 10k", "AED 10k - 25k", "AED 25k+", "Custom quote"]} />
       </div>
       <Field label="Project details">

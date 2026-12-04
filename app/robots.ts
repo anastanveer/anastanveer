@@ -22,30 +22,15 @@ const allowedPaths = ["/"];
 const disallowedPaths = [
   "/api/",
   "/wp-admin/",
-  "/wp-login.php",
-  "/thank-you/"
+  "/wp-login.php"
 ];
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      // Main rule for all crawlers
-      {
-        userAgent: "*",
-        allow: allowedPaths,
-        disallow: disallowedPaths
-      },
-      // Explicitly allow AI crawlers for AI search visibility (ChatGPT, Perplexity, Google AI)
-      { userAgent: "GPTBot", allow: ["/"] },
-      { userAgent: "ChatGPT-User", allow: ["/"] },
-      { userAgent: "OAI-SearchBot", allow: ["/"] },
-      { userAgent: "ClaudeBot", allow: ["/"] },
-      { userAgent: "PerplexityBot", allow: ["/"] },
-      { userAgent: "Applebot", allow: ["/"] },
-      { userAgent: "Googlebot", allow: ["/"] },
-      { userAgent: "Bingbot", allow: ["/"] },
-      { userAgent: "cohere-ai", allow: ["/"] }
-    ],
+    // Specific bot groups do not inherit wildcard restrictions. One policy
+    // applies equally to search and AI crawlers; JS/CSS remain crawlable.
+    // /thank-you/ must be fetched so crawlers can read its noindex directive.
+    rules: [{ userAgent: "*", allow: allowedPaths, disallow: disallowedPaths }],
     sitemap: [absoluteUrl("/sitemap.xml"), absoluteUrl("/feed.xml"), absoluteUrl("/sitemap-images.xml")],
     host: siteUrl
   };

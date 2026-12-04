@@ -12,7 +12,7 @@ export async function GET() {
   const publishedBlogs = blogs.filter((post) => isPublished(post.publishedAt));
 
   const blogEntries = publishedBlogs.map((post) => `  <url>
-    <loc>${absoluteUrl(`/blog/${post.slug}`)}</loc>
+    <loc>${absoluteUrl(`/blog/${post.slug}/`)}</loc>
     <image:image>
       <image:loc>${absoluteUrl(post.image)}</image:loc>
       <image:title>${escape(post.title)}</image:title>
@@ -23,7 +23,7 @@ export async function GET() {
   const caseStudyEntries = caseStudies.map((cs) => {
     const firstImage = (cs.images as string[] | undefined)?.[0] ?? "/images/anas-premium-hero.webp";
     return `  <url>
-    <loc>${absoluteUrl(`/case-studies/${cs.slug}`)}</loc>
+    <loc>${absoluteUrl(`/case-studies/${cs.slug}/`)}</loc>
     <image:image>
       <image:loc>${absoluteUrl(firstImage)}</image:loc>
       <image:title>${escape(cs.title)}</image:title>

@@ -74,6 +74,15 @@ export function serviceKind(slug: string): ServiceKind {
 }
 
 export function serviceHeadings(navLabel: string, slug: string): ServiceHeadings {
+  if (slug === "ai-automation-dubai") {
+    return {
+      eyebrow: "AI & business automation in Dubai",
+      problems: "Manual work worth assessing first",
+      features: "What an automation pilot can include",
+      bestFor: "Teams this service can help",
+      delivery: "From process review to a supported workflow"
+    };
+  }
   const { subject, place } = splitLabel(navLabel);
   const kind = serviceKind(slug);
   const where = place ? ` in ${place}` : "";

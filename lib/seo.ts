@@ -368,18 +368,13 @@ export function pageMetadata({
     keywords: [...keywords, ...extraKeywords],
     alternates: {
       canonical: canonicalUrl,
-      languages: (() => {
-        const geo = getGeoMeta(path);
-        const isUK = geo["geo.region"].startsWith("GB");
-        const isCA = geo["geo.region"].startsWith("CA");
-        if (isUK) {
-          return { "en-GB": url, "en-AE": absoluteUrl("/"), "en-US": url, "x-default": absoluteUrl("/") };
-        }
-        if (isCA) {
-          return { "en-CA": url, "en-GB": absoluteUrl("/web-developer-london"), "en-AE": absoluteUrl("/"), "x-default": absoluteUrl("/") };
-        }
-        return { "en-AE": url, "en-US": url, "en-GB": absoluteUrl("/web-developer-london"), "en-CA": absoluteUrl("/web-developer-canada"), "ar-AE": absoluteUrl("/ar"), "x-default": url };
-      })()
+      // Only the homepages have an equivalent localized version. An explicit empty map
+      // prevents child pages inheriting the root layout's homepage alternates.
+      languages: path === "/" ? {
+        "en-AE": absoluteUrl("/"),
+        "ar-AE": absoluteUrl("/ar/"),
+        "x-default": absoluteUrl("/")
+      } : {}
     },
     robots: {
       // follow stays true either way: these pages link on to the Dubai pages that do earn,
@@ -1521,6 +1516,17 @@ export function pageTypeSchema(
     about: { "@id": absoluteUrl("/#person") },
     inLanguage: "en-AE"
   };
+  if (type === "ProfilePage") {
+    return {
+      ...base,
+      mainEntity: {
+        "@type": "Person",
+        "@id": absoluteUrl("/#person"),
+        name: "Anas Tanveer",
+        url: absoluteUrl("/")
+      }
+    };
+  }
   if ((type === "CollectionPage" || type === "ItemListPage") && options.items?.length) {
     return {
       ...base,

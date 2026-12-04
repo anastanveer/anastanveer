@@ -1,3 +1,5 @@
+import { automationPage } from "@/data/automation";
+
 export type SeoServicePage = {
   slug: string;
   navLabel: string;
@@ -7,6 +9,7 @@ export type SeoServicePage = {
   keywords: string[];
   image: string;
   imageAlt: string;
+  heroCta?: { label: string; href: string };
   intro: string[];
   bestFor: string[];
   problems: string[];
@@ -24,6 +27,7 @@ const coreRelated = [
 ];
 
 export const seoServicePages: SeoServicePage[] = [
+  automationPage,
   {
     slug: "laravel-developer-dubai",
     navLabel: "Laravel Developer Dubai",
@@ -56,6 +60,7 @@ export const seoServicePages: SeoServicePage[] = [
       { question: "Is Laravel suitable for UAE business websites?", answer: "Laravel is suitable when the business needs custom logic, secure workflows, scalability, API integrations, or a platform beyond a standard CMS." }
     ],
     related: [
+      { label: "AI and business automation in Dubai", href: "/ai-automation-dubai" },
       { label: "Dashboard development in Dubai", href: "/dashboard-development-dubai" },
       { label: "API integration services", href: "/api-integration-services" },
       { label: "ERP development UAE", href: "/erp-development-uae" },
@@ -306,6 +311,7 @@ export const seoServicePages: SeoServicePage[] = [
       { question: "Can a dashboard show real-time reports?", answer: "Yes. Dashboards can display live metrics, filtered reports, charts, and exportable data pulled from connected systems and databases." }
     ],
     related: [
+      { label: "AI and business automation in Dubai", href: "/ai-automation-dubai" },
       { label: "Laravel Developer Dubai", href: "/laravel-developer-dubai" },
       { label: "MySQL Developer Dubai", href: "/mysql-developer-dubai" },
       { label: "ERP development UAE", href: "/erp-development-uae" },
@@ -348,6 +354,7 @@ export const seoServicePages: SeoServicePage[] = [
       { question: "Can existing business data be migrated into a new ERP?", answer: "Yes. Records from spreadsheets, legacy systems, or other tools can be cleaned and imported into the new ERP during setup." }
     ],
     related: [
+      { label: "AI and business automation in Dubai", href: "/ai-automation-dubai" },
       { label: "Dashboard development Dubai", href: "/dashboard-development-dubai" },
       { label: "CRM Development Dubai", href: "/crm-development-dubai" },
       { label: "MySQL Developer Dubai", href: "/mysql-developer-dubai" },
@@ -431,6 +438,7 @@ export const seoServicePages: SeoServicePage[] = [
       { question: "How do you handle API security?", answer: "Integrations use authentication tokens, secure HTTPS connections, request validation, rate limiting, and careful handling of credentials and sensitive data." }
     ],
     related: [
+      { label: "AI and business automation in Dubai", href: "/ai-automation-dubai" },
       { label: "Laravel Developer Dubai", href: "/laravel-developer-dubai" },
       { label: "Dashboard development Dubai", href: "/dashboard-development-dubai" },
       { label: "ERP development UAE", href: "/erp-development-uae" },
@@ -793,6 +801,7 @@ export const seoServicePages: SeoServicePage[] = [
       { question: "How long does custom CRM development take?", answer: "A basic CRM with lead management, pipeline, client records, and reports typically takes 6 to 10 weeks. Complexity increases with integrations, advanced automation, or multi-team permission systems." }
     ],
     related: [
+      { label: "AI and business automation in Dubai", href: "/ai-automation-dubai" },
       { label: "ERP Development UAE", href: "/erp-development-uae" },
       { label: "Dashboard development Dubai", href: "/dashboard-development-dubai" },
       { label: "Laravel Developer Dubai", href: "/laravel-developer-dubai" },

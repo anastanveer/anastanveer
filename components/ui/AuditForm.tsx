@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { trackLead } from "@/lib/analytics";
 import { CheckCircle2, Loader2, Search, XCircle } from "lucide-react";
 
 // Lead-magnet form. Reuses the existing /api/contact PHP backend (no backend
@@ -116,6 +117,7 @@ export function AuditForm() {
       const result = (await response.json()) as { success: boolean };
       if (!response.ok || !result.success) throw new Error("Mail error");
 
+      trackLead("website_audit");
       form.reset();
       router.push("/thank-you");
     } catch {

@@ -7,8 +7,14 @@ import { absoluteUrl } from "@/lib/utils";
 
 export const dynamic = "force-static";
 
-// Last time site structure / content was meaningfully updated
-const SITE_LAST_UPDATED = new Date("2026-05-27");
+// Dates only for pages whose visible content was revised in this release.
+// Unknown modification dates are omitted rather than assigning false freshness.
+const pageUpdates: Record<string, string> = {
+  "/": "2026-12-04",
+  "/services": "2026-12-04",
+  "/ai-automation-dubai": "2026-12-04",
+  "/dashboard-development-dubai": "2026-12-04"
+};
 
 function canonicalSitemapUrl(path: string) {
   if (path === "/" || path.includes(".")) return absoluteUrl(path);
@@ -43,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         : undefined;
       return {
         url: canonicalSitemapUrl(route.path),
-        lastModified: SITE_LAST_UPDATED,
+        ...(pageUpdates[route.path] ? { lastModified: publishDate(pageUpdates[route.path]) } : {}),
         changeFrequency: route.changeFrequency,
         priority: route.priority,
         ...(imgs ? { images: imgs } : {})
@@ -53,7 +59,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Individual case study pages
     ...caseStudies.map((study) => ({
       url: canonicalSitemapUrl(`/case-studies/${study.slug}`),
-      lastModified: SITE_LAST_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.8
     })),

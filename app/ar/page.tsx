@@ -10,13 +10,11 @@ export const metadata: Metadata = {
   keywords: ["مطور ويب دبي", "مطور لارافيل دبي", "مطور ووردبريس دبي", "مطور شوبيفاي دبي", "تطوير مواقع الإمارات", "مطور ويب الإمارات", "تطوير تطبيقات الويب دبي", "مطور PHP دبي"],
   robots: { index: true, follow: true },
   alternates: {
-    canonical: absoluteUrl("/ar"),
+    canonical: absoluteUrl("/ar/"),
     languages: {
-      "ar-AE": absoluteUrl("/ar"),
-      "en-AE": siteUrl,
-      "en-US": siteUrl,
-      "en-GB": siteUrl,
-      "x-default": siteUrl,
+      "ar-AE": absoluteUrl("/ar/"),
+      "en-AE": absoluteUrl("/"),
+      "x-default": absoluteUrl("/"),
     },
   },
   openGraph: {

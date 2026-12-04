@@ -1,3 +1,4 @@
+import { AutomationOverview } from "@/components/sections/AutomationOverview";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Globe, Layers, Zap } from "lucide-react";
@@ -19,8 +20,8 @@ const publicServicePages = seoServicePages.filter((page) => routes.some((route) 
 const servicesFaqs = allFaqs.map(({ q, a }) => ({ question: q, answer: a }));
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services | Laravel, WordPress, Shopify Developer Dubai",
-  description: "Web problem solving in Dubai for Laravel apps, WordPress sites, Shopify stores, dashboards, ERP, API integrations, SEO and speed.",
+  title: "Web Development & AI Automation Services Dubai",
+  description: "Dubai development and automation services: Laravel apps, CRM workflows, API integrations, WordPress, Shopify, dashboards and scoped AI automation pilots.",
   path: "/services"
 });
 
@@ -100,6 +101,7 @@ const globalSlugs = [
 ];
 
 const specialtySlugs = [
+  "ai-automation-dubai",
   "fullstack-developer-dubai",
   "dashboard-development-dubai",
   "erp-development-uae",
@@ -279,6 +281,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <AutomationOverview />
 
       {/* ── Categorised service areas ── */}
       {categories.map((cat) => {

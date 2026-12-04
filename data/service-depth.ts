@@ -1,3 +1,5 @@
+import { automationDepth } from "@/data/automation";
+
 /**
  * Substantive, page-specific writing for the service pages that were running thin.
  *
@@ -21,6 +23,7 @@ export interface DepthSection {
 }
 
 export const serviceDepth: Record<string, DepthSection[]> = {
+  "ai-automation-dubai": automationDepth,
 
   "laravel-developer-dubai": [
     {
@@ -136,6 +139,13 @@ export const serviceDepth: Record<string, DepthSection[]> = {
     }
   ],
   "dashboard-development-dubai": [
+    {
+      heading: "An operations dashboard that leads to an action",
+      body: [
+        "For an order workflow, the owner may need overdue orders and unresolved payment exceptions; a manager needs the queue for their branch; staff need their own assigned tasks. Agree the source of truth and refresh interval for each figure, then test those roles against the API as well as the screen.",
+        "The business finance dashboard and ERP case studies linked here show existing reporting and workflow work. A proposed automation extension could create a review task when an order crosses an agreed threshold. Start with a deterministic rule; use AI only if interpreting free-text notes adds a useful, testable step."
+      ]
+    },
     {
       heading: "Most dashboards fail before a line of code is written",
       body: [

@@ -1,0 +1,99 @@
+"""Check the static SEO contract after npm run build (Python standard library)."""
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1] / "out"
+HOST = "https://anastanveer.com"
+
+
+class Page(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.meta, self.canonicals, self.alternates = {}, [], []
+        self.links, self.schemas, self.h1s, self.buffer = [], [], 0, None
+        self.feed(html)
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == "meta":
+            self.meta[attrs.get("name", "")] = attrs.get("content", "")
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonicals.append(attrs["href"])
+        if tag == "link" and attrs.get("hreflang"):
+            self.alternates.append((attrs["hreflang"], attrs["href"]))
+        if tag == "h1":
+            self.h1s += 1
+        if tag == "a":
+            self.links.append(attrs.get("href", ""))
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self.buffer = ""
+
+    def handle_data(self, value):
+        if self.buffer is not None:
+            self.buffer += value
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.buffer is not None:
+            self.schemas.append(json.loads(self.buffer))
+            self.buffer = None
+
+
+pages = {}
+for file in ROOT.rglob("*.html"):
+    path = "/" + str(file.relative_to(ROOT)).removesuffix("index.html")
+    pages[path] = Page(file.read_text())
+assert pages, "Run npm run build first"
+
+urls = [entry.text for entry in ET.parse(ROOT / "sitemap.xml").findall("{*}url/{*}loc")]
+assert len(urls) == len(set(urls)), "Duplicate sitemap URLs"
+for url in urls:
+    path = urlsplit(url).path
+    page = pages[path]
+    assert page.h1s == 1, (path, "Expected one H1")
+    assert page.canonicals == [url], (path, "Canonical mismatch")
+    assert "noindex" not in page.meta.get("robots", ""), (path, "Noindex in sitemap")
+    if path not in ("/", "/ar/"):
+        assert not page.alternates, (path, "Unrelated inherited language alternatives")
+
+home_alternates = [("ar-AE", HOST + "/ar/"), ("en-AE", HOST + "/"), ("x-default", HOST + "/")]
+for path in ("/", "/ar/"):
+    assert sorted(pages[path].alternates) == home_alternates, (path, "Nonreciprocal alternates")
+
+for entry in ET.parse(ROOT / "sitemap-images.xml").findall("{*}url/{*}loc"):
+    assert entry.text in urls, (entry.text, "Noncanonical image sitemap page")
+
+for path, page in pages.items():
+    for schema in page.schemas:
+        graph = schema.get("@graph", [schema])
+        ids = [item["@id"] for item in graph if "@id" in item]
+        assert len(ids) == len(set(ids)), (path, "Duplicate IDs within graph")
+    for href in page.links:
+        link = urlsplit(href)
+        if link.scheme not in ("", "http", "https") or link.netloc not in ("", "anastanveer.com"):
+            continue
+        if not link.path.startswith("/"):
+            continue
+        target = ROOT / unquote(link.path).lstrip("/")
+        assert target.is_file() or (target / "index.html").is_file(), (path, "Missing internal target", href)
+
+profile = next(schema for schema in pages["/resume/"].schemas if schema.get("@type") == "ProfilePage")
+assert profile["mainEntity"]["@type"] == "Person"
+assert profile["mainEntity"]["name"] == "Anas Tanveer"
+assert profile["mainEntity"]["@id"] == HOST + "/#person"
+assert "noindex" in pages["/thank-you/"].meta["robots"]
+
+# A single wildcard group eliminates the specific-group inheritance trap.
+rules = [line.strip() for line in (ROOT / "robots.txt").read_text().splitlines() if line.strip()]
+assert [line for line in rules if line.lower().startswith("user-agent:")] == ["User-Agent: *"]
+assert {line for line in rules if line.startswith("Disallow:")} == {
+    "Disallow: /api/", "Disallow: /wp-admin/", "Disallow: /wp-login.php"
+}
+for path in ("/", "/services/"):
+    assert "/ai-automation-dubai/" in pages[path].links
+assert "/contact/" in pages["/ai-automation-dubai/"].links
+
+print(json.dumps({"html_pages": len(pages), "sitemap_urls": len(urls),
+                  "checks": "metadata, hreflang, JSON-LD, sitemap, robots and internal links passed"}, indent=2))
