@@ -5,13 +5,13 @@ const items = [
   {
     icon: ShieldCheck,
     title: "Scope Fixed Before Work Starts",
-    body: "Clear deliverables, timeline, and price agreed upfront. No scope creep, no surprise invoices.",
+    body: "Deliverables, timeline and price agreed upfront. Additional work is discussed before it is added.",
     accent: "text-emerald border-emerald/25 bg-emerald/10 light:text-emerald-600 light:border-emerald-200 light:bg-emerald-50"
   },
   {
     icon: RotateCcw,
     title: "30-Day Post-Launch Support",
-    body: "Any issue found after launch is fixed free of charge for 30 days — no questions asked.",
+    body: "30 days of support for issues within the agreed scope. Coverage and ongoing maintenance are confirmed in the proposal.",
     accent: "text-cyan border-cyan/25 bg-cyan/10 light:text-blue-600 light:border-blue-200 light:bg-blue-50"
   },
   {
@@ -23,7 +23,7 @@ const items = [
   {
     icon: BadgeCheck,
     title: "UK Registered Business",
-    body: "ARS Developer Ltd — a registered UK company. Professional, accountable, and legally protected.",
+    body: "ARS Developer Ltd is the UK business behind the service. The proposal identifies who you are working with.",
     accent: "text-amber-400 border-amber-400/25 bg-amber-400/10 light:text-amber-600 light:border-amber-200 light:bg-amber-50"
   }
 ];

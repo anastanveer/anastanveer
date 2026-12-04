@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, CheckCircle2, Clock } from "lucide-react";
 import { Hero } from "@/components/sections/Hero";
-import { TechMarquee } from "@/components/sections/TechMarquee";
 import { TrustBar } from "@/components/sections/TrustBar";
 import { CTASection } from "@/components/sections/CTASection";
 import { FAQ } from "@/components/sections/FAQ";
@@ -49,6 +48,15 @@ const popularServiceLinks: Array<{ label: string; href: string }> = [
 ];
 
 export default function HomePage() {
+  const selectedProjects = ["Fuel Distribution ERP System for Business Operations", "Business Finance Dashboard & Analytics System", "Trading Platform & Calculator System for Prop Firm"].flatMap(title => {
+    const project = projects.find(item => item.title === title);
+    const study = caseStudies.find(item => item.slug === ({
+      "Fuel Distribution ERP System for Business Operations": "erp-operations-workflow-system-dubai",
+      "Business Finance Dashboard & Analytics System": "business-finance-dashboard-analytics",
+      "Trading Platform & Calculator System for Prop Firm": "trading-platform-prop-firm-dubai"
+    }[title]));
+    return project && study ? [{ ...project, image: study.images[0] }] : [];
+  });
   const sortedBlogs = [...blogs]
     .filter((b) => isPublished(b.publishedAt))
     .sort((a, b) => Number(Boolean(b.editoriallyRevised)) - Number(Boolean(a.editoriallyRevised)) || compareNewestFirst(a.updatedAt, b.updatedAt));
@@ -58,30 +66,6 @@ export default function HomePage() {
       <JsonLd data={faqSchema(homeFaqs)} id="faq-json-ld" />
       <Hero />
       <TrustBar />
-      <TechMarquee />
-
-      {/* ── Stats strip ─────────────────────────────────────── */}
-      <section className="relative overflow-hidden border-y border-white/8 py-10 light:border-slate-200">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan/5 via-violet/5 to-emerald/5 light:from-blue-50 light:via-violet-50/50 light:to-emerald-50/50" />
-        <div className="mx-auto max-w-7xl px-5">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            {[
-              { value: "7+", label: "Years Experience", color: "text-cyan light:text-blue-600" },
-              { value: "100+", label: "Projects Delivered", color: "text-violet light:text-violet-600" },
-              { value: "4.9★", label: "Selected Reviews", color: "text-amber-400 light:text-amber-500" },
-              { value: "3", label: "Global Markets", color: "text-emerald light:text-emerald-600" },
-            ].map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.07}>
-                <div className="text-center">
-                  <p className={`font-display text-4xl font-bold md:text-5xl ${s.color}`}>{s.value}</p>
-                  <p className="mt-2 text-sm text-silver/60 light:text-slate-500">{s.label}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <GuaranteeBar />
       <AutomationOverview />
 
@@ -135,7 +119,7 @@ export default function HomePage() {
             </Reveal>
           </div>
           <div className="mobile-rail grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.slice(0, 6).map((project, index) => (
+            {selectedProjects.map((project, index) => (
               <ProjectCard key={project.title} project={project} index={index} />
             ))}
           </div>

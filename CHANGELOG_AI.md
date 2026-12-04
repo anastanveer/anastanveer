@@ -4,6 +4,16 @@ Read this before every task to understand what was recently changed and why.
 
 ---
 
+## 2026-12-04 — Evidence-first homepage design
+
+**Authorization:** User requested professional UI, stronger client trust and an agent review. Eight-part plan presented; existing authorization covers implementation/deployment. Baseline `af541d52e645e1c38d112114786efaa345b00e71`. Independent read-only agent review completed.
+
+**Scope:** Homepage hero now uses a restrained split layout, owner identity, two clear enquiry/work links, and an existing ERP screenshot explicitly labelled demo data. Removed homepage background video and repeated counters/marquee. Trust strip links to verifiable background, case studies and source-linked reviews. Homepage project cards use each matching case study’s existing first screenshot. Neutral buyer checklist replaces unsupported agency/Fiverr comparisons. Clarified scope-change and support wording and removed vague legal-protection assurance. No new assets, packages, scripts, schema, URLs or contact-form changes.
+
+**Validation/rollback:** Typecheck, production build and SEO export checks passed (171 HTML pages / 108 sitemap URLs). Desktop and 375px mobile dark/light layouts verified; no horizontal overflow, both hero images loaded, no video element, and primary CTA reaches the existing contact form. Revert the focused release commit and redeploy to roll back. Static hero avoids hydration/animation hiding of the headline and avoids video downloads; no field CWV or conversion improvement is claimed.
+
+---
+
 ## 2026-12-04 — Accurate public identity and selected-review labels
 
 **Authorization/scope:** User authorized remaining necessary SEO fixes; eight-part plan presented. Corrected Fiverr sameAs to the matching anasjutt244 profile; removed confirmed 404 Stack Overflow and unverified Upwork identity links. Removed unsupported award statements and degree/certification markup that described skills without identifying an issued credential from Person schema. Clearly labelled 4.9 as the average of six selected reviews, preserved all individual ratings and quotes, and added visible review-source/profile links. Corrected unsupported review-country description. No new aggregate review schema, external messages, or dependencies.
