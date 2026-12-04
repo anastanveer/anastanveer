@@ -1,0 +1,63 @@
+INTERNATIONAL SOLUTION SEO — CONTENT STRATEGY AND AUTHORING PROMPTS
+4 December 2026 | UAE, United Kingdom, Canada
+Baseline: 18383ab9754543668b91d3844ac4d7c0a4089911
+
+OBJECTIVE
+Attract relevant business enquiries through useful problem-specific offers, real implementation evidence and a clear remote engagement model. The deliverable is working website content and discovery paths, not a promise of rankings or a list of repeated keywords.
+
+OBSERVED SEARCH CONSOLE EVIDENCE
+Web, 2 September–1 December 2026, domain property including subdomains.
+UAE: 9 clicks, 3,032 impressions, average position 42.5.
+Canada: 1 click, 879 impressions, average position 30.1.
+United Kingdom: 1 click, 284 impressions, average position 24.9.
+UK examples: laravel developers uk — 33 impressions, position 51.3; laravel company uk — 14, 54.9; laravel app developers uk — 10, 60.7. These rows showed zero clicks.
+Canada examples: shopify developer in canada — 29 impressions, position 12.5; shopify developer calgary — 28, 18.1; laravel web development company toronto — 19, 27.6. These rows showed zero clicks.
+The Canadian page view showed retired Shopify/city guides alongside the existing Canada hub. These are historical URL rows and may predate consolidation; they do not justify recreating duplicate city pages. Preserve redirects and improve the intended destinations.
+Search Console impressions are exposure of this property, not market-wide search volumes. No country keyword-volume dataset was available. New solution terms below are research-informed hypotheses whose demand and conversion should be measured after release.
+
+INTENT AND PAGE OWNERSHIP
+Fix AI-generated website / finish AI-built website / broken AI site form:
+  /fix-ai-generated-website/ — developer review, repair, backend completion and launch; international service area.
+AI chatbot integration / business website assistant / CRM AI integration:
+  /ai-chatbot-integration/ — source-backed answers, application integration, staff handoff and pilot acceptance.
+AI automation Dubai / business workflow automation UAE:
+  /ai-automation-dubai/ — preserve existing UAE-focused automation page.
+Remote Laravel/web developer UK / London business development:
+  /web-developer-london/ — existing UK hub, honest remote delivery, application and agency workflows.
+Shopify developer Canada / remote web developer Canada:
+  /web-developer-canada/ — existing Canadian hub, product customization, connected operations and project evidence.
+Web developer UAE / website repair and business integrations:
+  /web-developer-uae/ — existing UAE hub, enquiry journeys, ecommerce and operations.
+Do not create separate near-identical city versions. Sister brands remain linked as related sites; this personal portfolio explains direct developer engagement and should not claim unverified local offices.
+
+RESEARCH BASIS
+UK government AI adoption research describes accessible tools and gradual integration, with business process, output quality and implementation barriers. Canada identifies analytics, text handling and virtual assistants among reported AI uses, while noting that AI is not relevant to every business. UAE research supports evaluating customer engagement and operational use cases. These are adoption findings, not SEO keyword-volume measurements.
+https://www.gov.uk/government/publications/ai-adoption-survey-2026/ai-adoption-survey-report-2026-executive-summary
+https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm
+https://www.pwc.com/m1/en/ceosurvey/2026/docs/29th-ceo-survey-uae-findings.pdf
+Google guidance: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+Google spam policies: https://developers.google.com/search/docs/essentials/spam-policies
+
+PROMPT 1 — EVIDENCE-LED MARKET AND QUERY RESEARCH
+Act as a technical SEO strategist for a developer serving UAE, UK and Canadian businesses. Inputs: dated Search Console query/page/country exports; current routes, redirects and noindex policy; existing portfolio; approved service capabilities; dated primary market research. First normalize the reporting window and separate main-host data from subdomains. Distinguish site impressions, market search volume, adoption research and untested hypotheses. Map each relevant buyer query to its actual ranking URL and current canonical destination. Group by the task the buyer wants completed, not only by technology or city. Rank opportunities using relevance, current exposure, position, available proof and practical delivery fit; do not invent a numerical score without defined inputs. Return an evidence ledger, intent-to-page table, cannibalization risks, recommended changes and missing data. Do not claim a term is most searched without a dated country-specific volume source.
+
+PROMPT 2 — PROBLEM-SPECIFIC SERVICE PAGE
+Write an English service page from the approved evidence ledger. Reader: a business owner or agency with [specific failing workflow] in [market]. Offer: [verified deliverable]. Evidence: [actual project links and what they demonstrate]. Describe the failing customer/staff journey, assessment, deliverables, acceptance checks, quote inputs, ownership and next step. Provide a unique title, concise meta description, H1, useful sections, genuine FAQs and relevant internal links. Use direct, natural language with examples that a buyer can evaluate. Clearly label proposed workflows. Do not imply completed AI projects, certifications, results, prices, local offices or availability that the inputs do not establish. Related query variants may appear naturally; do not add a keyword directory or repeat location names in every heading. End with a specific brief request, not a generic superlative.
+
+PROMPT 3 — INTERNATIONAL HUB EDITOR
+Review an existing country hub against its actual audience and the site's sister brands. Keep the established URL and redirects. Explain where the developer is based and how remote work, meeting windows, milestones and support are agreed. Choose market-relevant examples supported by the portfolio. Replace unsupported claims about local presence, guaranteed compliance, entity documents, timezone availability or typical market prices with precise project-scoping language. Link to substantive shared solution pages rather than duplicating them. Return the revised copy plus an evidence checklist showing which facts were retained, removed or require owner confirmation.
+
+PROMPT 4 — TECHNICAL SEO AND RELEASE REVIEW
+Inspect the actual static export, not just source code. Verify response/canonical intent, sitemap membership, unique titles/descriptions, one H1 per indexable page, internal targets, intended noindex exclusions and meaningful page content. For multilingual alternatives, require equivalent pages and reciprocal links; never use a general country page as an alternative for an unrelated service. Parse JSON-LD, validate entity identity and Service areaServed against visible copy. Confirm robots allows assets and can fetch noindex pages. Ensure sitemaps omit retired/redirected URLs and lastModified reflects real changes. Preserve contact security and track leads only after server acknowledgement. Report findings with exact URLs, severity, reproduction and evidence; do not equate build success with Google indexing or ranking success.
+
+PROMPT 5 — MEASUREMENT AND NEXT ITERATION
+Given a release date, country/main-host Search Console data and verified lead events, compare equal windows and disclose data latency. Separate branded, buyer, informational and irrelevant queries; distinguish a contact click from a received enquiry and a qualified lead. Identify the page and query pairs that improved or declined, possible confounders and changes that need more evidence. Recommend the smallest next experiment with a clear success measure. Do not promise a traffic multiplier, infer causation from one click or recommend repeated indexing submissions.
+
+IMPLEMENTED RELEASE
+Two new substantive solution pages; rewritten existing UAE/UK/Canada hubs; international homepage and services positioning; problem-led discovery cards; early enquiry actions; explicit country service schema; accurate hero points; related case-study/source links; sitemap entries and real modification dates. SEO export validation checks title/description uniqueness, canonical/indexing contracts, schema, markets, discovery paths and internal links. GitHub deployment now runs this check before publishing.
+
+VALIDATION AND ROLLBACK
+Run npm run typecheck; npm run build; python3 scripts/verify-seo-export.py. Review desktop/mobile layouts, enquiry navigation, final production status and live sitemap pages. Record results in release evidence. Preserve existing retired routes and contact backend/security. Roll back with git revert <release-commit> and deploy the revert.
+
+LOCAL RELEASE EVIDENCE
+TypeScript passed; production build passed; export checks passed for 170 HTML pages and 107 sitemap URLs. Unique title/description, canonical, H1, noindex, reciprocal home hreflang, JSON-LD and service areas, sitemap coverage and internal links verified. Mobile preview used 375 CSS pixels with no horizontal page overflow. Canada hub to assistant page to contact flow verified. Final copy refinements re-built and checked. No real customer enquiry was submitted.

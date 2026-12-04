@@ -74,6 +74,28 @@ export function serviceKind(slug: string): ServiceKind {
 }
 
 export function serviceHeadings(navLabel: string, slug: string): ServiceHeadings {
+  const market = {
+    "web-developer-london": "UK businesses",
+    "web-developer-canada": "Canadian businesses",
+    "web-developer-uae": "UAE businesses"
+  }[slug];
+  if (market) return {
+    eyebrow: `Development for ${market}`,
+    problems: "Where your website or workflow needs help",
+    features: "A development scope around your business",
+    bestFor: "Teams this service fits",
+    delivery: "Clear scope, progress reviews and ownership"
+  };
+  if (slug === "fix-ai-generated-website") return {
+    eyebrow: "AI website repair / UAE, UK & Canada", problems: "Where a prototype fails real visitors",
+    features: "A focused repair and launch scope", bestFor: "Projects this review suits",
+    delivery: "Diagnosis, staged fixes and a verifiable release"
+  };
+  if (slug === "ai-chatbot-integration") return {
+    eyebrow: "AI assistant integration / UAE, UK & Canada", problems: "The gap between a demo and a useful assistant",
+    features: "What the integration can include", bestFor: "Teams with a defined question or workflow",
+    delivery: "A pilot with sources, handoff and an operating plan"
+  };
   if (slug === "ai-automation-dubai") {
     return {
       eyebrow: "AI & business automation in Dubai",

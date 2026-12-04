@@ -81,7 +81,9 @@ function serviceJsonLd(page: SeoServicePage) {
     name: page.title,
     description: page.metaDescription,
     provider: { "@id": absoluteUrl("/#person") },
-    areaServed: getAreaServed(page.slug),
+    areaServed: page.areasServed
+      ? page.areasServed.map((name) => ({ "@type": "Country", name }))
+      : getAreaServed(page.slug),
     serviceType: page.navLabel,
     category: "Web Development",
     url,
@@ -110,7 +112,9 @@ function serviceJsonLd(page: SeoServicePage) {
       availability: "https://schema.org/InStock",
       priceSpecification: {
         "@type": "PriceSpecification",
-        priceCurrency: getOfferCurrency(page.slug),
+        ...(page.areasServed && page.areasServed.length > 1
+          ? {}
+          : { priceCurrency: getOfferCurrency(page.slug) }),
         description: "Project pricing depends on scope, platform, integrations, timeline, and required support."
       }
     },
@@ -187,7 +191,7 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
             image={page.image}
             imageAlt={page.imageAlt}
             label={`${page.navLabel} by Anas Tanveer`}
-            points={["Dubai, UAE", "7+ years experience", "Laravel, WordPress, Shopify", "Available for freelance and remote projects"]}
+            points={page.heroPoints ?? ["Dubai, UAE", "7+ years experience", "Laravel, WordPress, Shopify", "Available for freelance and remote projects"]}
           />
           {page.heroCta && (
             <Link href={page.heroCta.href} className="premium-button-gradient mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold">
@@ -405,7 +409,7 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
       </section>
 
       <CTASection
-        title={`Need ${page.navLabel.toLowerCase()} support?`}
+        title={page.heroCta ? "Tell me what you need to improve." : `Need ${page.navLabel.toLowerCase()} support?`}
         text="Send the business problem, current platform, desired result, timeline, and budget range. I will review it and respond with a practical next step."
       />
     </>

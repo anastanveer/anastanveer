@@ -16,9 +16,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = pageMetadata({
-  title: "Full-Stack Laravel Developer in Dubai | Anas Tanveer",
+  title: "Web Developer & AI Integrations | UAE, UK & Canada — Anas Tanveer",
   description:
-    "Dubai web problem solver for Laravel, WordPress, Shopify, dashboards, APIs, ecommerce, speed and SEO-ready business systems.",
+    "Dubai-based developer for UAE, UK and Canadian teams. Fix AI-built websites, improve Shopify stores and connect Laravel, CRM and AI workflows. Explore real project work.",
   path: "/",
   image: "/images/anas-hero-ai-1600.webp"
 });

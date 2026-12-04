@@ -114,7 +114,7 @@ export function Hero() {
             variants={item}
             className="max-w-[24ch] text-balance font-display text-[2.4rem] font-bold leading-[1.04] tracking-[-0.015em] text-white min-[430px]:text-[2.9rem] lg:text-5xl xl:text-[3.4rem]"
           >
-            Full-Stack Laravel Developer in Dubai — I Build Web Systems That Solve{" "}
+            Web Development & AI Integrations That Solve{" "}
             <span className="premium-text">Real Business Problems</span>
           </motion.h1>
 
@@ -127,8 +127,8 @@ export function Hero() {
 
           {/* description */}
           <motion.p variants={item} className="mt-6 max-w-xl text-base leading-7 text-silver/85 md:text-lg md:leading-8">
-            Full-stack Laravel, WordPress, Shopify and Next.js builds — fast, SEO-ready platforms,
-            dashboards and stores engineered around real workflow and conversion problems.
+            Dubai-based Laravel, WordPress, Shopify and Next.js developer for UAE, UK and Canadian teams.
+            I fix unfinished websites, connect business tools and build practical workflows around the problem you need solved.
           </motion.p>
 
           {/* tech chips */}

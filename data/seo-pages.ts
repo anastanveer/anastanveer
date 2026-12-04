@@ -1,4 +1,6 @@
 import { automationPage } from "@/data/automation";
+import { solutionPages } from "@/data/solution-pages";
+import { internationalMarketUpdates } from "@/data/international-markets";
 
 export type SeoServicePage = {
   slug: string;
@@ -10,6 +12,8 @@ export type SeoServicePage = {
   image: string;
   imageAlt: string;
   heroCta?: { label: string; href: string };
+  heroPoints?: string[];
+  areasServed?: string[];
   intro: string[];
   bestFor: string[];
   problems: string[];
@@ -26,7 +30,7 @@ const coreRelated = [
   { label: "Check pricing direction", href: "/pricing" }
 ];
 
-export const seoServicePages: SeoServicePage[] = [
+const existingSeoServicePages: SeoServicePage[] = [
   automationPage,
   {
     slug: "laravel-developer-dubai",
@@ -5287,6 +5291,11 @@ export const seoServicePages: SeoServicePage[] = [
       ...coreRelated
     ]
   }
+];
+
+export const seoServicePages: SeoServicePage[] = [
+  ...solutionPages,
+  ...existingSeoServicePages.map((page) => ({ ...page, ...internationalMarketUpdates[page.slug] }))
 ];
 
 export function getSeoServicePage(slug: string) {

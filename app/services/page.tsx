@@ -20,8 +20,8 @@ const publicServicePages = seoServicePages.filter((page) => routes.some((route) 
 const servicesFaqs = allFaqs.map(({ q, a }) => ({ question: q, answer: a }));
 
 export const metadata: Metadata = pageMetadata({
-  title: "Web Development & AI Automation Services Dubai",
-  description: "Dubai development and automation services: Laravel apps, CRM workflows, API integrations, WordPress, Shopify, dashboards and scoped AI automation pilots.",
+  title: "Website Repairs, AI & Web Development | UAE, UK & Canada",
+  description: "Fix an AI-built website, improve a Shopify store or connect CRM and AI workflows. Remote web development for UAE, UK and Canadian businesses.",
   path: "/services"
 });
 
@@ -101,6 +101,8 @@ const globalSlugs = [
 ];
 
 const specialtySlugs = [
+  "fix-ai-generated-website",
+  "ai-chatbot-integration",
   "ai-automation-dubai",
   "fullstack-developer-dubai",
   "dashboard-development-dubai",
@@ -267,8 +269,8 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl px-5">
           <PageHero
             eyebrow="Services"
-            title="Services for Businesses That Need Web Problems Solved."
-            description="Laravel applications, WordPress websites, Shopify stores, dashboards, APIs, ecommerce, ERP, SEO and speed work planned around the outcome your business needs."
+            title="Turn a Website or Workflow Problem into a Clear Development Scope."
+            description="For UAE, UK and Canadian teams: complete an AI-built site, fix a customer journey, improve Shopify or connect your website, CRM and reporting. Start with the problem and review the relevant work."
             image="/images/services-architecture-760.webp"
             imageAlt="Premium service architecture for Laravel WordPress Shopify ERP and SEO"
             label="Laravel, WordPress, Shopify, dashboards, APIs, ecommerce, ERP and technical SEO."

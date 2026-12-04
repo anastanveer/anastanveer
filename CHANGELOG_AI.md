@@ -4,6 +4,20 @@ Read this before every task to understand what was recently changed and why.
 
 ---
 
+## 2026-12-04 — International solution-led SEO and content
+
+**Authorization/scope:** User explicitly requested deeper implementation for UAE, UK and Canada, professional problem-solving copy, research/content prompts and sitemap updates. Eight-part plan presented before edits. Baseline `18383ab9754543668b91d3844ac4d7c0a4089911`.
+
+**Evidence:** GSC 2 September–1 December: Canada 879 impressions / 1 click; UK 284 / 1 click. Canadian Shopify terms include positions 12.5 and 18.1 with small samples; UK Laravel developer terms remain around 51–61. Domain property includes subdomains and historical retired URLs. UK government, Statistics Canada and prior UAE primary research inform use cases, not market search-volume claims.
+
+**Change:** Added substantive AI-built website repair/completion and AI assistant integration offers. Rewrote existing UAE, UK and Canada hubs around practical deliverables, honest remote engagement, ownership and real project links. Removed unsupported market-hub claims about local presence, guaranteed compliance, entity documentation, market prices and universal availability from their rendered copy. Homepage metadata/hero and shared discovery section now introduce international solutions. Added explicit service-area/hero-point overrides in the existing template, targeted headings, canonical sitemap entries/dates and contextual links. Preserved existing redirects/noindex policy and sister-brand links.
+
+**Maintainability/testing:** New content modules provide typed solution definitions and explicit market overrides; old city variants are not republished. Reusable research, authoring, audit and measurement prompts are in `docs/international-seo-strategy-and-prompts.txt`. Export validation now checks unique titles/descriptions, international service areas and discovery links; GitHub runs it before deployment. Existing form endpoint, spam guards, analytics behavior, dependencies, styles and animations are unchanged. Root layout change is metadata only; hero image priority preserved.
+
+**Risk/rollback:** Shared metadata/template changes affect exported pages; content changes may alter relevance after recrawl. No ranking, lead or search-volume guarantees. Revert the release commit and deploy the revert to restore the prior release. Typecheck and final production build passed; export validation passed for 170 HTML files / 107 sitemap URLs. Desktop/mobile preview and solution-to-contact navigation verified. Live release checks follow deployment; do not claim Google rankings from build checks.
+
+---
+
 ## 2026-12-04 — UAE automation discovery, crawl signals and enquiry measurement
 
 **Authorization:** User requested implementation after reviewing the SEO audit and asked to complete UAE automation positioning and Git work. Baseline `65a917524bafaf862dabb81afa87762a1cff77f2`. Eight-part plan presented before edits; no new packages.

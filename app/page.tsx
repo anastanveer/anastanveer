@@ -31,6 +31,8 @@ const homeFaqs = homeFaqItems.map(({ q, a }) => ({ question: q, answer: a }));
 // De-orphan high-value SEO service/location landing pages. Every href below maps
 // to a real, pre-rendered route folder under /app and exists in data/seo-pages.ts.
 const popularServiceLinks: Array<{ label: string; href: string }> = [
+  { label: "Fix an AI-Built Website", href: "/fix-ai-generated-website/" },
+  { label: "AI Chatbot Integration", href: "/ai-chatbot-integration/" },
   { label: "AI & Business Automation Dubai", href: "/ai-automation-dubai" },
   { label: "Laravel Developer Dubai", href: "/laravel-developer-dubai" },
   { label: "WordPress Developer Dubai", href: "/wordpress-developer-dubai" },

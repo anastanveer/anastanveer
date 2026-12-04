@@ -220,7 +220,7 @@ export function ContactForm() {
         </Field>
       </div>
       <div className="grid gap-3 md:grid-cols-2 md:gap-4">
-        <SelectField label="Project type" name="projectType" options={["AI / Business Automation", "Laravel Web Application", "WordPress Business Website", "Shopify / Ecommerce", "Dashboard / ERP System", "API Integration", "SEO / Speed Optimization"]} />
+        <SelectField label="Project type" name="projectType" options={["AI-Built Website Repair", "AI / Business Automation", "Laravel Web Application", "WordPress Business Website", "Shopify / Ecommerce", "Dashboard / ERP System", "API Integration", "SEO / Speed Optimization"]} />
         <SelectField label="Budget range" name="budget" options={["AED 2.5k - 5k", "AED 5k - 10k", "AED 10k - 25k", "AED 25k+", "Custom quote"]} />
       </div>
       <Field label="Project details">

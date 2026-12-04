@@ -14,10 +14,13 @@ class Page(HTMLParser):
         super().__init__()
         self.meta, self.canonicals, self.alternates = {}, [], []
         self.links, self.schemas, self.h1s, self.buffer = [], [], 0, None
+        self.title, self.in_title = "", False
         self.feed(html)
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == "title":
+            self.in_title = True
         if tag == "meta":
             self.meta[attrs.get("name", "")] = attrs.get("content", "")
         if tag == "link" and attrs.get("rel") == "canonical":
@@ -32,10 +35,14 @@ class Page(HTMLParser):
             self.buffer = ""
 
     def handle_data(self, value):
+        if self.in_title:
+            self.title += value
         if self.buffer is not None:
             self.buffer += value
 
     def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
         if tag == "script" and self.buffer is not None:
             self.schemas.append(json.loads(self.buffer))
             self.buffer = None
@@ -49,11 +56,16 @@ assert pages, "Run npm run build first"
 
 urls = [entry.text for entry in ET.parse(ROOT / "sitemap.xml").findall("{*}url/{*}loc")]
 assert len(urls) == len(set(urls)), "Duplicate sitemap URLs"
+titles, descriptions = set(), set()
 for url in urls:
     path = urlsplit(url).path
     page = pages[path]
     assert page.h1s == 1, (path, "Expected one H1")
     assert page.canonicals == [url], (path, "Canonical mismatch")
+    assert page.title and page.title not in titles, (path, "Missing or duplicate title")
+    assert page.meta.get("description") and page.meta["description"] not in descriptions, (path, "Missing or duplicate description")
+    titles.add(page.title)
+    descriptions.add(page.meta["description"])
     assert "noindex" not in page.meta.get("robots", ""), (path, "Noindex in sitemap")
     if path not in ("/", "/ar/"):
         assert not page.alternates, (path, "Unrelated inherited language alternatives")
@@ -94,6 +106,13 @@ assert {line for line in rules if line.startswith("Disallow:")} == {
 for path in ("/", "/services/"):
     assert "/ai-automation-dubai/" in pages[path].links
 assert "/contact/" in pages["/ai-automation-dubai/"].links
+
+for path in ("/fix-ai-generated-website/", "/ai-chatbot-integration/"):
+    service = next(item for item in pages[path].schemas if item.get("@type") == "Service")
+    assert {area["name"] for area in service["areaServed"]} == {"United Arab Emirates", "United Kingdom", "Canada"}
+    assert "/contact/" in pages[path].links
+    for source in ("/", "/services/"):
+        assert path in pages[source].links, (source, "Missing solution discovery", path)
 
 print(json.dumps({"html_pages": len(pages), "sitemap_urls": len(urls),
                   "checks": "metadata, hreflang, JSON-LD, sitemap, robots and internal links passed"}, indent=2))
