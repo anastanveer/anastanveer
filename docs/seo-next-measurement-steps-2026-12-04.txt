@@ -1,0 +1,14 @@
+SEO measurement and authority — 4 December 2026
+
+Implemented: software/AI solution hubs, country-specific service content, visible answer blocks, sitemap and technical fixes, successful-form lead events, and accurate public profile/review attribution.
+
+Next evidence needed: authenticated keyword data by UAE, UK and Canada. Ahrefs/Windsor plugin suggestions are not confirmation of a connected account. Do not label a term highest-volume or low-difficulty without a dated country-specific export. Prioritise service intent and existing Search Console impressions rather than traffic unrelated to the offered services.
+
+Measurement: compare main-site country/page/query cohorts over equal periods after Google recrawls. Exclude unrelated subdomains and account for redirects. Track successful contact/audit submissions separately from contact clicks. GA4 event implementation alone does not prove collection or a configured key event; verify in the authenticated property before claiming conversion reporting is complete.
+
+Authority: preserve verifiable project examples and ask actual clients for honest platform reviews. Do not publish invented agency awards, issued certifications, offices, rankings or ratings. Do not purchase links or promise rankings.
+
+Optional review request draft, for an existing client to approve and send:
+Hello [Name], thank you for working with me on [project]. If you are comfortable sharing your experience, an honest review on the platform where we worked together would help prospective clients understand the work. Please describe what was delivered and how the collaboration went in your own words. Thank you, Anas.
+
+No review requests or other external messages have been sent.

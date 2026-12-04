@@ -74,11 +74,13 @@ export function Testimonials() {
                 ))}
               </div>
               <span className="text-sm font-semibold text-white light:text-slate-900">4.9 / 5</span>
-              <span className="text-xs text-silver/50 light:text-slate-500">from 6 Fiverr reviews</span>
+              <span className="text-xs text-silver/50 light:text-slate-500">average of 6 selected reviews</span>
             </div>
           </div>
         </Reveal>
       </div>
+
+      <p className="mx-auto mt-4 max-w-6xl px-5 text-sm text-silver/70 light:text-slate-600">Read all current feedback on <a href="https://www.fiverr.com/anasjutt244" className="underline underline-offset-4">Anas Tanveer’s Fiverr profile</a>.</p>
 
       <div className="mx-auto mt-10 grid max-w-6xl gap-5 px-5 md:grid-cols-2 lg:grid-cols-3">
         {testimonials.map((t, i) => <Card key={`${t.name}-${i}`} t={t} />)}

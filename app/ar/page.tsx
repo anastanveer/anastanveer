@@ -308,7 +308,7 @@ export default function ArabicLandingPage() {
             {[
               { value: "+7", label: "سنوات خبرة" },
               { value: "+100", label: "مشروع مُنجز" },
-              { value: "4.9★", label: "تقييم العملاء" },
+              { value: "4.9★", label: "متوسط مراجعات مختارة" },
               { value: "UAE/UK/CA", label: "أسواق عالمية" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-white/8 bg-white/[0.03] p-5 text-center light:border-slate-100 light:bg-slate-50">

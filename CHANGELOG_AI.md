@@ -4,6 +4,14 @@ Read this before every task to understand what was recently changed and why.
 
 ---
 
+## 2026-12-04 — Accurate public identity and selected-review labels
+
+**Authorization/scope:** User authorized remaining necessary SEO fixes; eight-part plan presented. Corrected Fiverr sameAs to the matching anasjutt244 profile; removed confirmed 404 Stack Overflow and unverified Upwork identity links. Removed unsupported award statements and degree/certification markup that described skills without identifying an issued credential from Person schema. Clearly labelled 4.9 as the average of six selected reviews, preserved all individual ratings and quotes, and added visible review-source/profile links. Corrected unsupported review-country description. No new aggregate review schema, external messages, or dependencies.
+
+**Validation/rollback:** Production typecheck, build and SEO export validation passed: 171 HTML files, 108 sitemap URLs. Revert this focused commit to roll back. Exact keyword volume still requires an authenticated research data connection; plugin suggestions alone do not establish access.
+
+---
+
 ## 2026-12-04 — Commercial software hub and visible answer blocks
 
 **Authorization:** User requested broader competitive commercial keywords, full SEO/AEO implementation and software-provider visibility. Eight-part plan presented. Baseline `150c8bf981bc85c55877ed423b1a69784bbbe206`.

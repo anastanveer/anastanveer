@@ -509,35 +509,6 @@ export function jsonLdForPage(path: string, breadcrumbs: Array<{ name: string; u
         { "@id": "https://arsdeveloper.co.uk/#organization" },
         { "@id": "https://torontobytes.ca/#organization" }
       ],
-      hasCredential: [
-        {
-          "@type": "EducationalOccupationalCredential",
-          credentialCategory: "degree",
-          name: "Full-Stack Web Development",
-          description: "7+ years professional experience in full-stack web development with Laravel, PHP, React, MySQL, REST APIs and modern web frameworks."
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          credentialCategory: "certification",
-          name: "Laravel Application Development",
-          description: "Expert-level Laravel development: custom platforms, APIs, dashboards, ERP, SaaS, and scalable backend architecture."
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          credentialCategory: "certification",
-          name: "Shopify Development & Conversion Optimisation"
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          credentialCategory: "certification",
-          name: "Technical SEO & Core Web Vitals Optimisation"
-        }
-      ],
-      award: [
-        "100+ Successful Web Development Projects Delivered",
-        "4.9-star client rating across international projects",
-        "Top Rated Freelancer — Fiverr Web Development"
-      ],
       numberOfEmployees: { "@type": "QuantitativeValue", value: 1 },
       contactPoint: [
         {
@@ -565,9 +536,7 @@ export function jsonLdForPage(path: string, breadcrumbs: Array<{ name: string; u
         "https://dev.to/anastanveer",
         "https://github.com/anastanveer",
         "https://www.goodfirms.co/company/anastanveer",
-        "https://stackoverflow.com/users/anastanveer",
-        "https://www.upwork.com/freelancers/anastanveer",
-        "https://www.fiverr.com/anastanveer"
+        "https://www.fiverr.com/anasjutt244"
       ],
       knowsAbout: [
         ...keywords,

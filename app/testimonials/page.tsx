@@ -128,7 +128,7 @@ export default function TestimonialsPage() {
       <JsonLd
         data={pageTypeSchema("CollectionPage", "/testimonials", {
           name: "Client Reviews & Testimonials — Anas Tanveer Web Developer Dubai",
-          description: "Verified client reviews for Anas Tanveer. Laravel, WordPress, Shopify, dashboard and API projects reviewed by international clients from UK, France, Ireland, Canada and UAE.",
+          description: "Six selected client reviews for Anas Tanveer covering Laravel, WordPress, Shopify, dashboard and API projects.",
           items: reviews.map((r, index) => ({
             name: `${r.author} — ${r.project}`,
             url: `${absoluteUrl("/testimonials")}#review-${index + 1}`,
@@ -162,7 +162,9 @@ export default function TestimonialsPage() {
             </p>
           </div>
 
-          {/* Aggregate score */}
+          <p className="mb-6 text-sm text-silver/70 light:text-slate-600">View all current feedback on <a className="underline underline-offset-4" href="https://www.fiverr.com/anasjutt244">Anas Tanveer’s Fiverr profile</a>. Business profiles: <a className="underline underline-offset-4" href="https://clutch.co/profile/anastanveer">Clutch</a> and <a className="underline underline-offset-4" href="https://www.goodfirms.co/company/anastanveer">GoodFirms</a>.</p>
+
+          {/* Selected review average */}
           <div className="mb-10 flex flex-wrap items-center gap-6 rounded-2xl border border-amber-400/20 bg-amber-400/8 px-6 py-5 light:border-amber-200 light:bg-amber-50">
             <div className="text-center">
               <p className="font-display text-5xl font-bold text-amber-400">{avgRating}</p>
@@ -171,8 +173,8 @@ export default function TestimonialsPage() {
             </div>
             <div className="h-12 w-px bg-white/10 light:bg-slate-200" />
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-white light:text-slate-950">{reviews.length} verified reviews</p>
-              <p className="text-xs text-silver/60 light:text-slate-500">Verified client reviews from completed projects</p>
+              <p className="text-sm font-semibold text-white light:text-slate-950">{reviews.length} selected Fiverr reviews</p>
+              <p className="text-xs text-silver/60 light:text-slate-500">Average of the selected reviews shown below; not the current overall Fiverr rating.</p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {["Laravel", "WordPress", "Shopify", "Dashboard", "API"].map((tag) => (
                   <span key={tag} className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-silver/65 light:border-slate-200 light:bg-white light:text-slate-600">
