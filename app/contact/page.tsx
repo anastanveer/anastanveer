@@ -13,7 +13,7 @@ import { jsonLdForPage, faqSchema, pageMetadata, pageTypeSchema } from "@/lib/se
 const contactFaqs = contactFaqItems.map(({ q, a }) => ({ question: q, answer: a }));
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Anas Tanveer | Hire a Web Developer — Dubai, UK & Canada",
+  title: "Contact Anas Tanveer | Web Developer Dubai, UK & Canada",
   description: "Get in touch with Anas Tanveer to hire a web developer in Dubai, UK or Canada for Laravel, WordPress, Shopify, React, Next.js, dashboards, ERP, CRM, SaaS, APIs and website speed fixes.",
   path: "/contact",
   extraKeywords: ["Hire Web Developer Dubai", "Contact Laravel Developer Dubai", "Hire Full Stack Developer UAE", "Web Developer for Hire Dubai", "Freelance Developer Dubai Contact", "Hire Web Developer London", "Hire Web Developer UK", "Hire Web Developer Canada", "Contact Laravel Developer UK", "Hire Shopify Developer Canada"]

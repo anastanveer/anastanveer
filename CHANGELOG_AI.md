@@ -197,3 +197,17 @@ Read this before every task to understand what was recently changed and why.
   `/dashboard-development-dubai`. Search Console (7 Sep - 6 Dec 2026) showed the
   e-invoicing post was the only post earning clicks and did not link to the new page.
 - Build: typecheck clean, 112 sitemap URLs, `verify-seo-export.py` passed.
+
+## 2026-12-08 — Audit fixes and clearer business-system service targeting
+
+- Page JSON-LD now references global entities emitted once by the layout. The blog index retains its single richer Blog definition.
+- Resolve 23 indexable title-length exceptions with authored titles; four business-system H1s now start with their service and market intent. Existing URL paths are preserved.
+- Replace the large left WhatsApp overlay with an accessible right-edge icon above the assistant so the Shopify enquiry CTA remains available.
+- Canonicalise HTTP/www together in .htaccess. Hosting-level HTTPS redirects still require separate live verification.
+- Extend export checks to enforce title/description limits and detect duplicate IDs across separate JSON-LD script blocks.
+- Validation: typecheck and build passed; 176 HTML pages and 113 sitemap URLs passed export verification after integration with the concurrent PackSlip update. Local mobile/desktop render and CTA hit-test checks are recorded in the audit workspace.
+- Risk: shared metadata/schema; no root-layout, routing, auth, contact backend, package or tracking changes.
+- Keyword metrics: Ahrefs access returned Insufficient plan; candidates are based on service relevance and public intent, not invented CPC estimates.
+- Rollback: git revert this commit and redeploy.
+
+- Integration: retains e134e17 (published PackSlip Free Core / AI Pro copy and project assets) without conflict.

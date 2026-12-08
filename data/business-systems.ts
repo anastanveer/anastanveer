@@ -30,7 +30,7 @@ export const businessSystemPages: SeoServicePage[] = [
   {
     slug: "e-invoicing-software-uae",
     navLabel: "E-Invoicing & VAT Invoicing Software UAE",
-    title: "Invoicing Software Built for UAE VAT and Ready for E-Invoicing.",
+    title: "E-Invoicing Software UAE for VAT-Ready Business Workflows",
     metaTitle: "E-Invoicing Software UAE | VAT Invoicing & ERP Integration",
     metaDescription: "Custom invoicing for UAE businesses: TRN tax invoices, credit notes, VAT reports and payment links, structured so your system is ready for UAE e-invoicing.",
     keywords: ["e-invoicing software UAE", "e-invoicing UAE developer", "VAT invoicing software Dubai", "tax invoice software UAE", "ERP e-invoicing integration UAE"],
@@ -72,7 +72,7 @@ export const businessSystemPages: SeoServicePage[] = [
   {
     slug: "shopify-app-development",
     navLabel: "Shopify App Development",
-    title: "Shopify Apps From a Developer Who Runs One on the App Store.",
+    title: "Shopify App Development for Custom Store Workflows",
     metaTitle: "Shopify App Development | Custom & Public Shopify Apps",
     metaDescription: "Custom and public Shopify app development: embedded admin tools, order documents, fulfilment, checkout functions and automation, by the developer of PackSlip.",
     keywords: ["Shopify app development", "Shopify app developer Dubai", "custom Shopify app", "Shopify plugin development", "Shopify automation app"],
@@ -116,8 +116,8 @@ export const businessSystemPages: SeoServicePage[] = [
   {
     slug: "whatsapp-automation-dubai",
     navLabel: "WhatsApp Business Automation Dubai",
-    title: "WhatsApp Automation Connected to Your CRM, Orders and Bookings.",
-    metaTitle: "WhatsApp Automation Dubai | WhatsApp Business API Integration",
+    title: "WhatsApp Automation Dubai for CRM, Orders and Bookings",
+    metaTitle: "WhatsApp Automation Dubai | Business API Integration",
     metaDescription: "WhatsApp Business API integration for UAE companies: order updates, booking reminders, lead capture into your CRM and reply-to-confirm flows on the official platform.",
     keywords: ["WhatsApp automation Dubai", "WhatsApp Business API integration UAE", "WhatsApp CRM integration Dubai", "WhatsApp chatbot Dubai", "WhatsApp API developer UAE"],
     image, imageAlt: "Architecture connecting the WhatsApp Business Platform to CRM, orders and booking systems",
@@ -158,7 +158,7 @@ export const businessSystemPages: SeoServicePage[] = [
   {
     slug: "real-estate-crm-dubai",
     navLabel: "Real Estate CRM & Automation Dubai",
-    title: "A CRM for Dubai Property Teams That Follows the Deal, Not Just the Lead.",
+    title: "Real Estate CRM Dubai for Leads, Viewings and Deals",
     metaTitle: "Real Estate CRM Dubai | Property CRM & Automation Software",
     metaDescription: "Custom real estate CRM for Dubai brokerages and property managers: portal leads, viewings, owner confirmations, commission invoices and automated follow-up.",
     keywords: ["real estate CRM Dubai", "property CRM software UAE", "real estate automation Dubai", "property management software Dubai", "custom CRM for brokerage Dubai"],
@@ -274,7 +274,7 @@ export const businessSystemDepth: Record<string, DepthSection[]> = {
     ] },
     { heading: "A workshop platform in English and Arabic", body: [
       "For UAE vehicle workshops I built a multi-branch platform with a full right-to-left Arabic interface. A car is checked in with its plate and history, inspected with photographs and a damage map, and estimated; the customer approves the estimate from a link without creating an account. Work is tracked against a server clock, parts move through an append-only ledger, and the job ends with quality control, an invoice, payment at a cashier shift and delivery with a signature.",
-      "Purchasing uses three-way matching between order, receipt and supplier invoice. The platform has more than a thousand automated tests and is being prepared for launch. I mention the tests because an ERP is trusted with money and stock, and a system that cannot prove its own arithmetic should not be."
+      "Purchasing uses three-way matching between order, receipt and supplier invoice. The platform has an automated test suite and is being prepared for launch. I mention the tests because an ERP is trusted with money and stock, and a system that cannot prove its own arithmetic should not be."
     ] },
     { heading: "Why ERP projects are built in phases", body: [
       "Replacing everything at once is how ERP projects fail. The first phase should be the area that hurts most, usually stock or sales and invoicing, run alongside the existing method until the figures agree. Purchasing, accounts and reporting follow, each as its own fixed quote, each used in the real operation before the next begins.",

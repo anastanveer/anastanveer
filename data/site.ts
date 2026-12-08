@@ -1089,7 +1089,7 @@ export const blogs: BlogPost[] = [
     ]
   },
   {
-    "title": "Website Cost in Dubai: A Scope and Quote Comparison Worksheet",
+    "title": "Website Cost Dubai | Scope & Quote Comparison Worksheet",
     "slug": "website-cost-dubai-2026",
     "excerpt": "Compare website proposals by deliverables, ownership and recurring costs. Includes an illustrative AED budget rather than unsupported market averages.",
     "tag": "Pricing",
@@ -1097,7 +1097,7 @@ export const blogs: BlogPost[] = [
     "publishedAt": "2026-08-06T10:00:00+04:00",
     "updatedAt": "2026-10-13",
     "readingTime": "3 min read",
-    "seoTitle": "Website Cost in Dubai: A Scope and Quote Comparison Worksheet",
+    "seoTitle": "Website Cost Dubai | Scope & Quote Comparison Worksheet",
     "seoDescription": "Compare website proposals by deliverables, ownership and recurring costs. Includes an illustrative AED budget rather than unsupported market averages.",
     "takeaways": [
       "Compare matching deliverables and exclusions.",
@@ -1540,7 +1540,7 @@ export const blogs: BlogPost[] = [
     "revisionNote": "Revised 13 October 2026: a practical decision framework. Examples are illustrative; no measured client result or guaranteed commercial outcome is claimed."
   },
   {
-    "title": "AI Search Visibility: Publish Useful Answers and Measure Honestly",
+    "title": "AI Search Visibility | Useful Answers & Honest Measurement",
     "slug": "aeo-geo-ai-search-optimization-guide",
     "excerpt": "A practical way to improve answer-focused content, preserve crawl access and record AI referrals without promising citations or special markup shortcuts.",
     "tag": "AI Search",
@@ -1548,7 +1548,7 @@ export const blogs: BlogPost[] = [
     "publishedAt": "2026-09-10T10:00:00+04:00",
     "updatedAt": "2026-10-13",
     "readingTime": "3 min read",
-    "seoTitle": "AI Search Visibility: Publish Useful Answers and Measure Honestly",
+    "seoTitle": "AI Search Visibility | Useful Answers & Honest Measurement",
     "seoDescription": "A practical way to improve answer-focused content, preserve crawl access and record AI referrals without promising citations or special markup shortcuts.",
     "takeaways": [
       "Choose a question your customers need answered before making a decision. Write the answer in plain language, then show the assumptions, steps and limitations. For example, an integration article should explain duplicate events and failure handling, not simply promise seamless automation.",
@@ -1602,7 +1602,7 @@ export const blogs: BlogPost[] = [
     "revisionNote": "Revised 13 October 2026: a practical decision framework. Examples are illustrative; no measured client result or guaranteed commercial outcome is claimed."
   },
   {
-    "title": "Business Dashboard Specification: Metrics, Permissions and Acceptance Tests",
+    "title": "Business Dashboard | Metrics, Permissions & Acceptance Tests",
     "slug": "custom-business-dashboard-development-dubai",
     "excerpt": "A practical dashboard brief for UAE teams: define metrics, reconcile source data, control access and test exports before choosing the charts.",
     "tag": "Dashboards",
@@ -1610,7 +1610,7 @@ export const blogs: BlogPost[] = [
     "publishedAt": "2026-09-15T10:00:00+04:00",
     "updatedAt": "2026-10-13",
     "readingTime": "3 min read",
-    "seoTitle": "Business Dashboard Specification: Metrics, Permissions and Acceptance Tests",
+    "seoTitle": "Business Dashboard | Metrics, Permissions & Acceptance Tests",
     "seoDescription": "A practical dashboard brief for UAE teams: define metrics, reconcile source data, control access and test exports before choosing the charts.",
     "takeaways": [
       "Define each metric before choosing a chart.",
@@ -2256,7 +2256,7 @@ export const blogs: BlogPost[] = [
     ]
   },
   {
-    "title": "Shopify Product-Page Audit: Variants, Size Guides and Buying Friction",
+    "title": "Shopify Product-Page Audit | Variants, Sizing & Buying",
     "slug": "shopify-conversion-fixes",
     "excerpt": "Test the product decisions shoppers actually make: choosing a variant, understanding size, seeing availability and recovering from errors.",
     "tag": "Shopify",
@@ -2264,7 +2264,7 @@ export const blogs: BlogPost[] = [
     "publishedAt": "2026-04-30",
     "updatedAt": "2026-10-13",
     "readingTime": "3 min read",
-    "seoTitle": "Shopify Product-Page Audit: Variants, Size Guides and Buying Friction",
+    "seoTitle": "Shopify Product-Page Audit | Variants, Sizing & Buying",
     "seoDescription": "Test the product decisions shoppers actually make: choosing a variant, understanding size, seeing availability and recovering from errors.",
     "takeaways": [
       "Test the full variant-to-cart path.",
@@ -2485,7 +2485,7 @@ export const blogs: BlogPost[] = [
     publishedAt: "2026-05-10",
     updatedAt: "2026-05-13",
     readingTime: "7 min read",
-    seoTitle: "How to Hire a Laravel Developer: Full Checklist for Business Owners",
+    seoTitle: "Hire a Laravel Developer | Business Owner Checklist",
     seoDescription: "Learn what to check when you hire a Laravel developer — skills, portfolio, code quality, dashboards, APIs, security and communication for custom web projects.",
     takeaways: ["Check portfolio for real business problems solved", "Verify API and database design skills", "Ensure communication and documentation standards match your needs"],
     sections: [
@@ -2521,7 +2521,7 @@ export const blogs: BlogPost[] = [
     publishedAt: "2026-05-10",
     updatedAt: "2026-05-13",
     readingTime: "6 min read",
-    seoTitle: "Remote Full Stack Developer vs Local Agency: Which Is Better?",
+    seoTitle: "Remote Full Stack Developer vs Local Agency | Guide",
     seoDescription: "Compare remote full stack developers vs local agencies for cost, quality, communication and long-term web project maintenance.",
     takeaways: ["Remote developers offer faster starts and lower overhead", "Agencies add process but cost more", "Match the engagement type to your project complexity"],
     sections: [
@@ -2585,7 +2585,7 @@ export const blogs: BlogPost[] = [
     ]
   },
   {
-    title: "WordPress Developer for Hire: Freelancer vs Agency vs Dedicated Developer",
+    title: "Hire a WordPress Developer | Freelancer vs Agencyeloper",
     slug: "wordpress-developer-for-hire-guide",
     excerpt: "How to choose the right type of WordPress developer for your project — business website, WooCommerce store, speed optimization or ongoing maintenance.",
     tag: "WordPress",
@@ -2593,7 +2593,7 @@ export const blogs: BlogPost[] = [
     publishedAt: "2026-05-12",
     updatedAt: "2026-05-13",
     readingTime: "6 min read",
-    seoTitle: "WordPress Developer for Hire: Freelancer vs Agency vs Dedicated Dev",
+    seoTitle: "Hire a WordPress Developer | Freelancer vs Agency",
     seoDescription: "Compare freelancer, agency and dedicated WordPress developers for business websites, WooCommerce, speed fixes and custom theme builds.",
     takeaways: ["Match developer type to project complexity", "Verify speed and SEO knowledge before hiring", "Prioritize developers who ask about the business goal first"],
     sections: [
@@ -2774,7 +2774,7 @@ export const blogs: BlogPost[] = [
     publishedAt: "2026-05-13",
     updatedAt: "2026-05-13",
     readingTime: "7 min read",
-    seoTitle: "SaaS Web Application Developer: Plan Your First SaaS Platform",
+    seoTitle: "SaaS Web Application Developer | Plan Your First Platform",
     seoDescription: "Find the right SaaS web application developer and plan a scalable platform with the right architecture, user roles and monetisation logic.",
     takeaways: ["Start with one user workflow, not a full feature set", "Subscription logic and user roles must be planned before development", "Laravel is a proven stack for SaaS MVPs"],
     sections: [
@@ -2918,7 +2918,7 @@ export const blogs: BlogPost[] = [
     publishedAt: "2026-05-13",
     updatedAt: "2026-05-13",
     readingTime: "8 min read",
-    seoTitle: "ERP Software Development: Custom Build vs Off-the-Shelf Guide",
+    seoTitle: "ERP Software Development | Custom vs Off-the-Shelf",
     seoDescription: "Decide between custom ERP software development and off-the-shelf tools with this practical guide for founders and operations directors.",
     takeaways: ["Off-the-shelf ERP works until the workflow becomes too specific", "Custom ERP development has higher upfront cost but lower long-term total cost", "Data ownership and integration flexibility are the key advantages of custom builds"],
     sections: [
@@ -3026,7 +3026,7 @@ export const blogs: BlogPost[] = [
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-14",
     readingTime: "6 min read",
-    seoTitle: "API Integration Services: Business Guide to Cost and Planning",
+    seoTitle: "API Integration Services | Business Cost & Planning Guide",
     seoDescription: "Learn what API integration involves for business systems, how to plan it correctly, what it costs, and how to avoid the most common integration failures.",
     takeaways: ["Define data flow before any development starts", "Third-party API rate limits and versioning must be planned for", "Error handling and fallback logic are as important as the integration itself"],
     sections: [
@@ -3108,7 +3108,7 @@ export const blogs: BlogPost[] = [
     ]
   },
   {
-    "title": "WordPress Speed Audit: Find the Bottleneck Before Adding Plugins",
+    "title": "WordPress Speed Audit | Find the Bottleneck First",
     "slug": "wordpress-speed-optimization",
     "excerpt": "A repeatable WordPress speed audit covering cache states, slow server responses, images, scripts and regression checks—with a worksheet for recording results.",
     "tag": "WordPress",
@@ -3116,7 +3116,7 @@ export const blogs: BlogPost[] = [
     "publishedAt": "2026-06-05",
     "updatedAt": "2026-10-13",
     "readingTime": "4 min read",
-    "seoTitle": "WordPress Speed Audit: Find the Bottleneck Before Adding Plugins",
+    "seoTitle": "WordPress Speed Audit | Find the Bottleneck First",
     "seoDescription": "A repeatable WordPress speed audit covering cache states, slow server responses, images, scripts and regression checks—with a worksheet for recording results.",
     "takeaways": [
       "Compare like-for-like measurements.",
@@ -3181,7 +3181,7 @@ export const blogs: BlogPost[] = [
     "revisionNote": "Revised 13 October 2026: replaced unsupported percentage improvements with a reproducible audit and measurement worksheet. No client benchmark is claimed."
   },
   {
-    "title": "Reliable API Integrations: Webhooks, Retries and Laravel Boundaries",
+    "title": "Reliable API Integrations | Laravel Webhooks & Retries",
     "slug": "laravel-api-development",
     "excerpt": "Design an integration that handles duplicate events, delayed deliveries and failed dependencies. Includes a worked event flow and an acceptance-test checklist.",
     "tag": "Laravel",
@@ -3189,7 +3189,7 @@ export const blogs: BlogPost[] = [
     "publishedAt": "2026-05-24",
     "updatedAt": "2026-10-13",
     "readingTime": "4 min read",
-    "seoTitle": "Reliable API Integrations: Webhooks, Retries and Laravel Boundaries",
+    "seoTitle": "Reliable API Integrations | Laravel Webhooks & Retries",
     "seoDescription": "Design an integration that handles duplicate events, delayed deliveries and failed dependencies. Includes a worked event flow and an acceptance-test checklist.",
     "takeaways": [
       "Design for duplicates and delayed events.",
@@ -3331,7 +3331,7 @@ export const blogs: BlogPost[] = [
     "revisionNote": "Revised 13 October 2026: consolidates overlapping UK city and platform hiring guides. Unsupported local-rate benchmarks have been removed; this is procurement guidance, not legal advice."
   },
   {
-    "title": "Hiring a Web Developer in Canada: Data, Language and Delivery Checklist",
+    "title": "Hire a Web Developer in Canada | Data & Delivery Checklist",
     "slug": "web-developer-canada-cities-guide",
     "excerpt": "A project checklist for Canadian businesses covering provinces, bilingual workflows, consent records, currencies, timezones and acceptance tests.",
     "tag": "Strategy",
@@ -3339,7 +3339,7 @@ export const blogs: BlogPost[] = [
     "publishedAt": "2026-08-19",
     "updatedAt": "2026-10-13",
     "readingTime": "4 min read",
-    "seoTitle": "Hiring a Web Developer in Canada: Data, Language and Delivery Checklist",
+    "seoTitle": "Hire a Web Developer in Canada | Data & Delivery Checklist",
     "seoDescription": "A project checklist for Canadian businesses covering provinces, bilingual workflows, consent records, currencies, timezones and acceptance tests.",
     "takeaways": [
       "Confirm requirements for your organization and province.",
@@ -3404,7 +3404,7 @@ export const blogs: BlogPost[] = [
     "revisionNote": "Revised 13 October 2026: combines overlapping Canadian hiring guides and replaces blanket compliance and rate claims with specific scoping questions and official references."
   },
   {
-    "title": "Hiring a Web Developer in Australia: Scope, Support and Handover",
+    "title": "Hire a Web Developer in Australia | Scope & Handover",
     "slug": "web-developer-australia-cities-guide",
     "excerpt": "An Australian website procurement checklist for remote delivery, regional testing, privacy scoping, AUD proposals and long-term ownership.",
     "tag": "Strategy",
@@ -3412,7 +3412,7 @@ export const blogs: BlogPost[] = [
     "publishedAt": "2026-10-11",
     "updatedAt": "2026-10-13",
     "readingTime": "4 min read",
-    "seoTitle": "Hiring a Web Developer in Australia: Scope, Support and Handover",
+    "seoTitle": "Hire a Web Developer in Australia | Scope & Handover",
     "seoDescription": "An Australian website procurement checklist for remote delivery, regional testing, privacy scoping, AUD proposals and long-term ownership.",
     "takeaways": [
       "Name the timezone and support owner.",

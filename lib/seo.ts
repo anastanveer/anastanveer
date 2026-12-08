@@ -453,7 +453,7 @@ export function pageMetadata({
   };
 }
 
-export function jsonLdForPage(path: string, breadcrumbs: Array<{ name: string; url: string }> = []) {
+export function jsonLdForPage(path: string, breadcrumbs: Array<{ name: string; url: string }> = [], includeSiteEntities = false) {
   const pageUrl = absoluteUrl(path);
   const defaultBreadcrumbs = breadcrumbs.length
     ? breadcrumbs
@@ -1035,7 +1035,7 @@ export function jsonLdForPage(path: string, breadcrumbs: Array<{ name: string; u
           url: absoluteUrl("/blog")
         }
       : null
-    ].filter(Boolean)
+    ].filter((item) => item && (includeSiteEntities || ["WebPage", "BreadcrumbList"].includes(String(item["@type"]))))
   };
 }
 
@@ -1055,7 +1055,7 @@ export function faqSchema(faqs: Array<{ question: string; answer: string }>) {
 }
 
 export function siteJsonLd() {
-  const graph = jsonLdForPage("/")["@graph"]
+  const graph = jsonLdForPage("/", [], true)["@graph"]
     .filter((item) => {
       if (!item || typeof item !== "object" || !("@type" in item)) return false;
       return !["WebPage", "BreadcrumbList", "Blog"].includes(String(item["@type"]));

@@ -70,6 +70,8 @@ for url in urls:
     assert page.h1s == 1, (path, "Expected one H1")
     assert page.canonicals == [url], (path, "Canonical mismatch")
     assert page.title and page.title not in titles, (path, "Missing or duplicate title")
+    assert len(page.title) <= 60, (path, "Title exceeds 60 characters", len(page.title))
+    assert len(page.meta.get("description", "")) <= 160, (path, "Description exceeds 160 characters")
     assert page.meta.get("description") and page.meta["description"] not in descriptions, (path, "Missing or duplicate description")
     titles.add(page.title)
     descriptions.add(page.meta["description"])
@@ -85,10 +87,9 @@ for entry in ET.parse(ROOT / "sitemap-images.xml").findall("{*}url/{*}loc"):
     assert entry.text in urls, (entry.text, "Noncanonical image sitemap page")
 
 for path, page in pages.items():
-    for schema in page.schemas:
-        graph = schema.get("@graph", [schema])
-        ids = [item["@id"] for item in graph if "@id" in item]
-        assert len(ids) == len(set(ids)), (path, "Duplicate IDs within graph")
+    nodes = [item for schema in page.schemas for item in schema.get("@graph", [schema])]
+    ids = [item["@id"] for item in nodes if "@id" in item]
+    assert len(ids) == len(set(ids)), (path, "Duplicate IDs across JSON-LD scripts")
     for href in page.links:
         link = urlsplit(href)
         if link.scheme not in ("", "http", "https") or link.netloc not in ("", "anastanveer.com"):

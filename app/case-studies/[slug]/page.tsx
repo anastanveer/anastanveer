@@ -39,13 +39,18 @@ export function generateStaticParams() {
   return caseStudies.map((cs) => ({ slug: cs.slug }));
 }
 
+const caseStudyMetaTitles: Record<string, string> = {
+  "trading-platform-prop-firm-dubai": "Trading Platform & Calculator System | Case Study",
+  "shopify-conversion-optimization-size-mapping": "Shopify Size Mapping & Product UX | Case Study",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const study = caseStudies.find((cs) => cs.slug === slug);
   if (!study) return pageMetadata({ title: "Case Study | Anas Tanveer", description: "", path: "/case-studies" });
 
   return pageMetadata({
-    title: `${study.title} | Case Study`,
+    title: caseStudyMetaTitles[slug] ?? `${study.title} | Case Study`,
     description: `${study.challenge.slice(0, 155)}`,
     path: `/case-studies/${slug}`,
     image: study.images[0],
