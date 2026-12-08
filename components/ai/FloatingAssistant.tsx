@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Bot, Send, Sparkles, X } from "lucide-react";
 
@@ -79,7 +79,8 @@ export function FloatingAssistant() {
   const inputRef = useRef<HTMLInputElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
 
-  const whatsappHref = useMemo(() => `https://wa.me/${whatsappNumber}?text=${buildWhatsAppText(messages)}`, [messages]);
+  // Keep free text out of the DOM href: automatic outbound analytics can read it.
+  const whatsappHref = `https://wa.me/${whatsappNumber}`;
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -197,6 +198,10 @@ export function FloatingAssistant() {
 
               <a
                 href={whatsappHref}
+                onClick={(event) => {
+                  event.preventDefault();
+                  window.open(`${whatsappHref}?text=${buildWhatsAppText(messages)}`, "_blank", "noopener,noreferrer");
+                }}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-emerald/25 bg-emerald/15 px-4 text-sm font-semibold text-emerald transition hover:bg-emerald/20"

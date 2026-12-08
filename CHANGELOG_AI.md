@@ -4,6 +4,18 @@ Read this before every task to understand what was recently changed and why.
 
 ---
 
+## 2026-12-08 — Conversion tracking and performance audit
+
+**Authorization:** User requested GA4/GSC audit, separate success/WhatsApp/CV/PackSlip conversion events, duplicate/PII safeguards and pre/post performance evidence. Eight-part plan presented. Baseline `9878633ff5de3d611889d2c9e51f08b8b5094056`.
+
+**Changes:** Preserve `generate_lead` with fixed form_name, require strict server acknowledgement and deduplicate response processing; synchronous in-flight guards protect both forms. One delegated listener pair emits `whatsapp_click`, `cv_download`, `packslip_app_store_click`; email/phone contact_click remains. Explicit GA4 routing and fixed allowlisted labels avoid Ads duplication and user-input parameters. Initial GA4 context strips URL query/fragment and referrer paths. Assistant brief removed from DOM href while preserving user-chosen WhatsApp handoff. Form action is the existing POST endpoint. Existing analytics IDs, spam protection, metadata/schema, URLs, redirects and indexing policy retained. CI now runs tracking and export checks; no dependencies added.
+
+**Evidence:** Authenticated reporting extracts and the dated pre/post audit are retained locally in the workspace audit-reports folder. The initial short-window comparison does not establish engagement or qualified-enquiry uplift. Public live/build sitemap sets both contain 113 URLs, unchanged; sampled key pages return 200/self-canonical. Event semantics and operational verification are documented in docs/analytics-measurement-runbook.txt.
+
+**Verification/limits:** 45 regression checks passed with mocked transport; typecheck/build/SEO export passed. Browser access unavailable in this chat despite the owner's logged-in profile; reporting connector offers no GA4 writes. Key-event Admin configuration, enhanced measurement/redaction audit, GSC UI inspection and live DebugView/network verification remain explicit follow-ups. No fake production lead, email, purchase, goal import or account setting change made. Revert the focused release commit and redeploy to roll back.
+
+---
+
 ## 2026-12-04 — Evidence-first homepage design
 
 **Authorization:** User requested professional UI, stronger client trust and an agent review. Eight-part plan presented; existing authorization covers implementation/deployment. Baseline `af541d52e645e1c38d112114786efaa345b00e71`. Independent read-only agent review completed.

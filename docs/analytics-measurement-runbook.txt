@@ -1,0 +1,44 @@
+ANASTANVEER.COM CONVERSION MEASUREMENT
+Tracking release: 8 December 2026
+
+IMPLEMENTED TRACKING CONTRACT
+- generate_lead: emitted only after /api/contact returns an OK response and JSON success === true. form_name is project_enquiry or website_audit. Keep this existing event name to retain its historical series. A thank-you page view, form_start or submit-button click is not a lead.
+- whatsapp_click: one WhatsApp link activation; contact_method=whatsapp. This is contact intent, not proof a message was sent or a client acquired.
+- cv_download: activation of the exact first-party CV PDF link; document_name=developer_cv. This is download intent, not proof the transfer completed or a recruiter read it.
+- packslip_app_store_click: activation of apps.shopify.com/packslip-dev, including its optional trailing slash/query; product_name=packslip. This is store intent, not an app installation or paid merchant.
+- contact_click: existing email/telephone intent retained. WhatsApp now uses only whatsapp_click, not an additional contact_click.
+
+DUPLICATION & PRIVACY CONTROLS
+One delegated click/auxclick listener pair, with cleanup on unmount. One physical event is processed once; repeat activation of the same link within 1.5 seconds is collapsed. Later deliberate clicks count again. Right-clicks, lookalike domains and unrelated PDF/store links do not count. Both forms synchronously latch in-flight submission, including the reCAPTCHA wait, and allow retries after failures subject to the unchanged rate limit. A successful Response object cannot be recorded twice.
+
+Custom events explicitly route to G-3DEZL0WXWD, not the Ads destination. Payloads contain only fixed labels, measurement_version=2026_12_08, the server-owned canonical page without query/fragment, and referrer origin. No names, email addresses, phone numbers, project text, budgets, website-audit inputs, destination URLs, chat text, user IDs or submission/transaction identifiers are passed. No new cookies or persistent deduplication identifiers were added. GA4's existing pseudonymous browser/session collection is not removed by these changes.
+
+Initial GA4 page context is sanitized in the existing bootstrap; the GA4 and AW-658923491 Ads IDs and the single tag loader remain. Canonical metadata appears before the bootstrap in the export. Form destinations are explicitly the fixed POST /api/contact path, preventing a URL query from becoming an automatic form destination. Assistant conversation text stays out of the DOM href; it is passed to WhatsApp only on the visitor's chosen handoff. Do not treat any assistant interaction as a successful enquiry.
+
+Existing enhanced-measurement click/file_download events may coexist as diagnostic observations. Do not derive the four custom events again in GA4/GTM, or mark generic click, file_download, form_start, form_submit or thank-you views as additional conversions for the same action. No automatic-measurement setting has been silently disabled. Admin-side settings, redaction, event-generation rules, data filters, referral exclusions and cross-domain configuration remain unverified until browser access is restored.
+
+Account-side verification checklist:
+1. Open property 406288178 and confirm the web stream uses G-3DEZL0WXWD and the site URL. Record property timezone and current settings before editing.
+2. Under Admin > Data display > Events/Key events, mark exactly generate_lead, whatsapp_click, cv_download and packslip_app_store_click as separate key events, counted once per event. Do not assign fictional monetary values. Existing events should not be renamed or regenerated from generic clicks. Preserve unrelated existing key events and Ads links.
+3. Inspect event-generation/modification rules and any tag-manager setup for duplicate producers. Treat generate_lead as the successful-enquiry KPI; the other three remain separate intent KPIs. Do not import these into Ads bidding goals or change existing Ads goals without separate review.
+4. Check the web stream's data-redaction settings. Enable email redaction and redact free-text/identity URL parameters such as email, name, phone, message, text, website and concern where present. Inspect automatic link_url/form_destination collection, especially the assistant handoff. Do not disable page views, scrolls or other existing integrations without a scoped reason. Redaction is defense in depth, not a guarantee against arbitrary sensitive text.
+5. Register an event-scoped form_name custom dimension only if needed and not already present. Confirm form labels are visible so project_enquiry and website_audit can be reported separately.
+6. Realtime/DebugView: inspect one controlled activation for WhatsApp, CV and PackSlip and one explicitly approved successful form test. Confirm exactly one named custom event, the intended GA4 destination and allowlisted parameters. Failed validation/reCAPTCHA/server responses and a direct thank-you visit must produce no generate_lead. Keep QA out of business results; no fake enquiries or production key events were submitted by this audit.
+7. Record when key-event settings change: these settings do not backfill historical counts, and adding intent key events can itself increase GA4's engagement rate. Judge actual engagement with engagement time, page depth and completed enquiry rates too.
+
+
+Validation commands
+node scripts/verify-analytics.cjs
+npm run typecheck
+npm run build
+python3 scripts/verify-seo-export.py
+python3 scripts/verify-analytics-export.py
+
+Compare dated, equal-length, weekday-matched cohorts before attributing engagement or lead changes to a redesign. Use period aggregates for non-additive GA4 metrics; weight Search Console positions by impressions rather than averaging averages. Exclude unrelated subdomains and keep primary successful enquiries separate from intent. Historical custom-event gaps are missing instrumentation, not evidence of zero actions. Report owner-classified qualified enquiries as aggregate counts; keep personal correspondence in the private enquiry system. Detailed account extracts and the initial pre/post audit are retained as local audit artifacts.
+
+PRIMARY REFERENCES
+Google key-event setup: https://support.google.com/analytics/answer/13128484
+Google key-event counting: https://support.google.com/analytics/answer/13366706
+Google data redaction: https://support.google.com/analytics/answer/13544947
+Google enhanced measurement: https://support.google.com/analytics/answer/9216061
+Google tag routing: https://developers.google.com/tag-platform/gtagjs/routing

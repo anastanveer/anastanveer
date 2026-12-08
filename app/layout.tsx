@@ -10,6 +10,7 @@ import { MobileRailEffects } from "@/components/animations/MobileRailEffects";
 import { ScrollProgress } from "@/components/animations/ScrollProgress";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata, siteJsonLd } from "@/lib/seo";
+import { googleTagBootstrap } from "@/lib/analytics-config";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -52,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3DEZL0WXWD');gtag('config','AW-658923491');"
+              googleTagBootstrap
           }}
         />
         {/* Ownership is verified by the meta tag and ads.txt. Ad serving is

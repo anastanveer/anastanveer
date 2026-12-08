@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { trackLead } from "@/lib/analytics";
 import { CheckCircle2, Loader2, Search, XCircle } from "lucide-react";
@@ -29,6 +29,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 export function AuditForm() {
   const router = useRouter();
+  const submissionInFlight = useRef(false);
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [feedback, setFeedback] = useState("");
 
@@ -48,6 +49,7 @@ export function AuditForm() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submissionInFlight.current) return;
     const form = event.currentTarget;
     const formData = new FormData(form);
     if (String(formData.get("_honey") || "").trim()) return;
@@ -69,6 +71,7 @@ export function AuditForm() {
       return;
     }
 
+    submissionInFlight.current = true;
     setStatus("sending");
     setFeedback("");
 
@@ -95,6 +98,7 @@ export function AuditForm() {
     }
 
     if (!recaptchaToken) {
+      submissionInFlight.current = false;
       setStatus("error");
       setFeedback("Security verification failed. Please refresh and try again.");
       return;
@@ -115,19 +119,20 @@ export function AuditForm() {
         body: formData
       });
       const result = (await response.json()) as { success: boolean };
-      if (!response.ok || !result.success) throw new Error("Mail error");
+      if (!response.ok || result.success !== true) throw new Error("Mail error");
 
-      trackLead("website_audit");
+      trackLead("website_audit", response, result);
       form.reset();
       router.push("/thank-you");
     } catch {
       setStatus("error");
+      submissionInFlight.current = false;
       setFeedback("Request could not be sent right now. Please try again or message me on WhatsApp.");
     }
   };
 
   return (
-    <form className="glass relative grid gap-4 overflow-hidden rounded-2xl p-5 md:p-7" onSubmit={handleSubmit} noValidate>
+    <form action="/api/contact" method="post" className="glass relative grid gap-4 overflow-hidden rounded-2xl p-5 md:p-7" onSubmit={handleSubmit} noValidate>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-premium-gradient" />
       <input className="hidden" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="grid gap-4 md:grid-cols-2">
