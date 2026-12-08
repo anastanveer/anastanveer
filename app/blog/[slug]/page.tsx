@@ -37,6 +37,15 @@ const serviceMap: Record<string, { href: string; label: string }> = {
   "Node.js": { href: "/nodejs-developer-dubai", label: "Node.js Developer Dubai" },
 };
 
+// Posts whose subject has its own service page link to that page rather than
+// to the general page for their tag.
+const serviceBySlug: Record<string, { href: string; label: string }> = {
+  "uae-einvoicing-peppol-software-readiness-2026": { href: "/e-invoicing-software-uae", label: "E-Invoicing Software UAE" },
+  "signs-business-needs-custom-erp-crm-uae": { href: "/erp-development-uae", label: "ERP Development UAE" },
+  "shopify-vs-woocommerce-uae-2026": { href: "/shopify-app-development", label: "Shopify App Development" },
+  "custom-business-dashboard-development-dubai": { href: "/dashboard-development-dubai", label: "Dashboard Development Dubai" },
+};
+
 function isPostPublished(post: { publishedAt: string }) {
   return isPublished(post.publishedAt);
 }
@@ -86,7 +95,7 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
 
   const seoContent = post.editoriallyRevised ? undefined : blogSeoContent[post.slug];
   const allSections = [...post.sections, ...(seoContent?.expandedSections ?? [])];
-  const serviceLink = serviceMap[post.tag] ?? null;
+  const serviceLink = serviceBySlug[post.slug] ?? serviceMap[post.tag] ?? null;
 
   // Related posts rotate rather than always showing a tag's three newest. Taking
   // the newest three meant every post in a tag linked to the same three, so the rest

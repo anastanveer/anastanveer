@@ -188,3 +188,12 @@ Read this before every task to understand what was recently changed and why.
 **Not claimed:** e-invoicing network submission (no provider connected yet) and a finished real-estate invoicing product; both are described as services to scope. No client names or results figures.
 **Build result:** typecheck clean, 175 HTML pages, 112 sitemap URLs, `scripts/verify-seo-export.py` passed.
 **Rollback:** `git revert` this commit.
+
+## 2026-12-08 — Blog posts link to their own service page
+
+- `app/blog/[slug]/page.tsx`: added `serviceBySlug`, checked before the tag map, so
+  the e-invoicing, ERP/CRM audit, Shopify vs WooCommerce and dashboard posts link to
+  `/e-invoicing-software-uae`, `/erp-development-uae`, `/shopify-app-development` and
+  `/dashboard-development-dubai`. Search Console (7 Sep - 6 Dec 2026) showed the
+  e-invoicing post was the only post earning clicks and did not link to the new page.
+- Build: typecheck clean, 112 sitemap URLs, `verify-seo-export.py` passed.
