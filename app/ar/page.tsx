@@ -210,7 +210,7 @@ export default function ArabicLandingPage() {
     <>
       <JsonLd data={jsonLd} id="ar-page-json-ld" />
 
-      <main dir="rtl" lang="ar" className="page-start section-pad">
+      <div dir="rtl" lang="ar" className="page-start section-pad">
         <div className="mx-auto max-w-5xl px-5">
 
           {/* Language switcher */}
@@ -463,7 +463,7 @@ export default function ArabicLandingPage() {
           </div>
 
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -5,8 +5,6 @@ import { Header } from "@/components/layout/Header";
 import { Providers } from "@/components/layout/Providers";
 import { FloatingAssistant } from "@/components/ai/FloatingAssistant";
 import { WhatsAppWidget } from "@/components/ui/WhatsAppWidget";
-import { CursorGlow } from "@/components/animations/CursorGlow";
-import { MobileRailEffects } from "@/components/animations/MobileRailEffects";
 import { ScrollProgress } from "@/components/animations/ScrollProgress";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata, siteJsonLd } from "@/lib/seo";
@@ -28,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = siteJsonLd();
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="light" data-design-version="editorial-2026-12-08" suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="gllYNE1pcbGLwfP2PMahnrbVB6fcVfM0x0gbbsiBSCg" />
         <meta name="msvalidate.01" content="05912E41DB6D3873705967B1875E326A" />
@@ -63,19 +61,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           id="theme-init"
           dangerouslySetInnerHTML={{
             __html:
-              "try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.classList.add('light')}catch(e){}"
+              "try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('light',t!=='dark')}catch(e){document.documentElement.classList.add('light')}"
           }}
         />
       </head>
-      <body className={`${inter.variable} ${display.variable} font-sans antialiased`} suppressHydrationWarning>
+      <body className={`${inter.variable} ${display.variable} font-sans antialiased site-shell`} suppressHydrationWarning>
         <JsonLd data={jsonLd} id="site-json-ld" />
         <Providers>
           <ScrollProgress />
-          <CursorGlow />
-          <MobileRailEffects />
-          <div className="pointer-events-none fixed inset-0 -z-10 grid-bg animate-grid opacity-70" />
           <Header />
-          <main>{children}</main>
+          <main id="main-content">{children}</main>
           <Footer />
           <WhatsAppWidget />
           <FloatingAssistant />

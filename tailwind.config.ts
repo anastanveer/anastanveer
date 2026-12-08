@@ -17,8 +17,8 @@ const config: Config = {
         panel: "rgba(13, 18, 32, 0.72)",
         line: "rgba(191, 219, 254, 0.16)",
         silver: "#d7e1ef",
-        cyan: "#26d9ff",
-        violet: "#8b5cf6",
+        cyan: "rgb(var(--brand-accent-rgb) / <alpha-value>)",
+        violet: "#7386a0",
         emerald: "#34d399"
       },
       fontFamily: {

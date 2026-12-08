@@ -4,6 +4,20 @@ Read this before every task to understand what was recently changed and why.
 
 ---
 
+## 2026-12-08 — Shared editorial redesign across the public site
+
+**Authorization:** User clarified that the earlier homepage work was not a full redesign and requested a distinct sitewide design plus completion of pending analytics. Eight-part plan presented; implementation and live deployment explicitly requested. Baseline `a96150014d8e4ee916e775ea9b40d09bb838a07a`.
+
+**Scope:** New ivory/navy/blue shared design, wordmark/navigation/footer, default light mode with stored dark preference preserved, corrected theme hydration/storage race, editorial home composition with real portrait/project images, service/work/blog cards, page heroes with scoped project briefs, process and CTA layouts. Removed grid/cursor/card-tilt/smooth-scroll/hidden-reveal effects; tracking lifecycle retained in Providers. Mobile contact form now precedes secondary cards; WhatsApp shortcut available on mobile. Specific service CTA moves into the shared hero to avoid duplicates. Arabic nested main landmark corrected without copy/schema changes. Source content, project terms, form security, analytics IDs, attribution, routes, canonicals, robots and sitemap preserved. No dependencies or new bitmap assets.
+
+**Validation:** Typecheck/build and 45 analytics regression checks pass. 35 theme/navigation/palette tests cover saved/default/blocked-storage preferences, toggle state, mobile open/close/Escape and color contrast. Export checks compare 176 pages against pre-change fingerprints: titles, descriptions, robots, canonicals, JSON-LD and H1 counts identical; all receive the new shared design. All 113 sitemap URLs retained. User explicitly authorized Chrome launch from terminal; isolated temporary headless Chrome profiles rendered desktop/mobile/light/dark and representative service/contact/work/blog/about previews with sandbox enabled. Visual QA found and corrected duplicate service CTAs and mobile form order. Preview rendering does not initialize production analytics.
+
+**Pending account access:** Signed-in Chrome profile launch succeeded and an existing session accepted the Analytics URL, but CUA continues reporting chat-wide local browser access unavailable. Reporting connector has no GA4 Admin writes. Key-event flags, automatic-event redaction and signed-in DebugView/GSC UI checks remain unverified; no false completion or test enquiries sent.
+
+**Rollback:** Revert the focused redesign commit and deploy the revert. Detailed before/after SEO fingerprints and genuine Chrome preview screenshots are retained locally in workspace audit-reports. No rank or conversion uplift is claimed from visual changes; compare real post-release cohorts separately.
+
+---
+
 ## 2026-12-08 — Conversion tracking and performance audit
 
 **Authorization:** User requested GA4/GSC audit, separate success/WhatsApp/CV/PackSlip conversion events, duplicate/PII safeguards and pre/post performance evidence. Eight-part plan presented. Baseline `9878633ff5de3d611889d2c9e51f08b8b5094056`.

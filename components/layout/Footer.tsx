@@ -1,100 +1,20 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Building2, ExternalLink, FileText, Home, Linkedin, Mail, MapPin, MessageCircle, Search } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { seoServicePages } from "@/data/seo-pages";
-import { BrandIcon, slugToStack } from "@/components/ui/BrandIcon";
 import { navItems, profile } from "@/data/site";
 
 export function Footer() {
-  const pageIcons = [Home, ExternalLink, Building2, FileText, ExternalLink, MessageCircle];
-  const featuredServices = seoServicePages.slice(0, 8);
-
   return (
-    <footer className="border-t border-white/10 bg-ink/80 light:bg-white">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 md:grid-cols-[1.15fr_1fr] lg:grid-cols-[1.2fr_0.9fr_0.9fr] lg:py-14">
-        <div>
-          <Link href="/" className="inline-flex h-16 w-40 items-center" aria-label="Anas Tanveer home">
-            <Image
-              src="/images/logo-dark.webp"
-              alt="Anas Tanveer"
-              width={520}
-              height={414}
-              className="h-full w-auto object-contain light:hidden"
-            />
-            <Image
-              src="/images/logo-light.webp"
-              alt="Anas Tanveer"
-              width={520}
-              height={392}
-              className="hidden h-full w-auto object-contain light:block"
-            />
-          </Link>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-silver/72 light:text-slate-600">
-            Dubai-based full-stack web problem solver for Laravel platforms, WordPress business websites, Shopify stores,
-            dashboards, ERP workflows, APIs, website speed, and SEO-ready digital systems.
-          </p>
-          <div className="mt-5 grid grid-cols-2 gap-3 text-sm text-silver/74 light:text-slate-700 sm:flex sm:flex-wrap">
-            <span className="inline-flex items-center gap-2"><MapPin size={16} />Dubai, UAE</span>
-            <a className="inline-flex items-center gap-2 hover:text-cyan sm:col-span-2" href={`mailto:${profile.email}`}><Mail size={16} />{profile.email}</a>
-            <a className="inline-flex items-center gap-2 hover:text-cyan" href="https://wa.me/971542435418"><MessageCircle size={16} />WhatsApp</a>
-            <Link className="inline-flex items-center gap-2 font-semibold text-emerald hover:text-emerald/80 sm:col-span-2 light:text-emerald-600" href="/free-website-audit"><Search size={16} />Free Website Audit</Link>
-          </div>
+    <footer className="site-footer">
+      <div className="site-container">
+        <div className="site-footer-top"><p className="site-kicker">Have something in mind?</p><Link href="/contact/">Let’s make it work.<ArrowUpRight aria-hidden="true" /></Link></div>
+        <div className="site-footer-grid">
+          <div><Link href="/" className="site-footer-name" aria-label="Anas Tanveer home">Anas Tanveer<span>.</span></Link><p>Dubai-based full-stack web problem solver for Laravel platforms, WordPress business websites, Shopify stores, dashboards, ERP workflows, APIs, website speed, and SEO-ready digital systems.</p><a href={`mailto:${profile.email}`}>{profile.email}</a><a href="https://wa.me/971542435418">WhatsApp ↗</a><span>Dubai, UAE · Working remotely with UK & Canadian teams</span></div>
+          <div><h2>Explore</h2>{navItems.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</div>
+          <div><h2>Development</h2>{seoServicePages.slice(0,8).map(item => <Link key={item.slug} href={`/${item.slug}/`}>{item.navLabel}</Link>)}</div>
+          <div><h2>Background & details</h2><a href={profile.companyUrl} target="_blank" rel="noreferrer">ARS Developer Ltd ↗</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn Profile ↗</a><a href={profile.portfolio}>anastanveer.com</a><Link href="/testimonials/">Client feedback</Link><Link href="/free-website-audit/">Free Website Audit</Link><Link href="/privacy-policy/">Privacy Policy</Link><Link href="/terms/">Terms of Use</Link><Link href="/disclaimer/">Disclaimer</Link></div>
         </div>
-        <div>
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-white/70 light:text-slate-900">Pages</p>
-          <div className="mt-5 grid grid-cols-2 gap-3">
-            {navItems.slice(0, 6).map((item, index) => {
-              const Icon = pageIcons[index] ?? ExternalLink;
-
-              return (
-              <Link className="inline-flex items-center gap-2 text-sm text-silver/68 hover:text-cyan light:text-slate-600" key={item.href} href={item.href}>
-                <Icon size={14} className="text-cyan/80" />
-                {item.label}
-              </Link>
-              );
-            })}
-          </div>
-        </div>
-        <div>
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-white/70 light:text-slate-900">Brand</p>
-          <div className="mt-5 grid grid-cols-2 gap-3 text-sm text-silver/68 light:text-slate-600 sm:grid-cols-1">
-            <a href={profile.companyUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-cyan"><Building2 size={14} className="text-cyan/80" />ARS Developer Ltd</a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-cyan"><Linkedin size={14} className="text-cyan/80" />LinkedIn Profile</a>
-            <a href={profile.portfolio} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-cyan"><ExternalLink size={14} className="text-cyan/80" />anastanveer.com</a>
-          </div>
-        </div>
-      </div>
-      <div className="mx-auto max-w-7xl px-5 pb-10">
-        <div className="border-t border-white/10 pt-7 light:border-slate-900/10">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60 light:text-slate-500">
-              Popular services
-            </span>
-            {featuredServices.map((item) => {
-              const primaryIcon = slugToStack[item.slug]?.[0];
-              return (
-                <Link
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-xs font-medium text-silver/68 transition hover:border-cyan/35 hover:text-cyan light:border-slate-900/10 light:bg-slate-50 light:text-slate-600"
-                  href={`/${item.slug}`}
-                  key={item.slug}
-                >
-                  {primaryIcon
-                    ? <BrandIcon name={primaryIcon} className="h-[14px] w-[14px] rounded-[3px]" />
-                    : null}
-                  {item.navLabel}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-      <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-silver/55 light:text-slate-500">
-        <div className="mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <Link className="hover:text-cyan" href="/privacy-policy/">Privacy Policy</Link>
-          <Link className="hover:text-cyan" href="/terms/">Terms of Use</Link>
-          <Link className="hover:text-cyan" href="/disclaimer/">Disclaimer</Link>
-        </div>
-        © 2026 Anas Tanveer. Built for practical web problem solving, business systems, SEO-ready development, and digital growth.
+        <div className="site-footer-bottom"><span>© 2026 Anas Tanveer</span><span>Thoughtful development. Clear communication.</span><a href="#main-content">Back to content ↑</a></div>
       </div>
     </footer>
   );

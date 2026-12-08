@@ -173,7 +173,7 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
       <JsonLd data={serviceJsonLd(page)} id={`${page.slug}-service-json-ld`} />
       <JsonLd data={faqJsonLd(page)} id={`${page.slug}-faq-json-ld`} />
 
-      <section className="page-start section-pad">
+      <section className="page-start section-pad editorial-service-page">
         <div className="mx-auto max-w-7xl px-5">
           <nav aria-label="breadcrumb" className="mb-8">
             <ol className="flex items-center gap-2 text-sm text-silver/55 light:text-slate-400">
@@ -185,6 +185,7 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
             </ol>
           </nav>
           <PageHero
+            primaryCta={page.heroCta}
             eyebrow={heads.eyebrow}
             title={page.title}
             description={page.intro[0]}
@@ -193,11 +194,6 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
             label={`${page.navLabel} by Anas Tanveer`}
             points={page.heroPoints ?? ["Dubai, UAE", "7+ years experience", "Laravel, WordPress, Shopify", "Available for freelance and remote projects"]}
           />
-          {page.heroCta && (
-            <Link href={page.heroCta.href} className="premium-button-gradient mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold">
-              {page.heroCta.label}<ArrowRight size={16} />
-            </Link>
-          )}
           {page.quickAnswer && (
             <section aria-label="Quick answer" className="mt-8 rounded-2xl border border-cyan/20 bg-cyan/5 p-6 light:border-blue-200 light:bg-blue-50">
               <h2 className="font-display text-xl font-semibold text-white light:text-slate-950">{page.quickAnswer.question}</h2>

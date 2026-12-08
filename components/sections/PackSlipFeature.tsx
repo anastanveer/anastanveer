@@ -3,7 +3,7 @@ import Link from "next/link";
 import { packslip } from "@/data/packslip";
 
 export function PackSlipFeature() {
-  return <section className="section-pad" aria-labelledby="packslip-project-title">
+  return <section className="section-pad editorial-product" aria-labelledby="packslip-project-title">
     <div className="mx-auto max-w-7xl px-5">
       <div className="premium-card glass overflow-hidden rounded-3xl border border-emerald-400/20 light:border-emerald-200">
         <div className="grid gap-8 p-6 md:p-10 lg:grid-cols-2 lg:items-center">

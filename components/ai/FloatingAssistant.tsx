@@ -107,7 +107,7 @@ export function FloatingAssistant() {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-3 bottom-24 z-[60] flex flex-col items-end lg:bottom-6 lg:left-auto lg:right-4">
+    <div className="editorial-assistant pointer-events-none fixed inset-x-3 bottom-24 z-[60] flex flex-col items-end lg:bottom-6 lg:left-auto lg:right-4">
       <AnimatePresence>
         {isOpen ? (
           <motion.div
@@ -115,7 +115,7 @@ export function FloatingAssistant() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 14, scale: 0.98 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto mb-3 flex max-h-[calc(100dvh-8.5rem)] w-full max-w-[22rem] flex-col overflow-hidden rounded-3xl border border-white/12 bg-ink/94 shadow-[0_28px_90px_rgba(0,0,0,0.42)] backdrop-blur-2xl light:border-slate-900/10 light:bg-white/95"
+            className="editorial-assistant-panel pointer-events-auto mb-3 flex max-h-[calc(100dvh-8.5rem)] w-full max-w-[22rem] flex-col overflow-hidden rounded-3xl border border-white/12 bg-ink/94 shadow-[0_28px_90px_rgba(0,0,0,0.42)] backdrop-blur-2xl light:border-slate-900/10 light:bg-white/95"
           >
             <div className="relative border-b border-white/10 p-3.5 light:border-slate-900/10">
               <div className="absolute inset-x-0 top-0 h-px bg-premium-gradient" />
@@ -125,7 +125,7 @@ export function FloatingAssistant() {
                     <Bot size={18} />
                   </span>
                   <div>
-                    <p className="font-display text-base font-semibold text-white light:text-slate-950">Anas AI Assistant</p>
+                    <p className="font-display text-base font-semibold text-white light:text-slate-950">Project assistant</p>
                     <p className="text-xs text-silver/65 light:text-slate-600">Project guide and WhatsApp handoff</p>
                   </div>
                 </div>
@@ -217,9 +217,9 @@ export function FloatingAssistant() {
       <div className="pointer-events-auto flex flex-col items-end gap-2">
         <button
           type="button"
-          aria-label="Open AI assistant"
+          aria-label="Open project assistant"
           onClick={() => setIsOpen((value) => !value)}
-          className="group relative grid h-12 w-12 place-items-center rounded-full border border-cyan/30 bg-ink/88 text-cyan shadow-[0_16px_44px_rgba(38,217,255,0.18)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:scale-105 hover:bg-cyan/12 light:border-blue-500/25 light:bg-white/92 sm:h-14 sm:w-14"
+          className="editorial-assistant-toggle group relative grid h-12 w-12 place-items-center rounded-full border border-cyan/30 bg-ink/88 text-cyan shadow-[0_16px_44px_rgba(38,217,255,0.18)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:scale-105 hover:bg-cyan/12 light:border-blue-500/25 light:bg-white/92 sm:h-14 sm:w-14"
         >
           <span className="absolute inset-0 rounded-full bg-cyan/20 opacity-0 blur-md transition group-hover:opacity-100" />
           <span className="absolute -left-1 -top-1 h-3 w-3 rounded-full bg-emerald shadow-[0_0_18px_rgba(50,240,164,0.8)]" />

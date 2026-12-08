@@ -1,27 +1,7 @@
-"use client";
+import type { ReactNode } from "react";
 
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
-
-export function Reveal({
-  children,
-  className,
-  delay = 0
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
-      className={cn(className)}
-    >
-      {children}
-    </motion.div>
-  );
+// Content stays visible before hydration and with reduced motion/blocked JS.
+// The delay prop remains accepted so existing page compositions stay compatible.
+export function Reveal({ children, className }: { children: ReactNode; className?: string; delay?: number }) {
+  return <div className={className}>{children}</div>;
 }
-

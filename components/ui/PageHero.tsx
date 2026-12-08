@@ -1,58 +1,23 @@
-import { ArrowRight, Sparkles } from "lucide-react";
-import { VisualPanel } from "@/components/ui/VisualPanel";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function PageHero({
-  eyebrow,
-  title,
-  description,
-  image,
-  imageAlt,
-  label,
-  points = [],
-  visualClassName
-}: {
-  eyebrow: string;
-  title: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  label: string;
-  points?: string[];
-  visualClassName?: string;
+export function PageHero({ eyebrow, title, description, image, imageAlt, label, points = [], visualClassName, primaryCta }: {
+  eyebrow: string; title: string; description: string; image: string; imageAlt: string; label: string; points?: string[]; visualClassName?: string; primaryCta?: { href: string; label: string };
 }) {
+  const action = primaryCta ?? { href: "/contact/", label: "Discuss your project" };
+  const projectImage = image.startsWith("/images/Portfolio/") || image.startsWith("/images/packslip/") || image === "/images/anas-resume.webp";
   return (
-    <div className="grid items-center gap-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-8">
-      <div>
-        <p className="inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/10 px-3.5 py-2 text-sm font-medium text-cyan shadow-glow light:border-blue-500/25 light:bg-blue-50 light:text-blue-700">
-          <Sparkles size={15} /> {eyebrow}
-        </p>
-        <h1 className="mt-5 max-w-3xl font-display text-3xl font-semibold leading-[1.06] text-white min-[390px]:text-4xl md:text-5xl xl:text-6xl light:text-slate-950">
-          {title}
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-silver/76 md:text-lg md:leading-8 light:text-slate-600">
-          {description}
-        </p>
-        {points.length ? (
-          <div className="mt-6 grid grid-cols-2 gap-3 md:mt-7">
-            {points.map((point, index) => (
-              <div
-                className={cn(
-                  "flex min-w-0 items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.035] px-3 py-2.5 text-sm font-medium leading-5 text-silver/78 light:border-slate-900/10 light:bg-white light:text-slate-700 sm:gap-3 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:light:bg-transparent",
-                  index > 1 && "col-span-2 sm:col-span-1"
-                )}
-                key={point}
-              >
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-cyan/20 bg-cyan/10 text-cyan">
-                  <ArrowRight size={14} />
-                </span>
-                <span className="min-w-0">{point}</span>
-              </div>
-            ))}
-          </div>
-        ) : null}
-      </div>
-      <VisualPanel src={image} alt={imageAlt} label={label} priority className={cn("hidden md:block", visualClassName)} />
+    <div className="editorial-page-hero">
+      <div><p className="site-kicker">{eyebrow}</p><h1>{title}</h1><p className="editorial-intro">{description}</p>{eyebrow !== "Contact" && <Link className="site-button mt-7" href={action.href}>{action.label} <ArrowUpRight size={17} /></Link>}</div>
+      <aside className={cn("editorial-brief", visualClassName)} aria-label={`${eyebrow} overview`}>
+        {projectImage && <Image src={image} alt={imageAlt} width={760} height={428} priority sizes="(max-width: 900px) 100vw, 35vw" className="editorial-brief-image" />}
+        <p className="site-kicker">{projectImage ? "A closer look" : "Your project, clearly defined"}</p>
+        <p className="editorial-brief-label">{label}</p>
+        {points.length > 0 && <ul>{points.map(point => <li key={point}><Check size={16} aria-hidden="true" /><span>{point}</span></li>)}</ul>}
+        <p className="editorial-brief-note">Clear scope. Useful milestones. A considered handover.</p>
+      </aside>
     </div>
   );
 }
