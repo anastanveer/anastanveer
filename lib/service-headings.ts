@@ -110,6 +110,29 @@ export function serviceHeadings(navLabel: string, slug: string): ServiceHeadings
       delivery: "From process review to a supported workflow"
     };
   }
+  const businessSystems: Record<string, ServiceHeadings> = {
+    "e-invoicing-software-uae": {
+      eyebrow: "Invoicing & e-invoicing software / UAE", problems: "Where invoicing goes wrong today",
+      features: "What the invoicing system includes", bestFor: "Businesses this suits",
+      delivery: "From ten real invoices to a system that issues them"
+    },
+    "shopify-app-development": {
+      eyebrow: "Shopify app development / UAE, UK & Canada", problems: "Signs a store has outgrown its apps",
+      features: "What a Shopify app project can include", bestFor: "Merchants and founders this suits",
+      delivery: "Scoped permissions, a development store and a staged release"
+    },
+    "whatsapp-automation-dubai": {
+      eyebrow: "WhatsApp Business automation in Dubai", problems: "What happens when WhatsApp runs on one phone",
+      features: "What a WhatsApp integration includes", bestFor: "Businesses this suits",
+      delivery: "Your account, approved templates and a pilot first"
+    },
+    "real-estate-crm-dubai": {
+      eyebrow: "Real estate CRM & automation in Dubai", problems: "What property teams come to me with",
+      features: "What a property CRM has to do", bestFor: "Property businesses this suits",
+      delivery: "Lead inbox first, then units, deals and invoicing"
+    }
+  };
+  if (businessSystems[slug]) return businessSystems[slug];
   const { subject, place } = splitLabel(navLabel);
   const kind = serviceKind(slug);
   const where = place ? ` in ${place}` : "";

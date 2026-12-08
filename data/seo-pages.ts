@@ -1,5 +1,6 @@
 import { automationPage } from "@/data/automation";
 import { solutionPages } from "@/data/solution-pages";
+import { businessSystemPages } from "@/data/business-systems";
 import { internationalMarketUpdates } from "@/data/international-markets";
 import { softwareDevelopmentPage } from "@/data/software-development";
 import { quickAnswers } from "@/data/quick-answers";
@@ -5306,7 +5307,8 @@ const softwareHubRelated = new Set([
 export const seoServicePages: SeoServicePage[] = [
   softwareDevelopmentPage,
   ...solutionPages,
-  ...existingSeoServicePages.map((page) => ({ ...page, ...internationalMarketUpdates[page.slug] }))
+  ...existingSeoServicePages.map((page) => ({ ...page, ...internationalMarketUpdates[page.slug] })),
+  ...businessSystemPages
 ].map((page) => ({
   ...page,
   quickAnswer: page.quickAnswer ?? quickAnswers[page.slug],

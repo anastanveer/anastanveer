@@ -1,3 +1,5 @@
+import { businessSystemQuickAnswers } from "@/data/business-systems";
+
 // Visible, page-specific answers. These are ordinary useful content, not special
 // AI-search markup or a claim that an answer will be cited by a search engine.
 export const quickAnswers: Record<string, { question: string; answer: string }> = {
@@ -24,5 +26,6 @@ export const quickAnswers: Record<string, { question: string; answer: string }> 
   "web-developer-uae": {
     question: "What software and website services are available for UAE businesses?",
     answer: "Dubai-based developer Anas Tanveer provides business website development and repairs, Laravel applications, Shopify customization, dashboards and API integrations. AI-assisted workflows can be evaluated through a scoped pilot. The appropriate solution follows the process, existing tools and required business outcome."
-  }
+  },
+  ...businessSystemQuickAnswers
 };

@@ -2,6 +2,7 @@ import { automationDepth } from "@/data/automation";
 import { solutionDepth } from "@/data/solution-pages";
 import { internationalMarketDepth } from "@/data/international-markets";
 import { softwareDevelopmentDepth } from "@/data/software-development";
+import { businessSystemDepth } from "@/data/business-systems";
 
 /**
  * Substantive, page-specific writing for the service pages that were running thin.
@@ -30,6 +31,7 @@ export const serviceDepth: Record<string, DepthSection[]> = {
   ...solutionDepth,
   ...internationalMarketDepth,
   "ai-automation-dubai": automationDepth,
+  ...businessSystemDepth,
 
   "laravel-developer-dubai": [
     {

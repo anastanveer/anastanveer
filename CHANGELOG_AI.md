@@ -173,3 +173,18 @@ Read this before every task to understand what was recently changed and why.
 - `app/globals.css` — mobile animation adjustments
 
 **Build result:** 145 pages ✅
+
+---
+
+### Business-system pages: e-invoicing, Shopify apps, WhatsApp, real-estate CRM (2026-12-08)
+**Authorisation:** owner asked for automation, CRM, ERP, invoicing and integration content to be added and to do it without further sign-off.
+**Files changed:**
+- `data/business-systems.ts` — new: four service entries, their depth sections and quick answers, plus depth for the CRM and ERP pages, written from projects that exist
+- `data/seo-pages.ts`, `data/service-depth.ts`, `data/quick-answers.ts` — wire the new file in
+- `app/{e-invoicing-software-uae,shopify-app-development,whatsapp-automation-dubai,real-estate-crm-dubai}/page.tsx` — new routes
+- `app/services/page.tsx`, `app/page.tsx` — links to the new pages and to the ERP and CRM pages
+- `lib/service-headings.ts` — section headings for the four pages
+
+**Not claimed:** e-invoicing network submission (no provider connected yet) and a finished real-estate invoicing product; both are described as services to scope. No client names or results figures.
+**Build result:** typecheck clean, 175 HTML pages, 112 sitemap URLs, `scripts/verify-seo-export.py` passed.
+**Rollback:** `git revert` this commit.
