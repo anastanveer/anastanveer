@@ -4,6 +4,16 @@ Read this before every task to understand what was recently changed and why.
 
 ---
 
+## 2026-12-08 — Audit-form CAPTCHA action matches the contact endpoint
+
+**Authorization/problem:** Owner requested completion of analytics tests and necessary fixes. Both forms POST to the same contact endpoint. Its reference controller accepts reCAPTCHA action `contact_form`, but AuditForm requested `website_audit`; a local controller test with in-memory mail reproduced the rejection. The contact form already uses `contact_form`.
+
+**Change/risk:** Align AuditForm's reCAPTCHA action with the existing endpoint. Preserve its distinct `form_name=website_audit` analytics label, source, payload, honeypot, score verification, rate limits and success-only lead tracking. Add action checking to the existing regression harness so the mismatch fails before a future deployment. Low, scoped form-behaviour risk; no backend, SEO, layout, tracking-ID or dependency changes. This changelog records the contract fix; account extracts remain private.
+
+**Validation/rollback:** The new regression failed against the previous AuditForm and passes after the action change. Run analytics regression, typecheck, production build and export checks before deployment. Browser success/failure tests use intercepted form transport; local backend tests use memory mail, so no fabricated enquiries or production emails are sent. Revert this focused commit and deploy the revert to roll back. Production SMTP delivery is not established by these safe tests.
+
+---
+
 ## 2026-12-08 — Shared editorial redesign across the public site
 
 **Authorization:** User clarified that the earlier homepage work was not a full redesign and requested a distinct sitewide design plus completion of pending analytics. Eight-part plan presented; implementation and live deployment explicitly requested. Baseline `a96150014d8e4ee916e775ea9b40d09bb838a07a`.

@@ -104,9 +104,16 @@ check(preview.dataLayer.length===0,'Local preview cannot initialize production G
 async function testForm(name) {
   let postCount=0, redirects=0, resets=0;
   let result={success:true};let ok=true;let recaptchaFails=false;
+  const captchaActions=[];
   const local = new Map();
   class FormDataMock { constructor(form) { this.fields=new Map(Object.entries(form.fields)); } get(k){return this.fields.get(k);} set(k,v){this.fields.set(k,v);} }
-  window.grecaptcha={ready:cb=>cb(),execute:()=>recaptchaFails?Promise.reject(new Error('captcha failed')):Promise.resolve('synthetic-test-token')};
+  // Both forms use /api/contact, whose verifier accepts contact_form only.
+  window.grecaptcha={ready:cb=>cb(),execute:(_key,options)=>{
+    captchaActions.push(options.action);
+    return recaptchaFails || options.action!=='contact_form'
+      ? Promise.reject(new Error('captcha failed or action rejected'))
+      : Promise.resolve('synthetic-test-token');
+  }};
   const react={useRef:value=>({current:value}),useState:value=>[value,()=>{}]};
   const module=load(`components/ui/${name}.tsx`,{
     FormData:FormDataMock,localStorage:{getItem:k=>local.get(k)||null,setItem:(k,v)=>local.set(k,v)},
@@ -123,6 +130,7 @@ async function testForm(name) {
   check(postCount===0,`${name}: honeypot cannot submit or produce a lead`);
   const before=calls.filter(x=>x[1]==='generate_lead').length;
   await Promise.all([props.onSubmit(ev),props.onSubmit(ev)]);
+  check(captchaActions.length===1 && captchaActions[0]==='contact_form',`${name}: security action matches the shared backend contract`);
   check(postCount===1 && redirects===1 && resets===1,`${name}: rapid submit produces one backend request and redirect`);
   check(calls.filter(x=>x[1]==='generate_lead').length===before+1,`${name}: one successful request produces one lead`);
   await props.onSubmit(ev);check(postCount===1,`${name}: success stays latched until navigation`);

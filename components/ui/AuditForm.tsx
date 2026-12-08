@@ -85,7 +85,7 @@ export function AuditForm() {
             (window as any).grecaptcha.ready(() => {
               // eslint-disable-next-line @typescript-eslint/no-explicit-any
               (window as any).grecaptcha
-                .execute("6Lf_8-ksAAAAAJt3RbumC-30_Y6CrVfo5u_uvx7f", { action: "website_audit" })
+                .execute("6Lf_8-ksAAAAAJt3RbumC-30_Y6CrVfo5u_uvx7f", { action: "contact_form" })
                 .then(resolve)
                 .catch(reject);
             });
