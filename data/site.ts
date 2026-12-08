@@ -161,6 +161,22 @@ export const services = [
 ];
 
 export const projects = [
+{
+  "title": "PackSlip: Slips & Fulfillment",
+  "category": "Shopify",
+  "problem": "Packing teams need printable documents, clear review reasons and a deliberate fulfillment step without jumping between disconnected screens.",
+  "solution": "Built a published Shopify app with branded slips and invoices, exports, a packing queue, SKU pick lists and optional AI Pro workflow assistance.",
+  "stack": [
+    "Shopify",
+    "Laravel",
+    "PHP",
+    "GraphQL",
+    "Webhooks",
+    "SQLite"
+  ],
+  "accent": "from-emerald-400 to-cyan-400",
+  "image": "/images/packslip/dispatch-sample.webp"
+},
   {
     title: "Trading Platform & Calculator System for Prop Firm",
     category: "Laravel",
@@ -236,6 +252,22 @@ export const projects = [
 ];
 
 export const portfolioProjects = [
+{
+  "title": "PackSlip: Slips & Fulfillment",
+  "category": "Shopify",
+  "problem": "Packing teams need printable documents, clear review reasons and a deliberate fulfillment step without jumping between disconnected screens.",
+  "solution": "Built a published Shopify app with branded slips and invoices, exports, a packing queue, SKU pick lists and optional AI Pro workflow assistance.",
+  "stack": [
+    "Shopify",
+    "Laravel",
+    "PHP",
+    "GraphQL",
+    "Webhooks",
+    "SQLite"
+  ],
+  "accent": "from-emerald-400 to-cyan-400",
+  "image": "/images/packslip/dispatch-sample.webp"
+},
   {
     title: "TLC Plumbing Service Website",
     category: "WordPress",
@@ -572,6 +604,44 @@ export const portfolioProjects = [
 ];
 
 export const caseStudies = [
+{
+  "slug": "packslip-shopify-slips-fulfillment",
+  "title": "PackSlip: Slips & Fulfillment",
+  "requirement": "Build a Shopify-embedded packing and fulfillment workspace that keeps everyday document tools accessible through Free Core and offers advanced assistance through optional AI Pro.",
+  "challenge": "A printable slip is only one part of dispatch. Teams also need to notice payment, address, recorded risk and order changes before packing, without treating a generated document as proof that goods were packed or shipped.",
+  "goal": "Make the next packing decision clear and keep fulfillment an explicit, reviewed action.",
+  "strategy": "Use current Shopify data for queue checks, tenant-bound records for saved work, and separate free daily tools from paid workflow authoring and credit-limited AI assistance.",
+  "solution": "Built a published Shopify app with branded slips and invoices, exports, a packing queue, SKU pick lists and optional AI Pro workflow assistance.",
+  "features": [
+    "Free Core branded packing slips, invoices and CSV/Excel exports",
+    "Dispatch queue with review reasons and combined SKU pick lists",
+    "Scan-based packing verification before explicit fulfillment confirmation",
+    "AI Pro Dispatch Guard, count records and shared handoff",
+    "AI Pro product writing, dispatch explanations and morning briefs",
+    "AI Pro Cash Guard statement analysis and dispute-letter drafts"
+  ],
+  "stack": [
+    "Shopify",
+    "Laravel",
+    "PHP",
+    "GraphQL",
+    "Webhooks",
+    "SQLite",
+    "Blade / JavaScript",
+    "Queues"
+  ],
+  "impact": "Published on the Shopify App Store. Existing test-store checks verified document generation, reviewed fulfillment and zero-value refund blocking. These are functional checks, not evidence of merchant savings, revenue or adoption. Carrier and warehouse connections require legitimate account credentials; no live carrier-success claim is made.",
+  "result": "A live Shopify app with Free Core and optional AI Pro at US$9.99/month. Eligible first subscriptions receive a 14-day trial. AI Pro includes 100 credits per UTC calendar month: 1 per AI request or brief and 20 per statement upload, with no automatic overage charges.",
+  "highlights": [
+    "Published Shopify app",
+    "Free Core + optional AI Pro",
+    "Human-reviewed fulfillment"
+  ],
+  "images": [
+    "/images/packslip/dispatch-sample.webp",
+    "/images/packslip/queue-review-sample.webp"
+  ]
+},
   {
     slug: "trading-platform-prop-firm-dubai",
     title: "Trading Platform & Calculator System for Prop Firm",
@@ -2065,43 +2135,54 @@ export const blogs: BlogPost[] = [
       }
     ]
   },
-  {
-    title: "How to Print Packing Slips on Shopify — Free App + Complete Guide",
-    slug: "how-to-print-packing-slips-shopify-free-app",
-    excerpt: "Shopify's default packing slip is plain and unbranded. Here is how to print branded packing slips, bulk-fulfill orders and send automated WhatsApp shipping alerts — completely free with PackSlip, a 34-module Shopify app.",
-    tag: "Shopify",
-    image: "/images/blog/packslip-shopify-packing-slip-guide.webp",
-    publishedAt: "2026-06-12",
-    updatedAt: "2026-06-12",
-    readingTime: "8 min read",
-    seoTitle: "How to Print Packing Slips on Shopify Free | PackSlip App",
-    seoDescription: "Step-by-step guide to printing branded packing slips on Shopify. PackSlip gives you packing slips, bulk fulfillment, branded tracking and WhatsApp alerts — all free.",
-    takeaways: ["Shopify's built-in slip is plain and unbranded", "PackSlip prints branded slips and bulk-fulfills for free", "34 fulfillment modules at $0 — no order limits, no card"],
-    sections: [
-      {
-        heading: "Does Shopify have a built-in packing slip feature?",
-        body: [
-          "Technically yes. Shopify lets you print a basic order summary from the order detail page. But it is a plain, unbranded document with no logo, no custom fields and no way to print multiple orders at once. For any serious fulfillment operation, it falls short almost immediately.",
-          "If you ship more than a handful of orders a day, you need a dedicated Shopify packing slip app — one that puts your logo and brand colours on every slip, supports custom fields like gift messages, SKUs and barcodes, and lets you bulk-print dozens or hundreds of orders into a single PDF."
-        ]
-      },
-      {
-        heading: "The problem with most Shopify fulfillment apps",
-        body: [
-          "Search the Shopify App Store for packing slips and you will find dozens of options — most charging $10 to $20 per month, per feature. Add bulk fulfillment, branded tracking and WhatsApp order alerts and you are easily spending $50 or more every month across several separate apps, each with its own dashboard and login.",
-          "This is exactly the gap PackSlip was built to close. Instead of stacking single-purpose paid apps, it bundles the entire post-purchase workflow into one free app that lives inside your Shopify admin."
-        ]
-      },
-      {
-        heading: "What is PackSlip?",
-        body: [
-          "PackSlip is a free Shopify app that bundles 34 fulfillment and post-purchase modules into a single clean dashboard inside your Shopify admin. No extra logins, no separate subscriptions and no credit card required — ever.",
-          "The core modules include branded packing slips, bulk fulfillment via CSV, a branded order-tracking page on your own domain, automated WhatsApp and email shipping alerts, 3PL-ready CSV and XLSX order exports, and storefront tools such as product reviews, abandoned-cart recovery, back-in-stock alerts and trust badges. All 34 modules are completely free, with no usage limits or premium tier.",
-          "PackSlip is built and maintained by ARS Developer Ltd, a UK-registered software company (Co. No. 17039150) based in Stoke-on-Trent. It connects to Shopify through the official Shopify API only, does not sell data and is fully GDPR ready. You can install it from packslip.arsdeveloper.co.uk."
-        ]
-      }
-    ]
-  },
+{
+  "title": "How to Print Packing Slips on Shopify \u2014 Free Core & Optional AI Pro",
+  "slug": "how-to-print-packing-slips-shopify-free-app",
+  "excerpt": "Print branded packing slips and invoices with PackSlip Free Core. Learn how the dispatch queue, SKU pick lists and optional US$9.99/month AI Pro fit into a reviewed fulfillment workflow.",
+  "tag": "Shopify",
+  "image": "/images/packslip/dispatch-sample.webp",
+  "publishedAt": "2026-06-12",
+  "updatedAt": "2026-12-08",
+  "editoriallyRevised": true,
+  "readingTime": "7 min read",
+  "seoTitle": "Shopify Packing Slips: Free Core & AI Pro | PackSlip Guide",
+  "seoDescription": "Print Shopify packing slips with PackSlip Free Core. Compare optional AI Pro at $9.99/month, its 14-day eligible trial and 100-credit monthly allowance.",
+  "takeaways": [
+    "Free Core includes slips, invoices, exports, packing queue and SKU pick lists",
+    "Optional AI Pro costs US$9.99/month with an eligible 14-day trial",
+    "100 AI credits per UTC month; requests 1, statement uploads 20; no automatic overages"
+  ],
+  "sections": [
+    {
+      "heading": "Start with your packing workflow",
+      "body": [
+        "PackSlip: Slips & Fulfillment is a published Shopify app built by Anas Tanveer / ARS Developer. It brings document preparation and packing review into Shopify Admin. Free Core and optional AI Pro are separate tiers; not every feature is free.",
+        "Packing slips, invoices, order exports, the packing queue, combined SKU pick lists and core packing verification are available through Free Core. The app uses Shopify data to show review reasons; a ready queue result is guidance, not a shipping guarantee."
+      ]
+    },
+    {
+      "heading": "Print and review before fulfillment",
+      "body": [
+        "Install from the official Shopify App Store, open PackSlip in Shopify Admin and configure the document branding you need. Review the current order and download the relevant packing-slip or invoice PDF. In Dispatch Desk, select up to 50 ready orders for a packing batch and combined pick list.",
+        "Generating a file does not fulfill an order or notify a customer. Review payment, address, recorded risk and item details before using the separate fulfillment action. Some fulfillment workflows require optional Shopify permissions; errors must be resolved rather than treated as success."
+      ]
+    },
+    {
+      "heading": "What AI Pro adds",
+      "body": [
+        "AI Pro is optional at US$9.99/month. The published listing offers a 14-day trial for eligible first subscriptions and 100 AI credits per UTC calendar month: 1 per AI request or morning brief, 20 per statement upload. No automatic overage charges. Review the billing terms presented by Shopify before subscribing.",
+        "Advanced tools include Dispatch Guard and count records, workflow configuration, dispatch explanations, product writing, AI briefs, delivery-exception review and Cash Guard statement analysis. Non-AI workflow checks do not consume AI credits. AI outputs are assistance and should be checked before use."
+      ]
+    },
+    {
+      "heading": "Connections and practical limits",
+      "body": [
+        "Carrier tracking and ShipStation reconciliation need the merchant\u2019s own compatible account and API credentials; external service fees may apply. A saved connection is not proof of a successful booking or delivery.",
+        "The separate return-restock workflow requires optional permissions, inspected items and explicit confirmation. Monetary refund sending is permission-gated; exchanges and unsupported settlements remain in Shopify Admin. No guarantee of recovered money, regulatory invoice acceptance or zero packing errors is made."
+      ]
+    }
+  ]
+},
   {
     title: "When a Business Should Choose Laravel Instead of Another Plugin",
     slug: "choose-laravel-instead-of-plugin",

@@ -73,13 +73,13 @@ export default async function CaseStudyDetailPage({ params }: Props) {
     image: {
       "@type": "ImageObject",
       url: absoluteUrl(study.images[0]),
-      width: 1200,
-      height: 630,
+      width: slug === "packslip-shopify-slips-fulfillment" ? 1319 : 1200,
+      height: slug === "packslip-shopify-slips-fulfillment" ? 655 : 630,
       caption: study.title
     },
     thumbnailUrl: absoluteUrl(study.images[0]),
-    datePublished: "2024-09-01",
-    dateModified: "2025-05-22",
+    datePublished: slug === "packslip-shopify-slips-fulfillment" ? "2026-12-08" : "2024-09-01",
+    dateModified: slug === "packslip-shopify-slips-fulfillment" ? "2026-12-08" : "2025-05-22",
     author: { "@id": absoluteUrl("/#person") },
     publisher: { "@id": "https://arsdeveloper.co.uk/#organization" },
     mainEntityOfPage: {
@@ -266,7 +266,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
 
           {/* Screenshot gallery */}
           {study.images.length > 1 && (
-            <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className={slug === "packslip-shopify-slips-fulfillment" ? "mt-5 grid gap-3" : "mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4"}>
               {study.images.slice(1, 5).map((img, i) => (
                 <div key={img} className="overflow-hidden rounded-xl border border-white/8 light:border-slate-200">
                   <Image
@@ -305,7 +305,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
           <div className="mt-8 grid gap-3 border-t border-white/8 pt-6 light:border-slate-100 sm:grid-cols-2">
             {prev ? (
               <Link href={`/case-studies/${prev.slug}`}
-                className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-cyan/30 light:border-slate-100 light:bg-white">
+                className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-cyan/30 light:border-slate-100 light:bg-white">
                 <ArrowLeft size={16} className="shrink-0 text-silver/50 transition group-hover:text-cyan" />
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-silver/40">Previous</p>
@@ -315,7 +315,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             ) : <div />}
             {next && (
               <Link href={`/case-studies/${next.slug}`}
-                className="group flex items-center justify-end gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-right transition hover:border-cyan/30 light:border-slate-100 light:bg-white">
+                className="group flex min-w-0 items-center justify-end gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-right transition hover:border-cyan/30 light:border-slate-100 light:bg-white">
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-silver/40">Next</p>
                   <p className="mt-0.5 truncate text-sm font-medium text-silver/76 light:text-slate-700">{next.title}</p>
@@ -327,6 +327,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
         </div>
       </section>
 
+      {slug === "packslip-shopify-slips-fulfillment" && <section className="mx-auto max-w-7xl px-5 pb-12"><p className="mb-5 text-sm">Actual product screenshot with fictional sample orders. No merchant counts, revenue or performance results are claimed.</p><a href="https://apps.shopify.com/packslip-dev" className="inline-block rounded-full bg-emerald-400 px-6 py-3 font-semibold text-slate-950">View PackSlip on Shopify App Store ↗</a><Link href="/blog/how-to-print-packing-slips-shopify-free-app/" className="ml-5 inline-block py-3 underline">Read the packing-slip guide</Link></section>}
       <CTASection
         title="Want a similar solution for your business?"
         text="Send the business problem, current platform, and goal. I will review it and respond with a practical approach."

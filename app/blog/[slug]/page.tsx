@@ -93,7 +93,7 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
     notFound();
   }
 
-  const seoContent = post.editoriallyRevised ? undefined : blogSeoContent[post.slug];
+  const seoContent = post.editoriallyRevised && post.slug !== "how-to-print-packing-slips-shopify-free-app" ? undefined : blogSeoContent[post.slug];
   const allSections = [...post.sections, ...(seoContent?.expandedSections ?? [])];
   const serviceLink = serviceBySlug[post.slug] ?? serviceMap[post.tag] ?? null;
 

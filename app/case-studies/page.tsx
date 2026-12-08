@@ -223,7 +223,8 @@ export default function CaseStudiesPage() {
                           </Link>
                         ))}
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {study.slug === "packslip-shopify-slips-fulfillment" && <a href="https://apps.shopify.com/packslip-dev" className="rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950">Shopify App Store ↗</a>}
                         <Link
                           href={`/case-studies/${study.slug}`}
                           className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-silver/76 transition hover:border-cyan/35 hover:text-cyan light:border-slate-200 light:bg-white light:text-slate-700"

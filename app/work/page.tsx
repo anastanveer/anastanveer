@@ -1,3 +1,4 @@
+import { PackSlipFeature } from "@/components/sections/PackSlipFeature";
 import type { Metadata } from "next";
 import { CTASection } from "@/components/sections/CTASection";
 import { WorkGrid } from "@/components/sections/WorkGrid";
@@ -39,6 +40,7 @@ export default function WorkPage() {
           </div>
         </div>
       </section>
+      <PackSlipFeature />
       <CTASection
         title="See a similar problem in your business?"
         text="Send the platform, pain point, and expected outcome. I’ll help you understand the practical path for a Laravel platform, WordPress rebuild, Shopify improvement, dashboard, ERP module, or SEO-ready website."

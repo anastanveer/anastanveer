@@ -1,3 +1,4 @@
+import { PackSlipFeature } from "@/components/sections/PackSlipFeature";
 import { AutomationOverview } from "@/components/sections/AutomationOverview";
 import Link from "next/link";
 import Image from "next/image";
@@ -72,6 +73,7 @@ export default function HomePage() {
       <JsonLd data={faqSchema(homeFaqs)} id="faq-json-ld" />
       <Hero />
       <TrustBar />
+      <PackSlipFeature />
       <GuaranteeBar />
       <AutomationOverview />
 
