@@ -211,3 +211,5 @@ Read this before every task to understand what was recently changed and why.
 - Rollback: git revert this commit and redeploy.
 
 - Integration: retains e134e17 (published PackSlip Free Core / AI Pro copy and project assets) without conflict.
+
+- Final full-crawl follow-up: derive the Arabic FAQ schema from the five visible FAQ entries; remove the unsupported sixth question and answer-copy drift.
