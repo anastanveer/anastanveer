@@ -33,7 +33,8 @@ for file in pages:
     script = bootstraps[0]
     assert script.count("gtag('config','G-3DEZL0WXWD'") == 1, file
     assert script.count("gtag('config','AW-658923491'") == 1, file
-    assert 'page_location:p,page_referrer:r' in script, file
+    assert 'page_location' not in script, file
+    assert "window.location.hostname!=='anastanveer.com'" in script, file
     assert "gtag('event','page_view'" not in script, file
     assert html.index('rel="canonical"') < html.index('window.dataLayer='), file
-print(f'{len(pages)} pages: one tag loader, one GA4 config, one Ads config, sanitized initial context; passed')
+print(f'{len(pages)} pages: one tag loader, one GA4 config, one Ads config, automatic attribution preserved; passed')

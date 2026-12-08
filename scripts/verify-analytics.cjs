@@ -92,12 +92,12 @@ window.gtag=backup;
 window.location=new URL('http://localhost:4176/contact/');const localCount=calls.length;analytics.trackLead('project_enquiry',{ok:true},{success:true});check(calls.length===localCount,'Local QA does not pollute production custom conversions');window.location=new URL('https://anastanveer.com/contact/');
 
 // Test the initial tag bootstrap separately: both integrations remain configured,
-// without an additional page_view call or visitor URL parameters.
+// without an additional page_view call or overriding automatic attribution.
 const boot={window:{location:new URL('https://anastanveer.com/contact/?email=private@example.com')},document,URL,Date};boot.window.dataLayer=[];boot.dataLayer=boot.window.dataLayer;
 vm.runInNewContext(cache.config.googleTagBootstrap,boot);
 const configs=boot.dataLayer.filter(x=>x[0]==='config');
 check(configs.length===2 && configs[0][1]==='G-3DEZL0WXWD' && configs[1][1]==='AW-658923491','Bootstrap preserves GA4 and Ads IDs with one config each');
-check(!JSON.stringify(boot.dataLayer).includes('private@example.com'),'Initial GA4 page context excludes URL and referrer query data');
+check(configs.every(x=>x.length===2),'Initial tag config preserves existing automatic campaign attribution');
 const preview={window:{location:new URL('http://localhost:4176/')},document,URL,Date};preview.window.dataLayer=[];preview.dataLayer=preview.window.dataLayer;vm.runInNewContext(cache.config.googleTagBootstrap,preview);
 check(preview.dataLayer.length===0,'Local preview cannot initialize production GA4 or Ads measurement');
 
