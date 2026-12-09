@@ -1,3 +1,9 @@
+# 2026-12-09 — Homepage material and depth pass
+
+- Extended the approved hero's sapphire-glass and satin-silver direction with two distinct transparent ImageGen illustrations for services and the closing invitation, delivered as lazy responsive WebP.
+- Scoped tactile preview framing, dimensional real project images, authentic portrait framing, raised process nodes, reviews and journal covers to the homepage. Retained native touch/keyboard interactions and reduced-motion behavior.
+- Added an optional artwork flag to the shared CTA; other pages retain their existing content and layout. Preserved SEO/schema, real project evidence, all copy, forms, tracking, routes, backend and hosting configuration.
+
 # 2026-12-09 — Custom hero artwork refinement
 
 - Replaced the homepage's stacked screenshot deck and rectangular grid backing with one custom ImageGen sapphire-glass/silver concept artwork on a transparent background.
