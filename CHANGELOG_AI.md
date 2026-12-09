@@ -2,6 +2,7 @@
 
 - Replaced the homepage's stacked screenshot deck and rectangular grid backing with one custom ImageGen sapphire-glass/silver concept artwork on a transparent background.
 - Added responsive alpha WebP assets, native desktop parallax and reduced-motion support. Preserved the real case-study links and product screenshots in the work sections; the hero artwork is labelled as a concept.
+- Follow-up live timing fix: render the artwork immediately while retaining its transform entrance and native scroll motion, avoiding the initial opacity animation's LCP delay.
 - Kept all existing H1/introductory copy, SEO/schema, forms, analytics, routes, backend and hosting configuration.
 
 # CHANGELOG_AI.md — AI-Assisted Changes Log
