@@ -1,6 +1,7 @@
 # 2026-12-09 — Client-intent organic acquisition
 
-- Strengthened seven canonical hiring/platform/market pages with commercial-intent titles, visible project-selection copy, useful decision guides and source-matched FAQs. Search volume/CPC remain unverified because Ahrefs plan access is unavailable.
+- Strengthened nine canonical hiring/platform/market pages with commercial-intent titles, visible project-selection copy, useful decision guides and source-matched FAQs. Search volume/CPC remain unverified because Ahrefs plan access is unavailable.
+- Used recent main-site Search Console query signals to refine dashboard/freelance hiring coverage and the existing Dubai website-development cost guide; preserved its labelled illustrative pricing and added a scoped-quote next step.
 - Added one substantive Pakistan remote-development page with honest Dubai location, relevant project options, quote inputs and handover guidance. Added visible market links on home/services and updated sitemap dates for changed pages only.
 - Preserved the approved artwork, typography/motion behavior, existing redirects/noindex consolidation, unrelated content, forms, tracking and backend/configuration. No ranking or lead-volume guarantee, fake local office or mass city-page generation.
 

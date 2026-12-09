@@ -40,6 +40,7 @@ const serviceMap: Record<string, { href: string; label: string }> = {
 // Posts whose subject has its own service page link to that page rather than
 // to the general page for their tag.
 const serviceBySlug: Record<string, { href: string; label: string }> = {
+  "website-cost-dubai-2026": { href: "/contact", label: "Request a scoped website development quote" },
   "uae-einvoicing-peppol-software-readiness-2026": { href: "/e-invoicing-software-uae", label: "E-Invoicing Software UAE" },
   "signs-business-needs-custom-erp-crm-uae": { href: "/erp-development-uae", label: "ERP Development UAE" },
   "shopify-vs-woocommerce-uae-2026": { href: "/shopify-app-development", label: "Shopify App Development" },

@@ -7,8 +7,33 @@ type IntentUpgrade = Pick<SeoServicePage, "metaTitle" | "metaDescription" | "key
   faq: { question: string; answer: string };
 };
 
-// Qualitative commercial-intent mapping. Search volumes/CPC are not verified metrics.
+// Commercial intent plus existing-site Search Console signals. Market-wide volumes/CPC are unverified.
 const upgrades: Record<string, IntentUpgrade> = {
+  "dashboard-development-dubai": {
+    title: "Business Dashboard Development for Dubai and UAE Teams",
+    metaTitle: "Dashboard Development UAE | Dubai-Based Developer",
+    metaDescription: "Business dashboard development for UAE teams: reports, operations views, permissions and API integrations. Review real work and scope a useful release.",
+    keywords: ["dashboard development UAE", "dashboard development Dubai", "business dashboard development", "Laravel dashboard developer"],
+    introAddition: "For dashboard development in the UAE, begin with the business decision rather than a chart library. Show the source records, who will use the view and what they need to decide. A finance dashboard, operations report and role-based admin panel have different rules; the proposal should identify data ownership, refresh expectations and acceptance checks before the interface is built.",
+    decisionGuide: [
+      { need: "Finance or management reporting", approach: "Define each metric, reconcile it with representative records and agree who can see the underlying data.", href: "/case-studies/business-finance-dashboard-analytics/", label: "Review a business dashboard example" },
+      { need: "An operations or ERP view", approach: "Map approvals, status changes, role permissions and the systems that supply the records.", href: "/erp-development-uae/", label: "ERP and operational workflows" },
+      { need: "Connect existing tools before building charts", approach: "Assess the source APIs, update frequency, access permissions and behavior when a provider fails.", href: "/api-integration-services/", label: "Plan the data integrations" }
+    ],
+    faq: { question: "What should I prepare for a UAE business dashboard project?", answer: "Send examples of the source records, the decisions the dashboard should support, intended user roles and expected update frequency. The scope should define each metric, access permissions and checks against the source data. Sensitive records and credentials are shared only through an agreed private process." }
+  },
+  "freelance-web-developer-dubai": {
+    metaTitle: "Freelance Web Developer Dubai | Hire for Your Project",
+    metaDescription: "Hire a Dubai-based freelance web developer for websites, WordPress fixes, Shopify changes and Laravel projects. Review work and agree your project scope.",
+    keywords: ["freelance web developer Dubai", "freelance web developer in Dubai", "hire freelance web developer Dubai", "project-based web developer UAE"],
+    introAddition: "When hiring a freelance web developer in Dubai, make the engagement concrete: a new website, a WordPress repair, a Shopify change or a Laravel feature. Review a relevant implementation, compare the proposed deliverables and agree who owns the accounts and source code. A clear project brief makes quotes more useful than choosing on an hourly rate alone.",
+    decisionGuide: [
+      { need: "Compare a website project budget", approach: "Use the same pages, content, integrations, testing and support assumptions when comparing proposals.", href: "/blog/website-cost-dubai-2026/", label: "Website development cost and quote checklist" },
+      { need: "Assess practical implementation work", approach: "Review a project with similar workflows, then discuss the requirements of your own business.", href: "/work/", label: "Review real development work" },
+      { need: "Arrange a defined development engagement", approach: "Share the current URL, platform, goal, constraints and review owner so the first release can be scoped.", href: "/contact/", label: "Discuss your development project" }
+    ],
+    faq: { question: "How do I compare quotes from a freelance web developer in Dubai?", answer: "Compare matching deliverables rather than the headline price alone. Record content responsibilities, integrations, migration, staging, testing, handover and ongoing costs. The proposal should state its assumptions, currency and what counts as an approved scope change." }
+  },
   "web-developer-uae": {
     title: "Hire a Web Developer for UAE Business Websites",
     metaTitle: "Web Developer UAE | Hire for Websites & Web Apps",

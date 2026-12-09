@@ -1089,16 +1089,16 @@ export const blogs: BlogPost[] = [
     ]
   },
   {
-    "title": "Website Cost Dubai | Scope & Quote Comparison Worksheet",
+    "title": "Website Development Cost in Dubai: Compare Project Quotes",
     "slug": "website-cost-dubai-2026",
     "excerpt": "Compare website proposals by deliverables, ownership and recurring costs. Includes an illustrative AED budget rather than unsupported market averages.",
     "tag": "Pricing",
     "image": "/images/blog/growth-2026/website-cost-dubai-2026.jpg",
     "publishedAt": "2026-08-06T10:00:00+04:00",
-    "updatedAt": "2026-10-13",
+    "updatedAt": "2026-12-09",
     "readingTime": "3 min read",
-    "seoTitle": "Website Cost Dubai | Scope & Quote Comparison Worksheet",
-    "seoDescription": "Compare website proposals by deliverables, ownership and recurring costs. Includes an illustrative AED budget rather than unsupported market averages.",
+    "seoTitle": "Website Development Cost in Dubai | Scope & Quotes",
+    "seoDescription": "Compare website development costs in Dubai by scope, content and integrations. Use a quote checklist and labelled AED example before requesting your own quote.",
     "takeaways": [
       "Compare matching deliverables and exclusions.",
       "Separate one-time and recurring costs.",
@@ -1108,6 +1108,7 @@ export const blogs: BlogPost[] = [
       {
         "heading": "Compare the same scope before comparing prices",
         "body": [
+          "If you are comparing website development cost in Dubai, start with the pages, content, platform and integrations your project actually needs. A business website, a Shopify store and a custom application require different scopes. Ask for a written quote that separates development, migration, testing, handover and ongoing costs.",
           "A website quote is meaningful only when its deliverables are clear. Separate content pages, templates, forms, integrations, migration, accessibility checks and ongoing support. Five pages written by the client are a different job from five pages requiring research, photography and copywriting.",
           "This site lists its own service starting prices on the pricing page. Those are this business’s offers, not evidence of an average Dubai market price. For your project, request a written scope and comparable proposals before treating any published price range as a budget."
         ]
@@ -1159,7 +1160,7 @@ export const blogs: BlogPost[] = [
       }
     ],
     "editoriallyRevised": true,
-    "revisionNote": "Revised 13 October 2026: replaced unverified market ranges and freelancer savings claims with a labelled example and a quote-comparison method."
+    "revisionNote": "Revised 9 December 2026: clarified website development cost searches and the project-quote checklist. The labelled AED example and the distinction from market-average pricing are retained."
   },
   {
     "title": "Laravel or WordPress? Choose Around the Workflow",

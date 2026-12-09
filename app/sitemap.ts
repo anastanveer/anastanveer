@@ -22,11 +22,12 @@ const pageUpdates: Record<string, string> = {
   "/": "2026-12-09",
   "/services": "2026-12-09",
   "/ai-automation-dubai": "2026-12-04",
-  "/dashboard-development-dubai": "2026-12-04",
+  "/dashboard-development-dubai": "2026-12-09",
   "/wordpress-developer-dubai": "2026-12-09",
   "/shopify-developer-dubai": "2026-12-09",
   "/hire-laravel-developer": "2026-12-09",
   "/web-developer-pakistan": "2026-12-09",
+  "/freelance-web-developer-dubai": "2026-12-09",
 };
 
 function canonicalSitemapUrl(path: string) {
