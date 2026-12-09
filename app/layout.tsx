@@ -12,6 +12,9 @@ import { googleTagBootstrap } from "@/lib/analytics-config";
 import "./globals.css";
 import "./motion.css";
 import "./case-resume.css";
+import "./process-journey.css";
+import "./visual-story.css";
+import "./page-hero-evidence.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
@@ -28,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = siteJsonLd();
 
   return (
-    <html lang="en" className="light" data-design-version="editorial-2026-12-08" suppressHydrationWarning>
+    <html lang="en" className="light" data-ui-release="visual-story-2026-12-09" data-design-version="editorial-2026-12-08" suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="gllYNE1pcbGLwfP2PMahnrbVB6fcVfM0x0gbbsiBSCg" />
         <meta name="msvalidate.01" content="05912E41DB6D3873705967B1875E326A" />

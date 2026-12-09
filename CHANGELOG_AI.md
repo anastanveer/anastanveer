@@ -4,6 +4,18 @@ Read this before every task to understand what was recently changed and why.
 
 ---
 
+## 2026-12-09 — Image-led visual storytelling revision
+
+**Authorization:** Owner reviewed the first preview and explicitly asked to continue because it felt too text-heavy/static for the reference-led experience. Preserve preview commit `4e66000` and its static export; this revision is isolated on `design/visual-storytelling-2026-12-09`. No production deployment was performed.
+
+**Changes/risk:** Real published-product and public portfolio interfaces lead the hero, with responsive screenshots, natural scroll-linked layer motion and keyboard focus handling. Keep the exact H1/intro and real owner identity. Move secondary project solution/stack, usage notes, background, article excerpts and service directory into labelled native disclosures; all original meaningful copy/links remain server rendered. Use a user-controlled native review rail with all six original reviews and no autoplay. Add contextual real portfolio evidence to shared page heroes, retaining their original scope text in native disclosures. Process retains all seven exact steps and gains a connected desktop route plus compact sticky mobile progress with44px controls. Existing reduced-motion and no-JS readability remain. Original image assets are unchanged; new resized WebP derivatives reduce hero transfer size. Background illustration links avoid speculative case-study downloads. Broad shared-hero impact is covered by all-page preservation and page-family QA.
+
+**Validation:** Typecheck/static build, 47 analytics and35 theme/navigation checks, exact176-page/113-sitemap preservation and28 protected source contracts pass. Browser evidence:64 responsive checks,48 automated accessibility scans,19 interaction checks,12 layered-hero motion/readability checks,12 process tests and21 service-evidence tests. Six SSR variants preserve original copy. Local mocks sent no production enquiry/email/analytics event. Measured default-state text is approximately40% lower while full content remains available. Fixed-method lab performance and actual browser walkthrough are in the updated review package; no production Lighthouse/field INP, award or conversion claim is made.
+
+**Rollback:** Revert this focused revision to return to `4e66000`; revert both isolated design commits to return to observed live base `1a75f0d`. Before any later release, recheck concurrent live-branch changes, rerun preservation on that head, retain the previous export and use the existing deployment flow. Backend, redirect configuration, analytics and form-handler source remain untouched.
+
+---
+
 ## 2026-12-09 — Unified editorial portfolio and purposeful motion preview
 
 **Authorization/baseline:** Owner explicitly requested a complete, reference-led UI redesign with separate creative, frontend/motion and SEO reviewers. Implementation is isolated on `design/unified-motion-2026-12-09`, based on the latest live `1a75f0d21f3c39a42540b7c89167ea446cc514a7`, including the CAPTCHA and conversion/privacy fixes. The eight-part implementation plan and evidence are retained in the task workspace. This is a reviewable preview; production has not been updated.
