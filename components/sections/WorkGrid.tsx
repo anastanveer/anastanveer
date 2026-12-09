@@ -21,6 +21,7 @@ export function WorkGrid() {
           <button
             key={category}
             onClick={() => setActive(category)}
+            aria-pressed={active === category}
             className={cn(
               "rounded-full border px-4 py-2 text-sm transition",
               active === category
@@ -32,7 +33,7 @@ export function WorkGrid() {
           </button>
         ))}
       </div>
-      <div className="mobile-rail grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="editorial-work-grid work-project-grid">
         {filtered.map((project, index) => (
           <ProjectCard key={project.title} project={project} index={index} />
         ))}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ClipboardList, Layers3, Target, Lightbulb, Zap } from "lucide-react";
 import { CTASection } from "@/components/sections/CTASection";
+import { CaseStudyCover } from "@/components/ui/CaseStudyCover";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { caseStudies } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
@@ -118,16 +119,14 @@ export default async function CaseStudyDetailPage({ params }: Props) {
     ],
   };
 
-  const accentColors = ["text-cyan", "text-violet", "text-emerald", "text-amber-400"];
-  const accent = accentColors[index % accentColors.length];
 
   return (
     <>
       <JsonLd data={jsonLd} id="case-study-json-ld" />
       <JsonLd data={breadcrumbJsonLd} id="case-study-breadcrumb-json-ld" />
 
-      <section className="page-start section-pad">
-        <div className="mx-auto max-w-5xl px-5">
+      <section className="page-start section-pad unified-case-detail">
+        <div className="mx-auto max-w-7xl px-5 unified-case-container">
           {/* Breadcrumb */}
           <nav aria-label="breadcrumb" className="mb-8">
             <ol className="flex items-center gap-2 text-sm text-silver/55 light:text-slate-400">
@@ -139,33 +138,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             </ol>
           </nav>
 
-          {/* Hero image */}
-          <div className="relative overflow-hidden rounded-3xl">
-            <Image
-              src={study.images[0]}
-              alt={`${study.title} — case study visual`}
-              width={1200}
-              height={514}
-              className="aspect-[21/9] w-full object-cover"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-            <div className="absolute bottom-0 left-0 p-6 md:p-10">
-              <p className={`text-xs font-semibold uppercase tracking-[0.26em] ${accent}`}>
-                Case Study {String(index + 1).padStart(2, "0")}
-              </p>
-              <h1 className="mt-2 max-w-2xl font-display text-2xl font-semibold leading-snug text-white md:text-4xl case-intro">
-                {study.title}
-              </h1>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {study.stack.map((tech) => (
-                  <span key={tech} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur-sm text-white">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+          <CaseStudyCover study={study} index={index} detail />
 
           {/* Business result */}
           <div className="mt-6 flex items-start gap-3 rounded-2xl border border-emerald/25 bg-emerald/8 px-5 py-4 light:border-emerald-200 light:bg-emerald-50">
@@ -332,7 +305,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {slug === "packslip-shopify-slips-fulfillment" && <section className="mx-auto max-w-7xl px-5 pb-12"><p className="mb-5 text-sm">Actual product screenshot with fictional sample orders. No merchant counts, revenue or performance results are claimed.</p><a href="https://apps.shopify.com/packslip-dev" className="inline-block rounded-full bg-emerald-400 px-6 py-3 font-semibold text-slate-950">View PackSlip on Shopify App Store ↗</a><Link href="/blog/how-to-print-packing-slips-shopify-free-app/" className="ml-5 inline-block py-3 underline">Read the packing-slip guide</Link></section>}
+      {slug === "packslip-shopify-slips-fulfillment" && <section className="mx-auto max-w-7xl px-5 pb-12"><p className="mb-5 text-sm">Actual product screenshot with fictional sample orders. No merchant counts, revenue or performance results are claimed.</p><a href="https://apps.shopify.com/packslip-dev" className="site-button">View PackSlip on Shopify App Store ↗</a><Link href="/blog/how-to-print-packing-slips-shopify-free-app/" className="ml-5 inline-block py-3 underline">Read the packing-slip guide</Link></section>}
       <CTASection
         title="Want a similar solution for your business?"
         text="Send the business problem, current platform, and goal. I will review it and respond with a practical approach."

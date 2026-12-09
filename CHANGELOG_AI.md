@@ -4,6 +4,18 @@ Read this before every task to understand what was recently changed and why.
 
 ---
 
+## 2026-12-09 — Unified editorial portfolio and purposeful motion preview
+
+**Authorization/baseline:** Owner explicitly requested a complete, reference-led UI redesign with separate creative, frontend/motion and SEO reviewers. Implementation is isolated on `design/unified-motion-2026-12-09`, based on the latest live `1a75f0d21f3c39a42540b7c89167ea446cc514a7`, including the CAPTCHA and conversion/privacy fixes. The eight-part implementation plan and evidence are retained in the task workspace. This is a reviewable preview; production has not been updated.
+
+**Changes/risk:** Original full-width typographic hero, real portrait and SVG signature; work-first homepage with genuine PackSlip screenshot tabs, ERP/dashboard/CRM presentation, editorial services, ink process chapter, native FAQ/scope disclosures and source-linked reviews. Shared tokens, typography, navigation and reusable heroes cover all page families; case studies use real screenshot frames with separate readable titles; resume tools use descriptions instead of unsupported scores. Recruiter CV and contact form actions appear earlier on mobile. Arabic gets a matching open hierarchy. Native dialog handles menu focus/Escape; native scrolling remains in control. Transform-only optional entrances, bounded desktop parallax and scroll-linked progress disable for reduced motion; touch avoids parallax. Broad visual blast radius is mitigated by isolated preview and route-family/viewport QA. No new dependency or generated product interface.
+
+**Preservation/validation:** Typecheck/static build pass (176 HTML pages). Exact before/after export comparison preserves titles, H1s, metadata, canonicals, schema, 113 sitemap URLs, meaningful copy and href destinations; all 28 protected source contracts unchanged. Existing 47 analytics and 35 theme/navigation checks pass. Browser evidence includes 64 responsive route/size checks, 48 automated accessibility scans, 16 local-mocked interaction checks and 15 actual motion/reduced-motion/no-JS checks. Independent creative review caught and verified fixes for tablet overlap, entrance text collision, mobile footer controls and contact/CV priority. No real test enquiries or analytics events sent. Performance and bounded viewport screenshots are in the dated review package; no award, ranking, field INP or Lighthouse score is claimed.
+
+**Rollback/release:** Keep production at `1a75f0d` until preview review. Before any later release, recheck the live branch for concurrent work and rerun preservation against the actual head. Revert the focused design commit and rebuild/redeploy the previous static export to roll back a release; backend, redirects, forms and analytics source remain unchanged.
+
+---
+
 ## 2026-12-08 — Audit-form CAPTCHA action matches the contact endpoint
 
 **Authorization/problem:** Owner requested completion of analytics tests and necessary fixes. Both forms POST to the same contact endpoint. Its reference controller accepts reCAPTCHA action `contact_form`, but AuditForm requested `website_audit`; a local controller test with in-memory mail reproduced the rejection. The contact form already uses `contact_form`.

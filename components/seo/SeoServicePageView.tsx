@@ -219,7 +219,7 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
         </div>
       </section>
 
-      <section className="section-pad pt-0">
+      <section className="section-pad pt-0 editorial-service-content">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 lg:grid-cols-[0.78fr_0.22fr]">
           <article className="min-w-0 space-y-6">
 

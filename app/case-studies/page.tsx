@@ -5,6 +5,7 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { CTASection } from "@/components/sections/CTASection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
+import { CaseStudyCover } from "@/components/ui/CaseStudyCover";
 import { caseStudies } from "@/data/site";
 import { jsonLdForPage, pageMetadata, pageTypeSchema } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/utils";
@@ -74,58 +75,18 @@ export default function CaseStudiesPage() {
             points={["Problem diagnosis", "Technical strategy", "Business impact", "Maintainable delivery"]}
           />
 
-          <div className="mt-14 grid gap-10">
+          <div className="case-index-list">
             {caseStudies.map((study, index) => {
               const accent = accentColors[index % accentColors.length];
               return (
                 <article
                   key={study.title}
-                  className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] shadow-[0_4px_60px_rgba(0,0,0,0.3)] light:border-slate-200 light:bg-white light:shadow-xl"
+                  className="unified-case-entry"
                 >
-                  {/* ── Hero image with overlay ── */}
-                  <div className="relative overflow-hidden">
-                    <Image
-                      src={study.images[0]}
-                      alt={`${study.title} project visual`}
-                      width={1200}
-                      height={514}
-                      className="aspect-[21/9] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
-                      sizes="(max-width: 1280px) 100vw, 1200px"
-                      priority={index === 0}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10" />
-
-                    {/* Decorative number */}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute right-6 top-4 select-none font-display text-[7rem] font-bold leading-none text-white/[0.08] md:text-[9rem]"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    {/* Bottom overlay */}
-                    <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                      <p className={`text-[11px] font-semibold uppercase tracking-[0.26em] ${accent.text}`}>
-                        Case Study {String(index + 1).padStart(2, "0")}
-                      </p>
-                      <h2 className="mt-2 font-display text-2xl font-semibold leading-snug text-white md:text-3xl">
-                        {study.title}
-                      </h2>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {study.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className={`rounded-full border px-3 py-1 text-[11px] font-semibold backdrop-blur-sm ${accent.border} ${accent.bg} ${accent.text}`}
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                  <CaseStudyCover study={study} index={index} />
 
                   {/* ── Card body ── */}
-                  <div className="p-6 md:p-8">
+                  <div className="unified-case-body">
 
                     {/* Impact result — prominent */}
                     <div className="mb-6 flex items-start gap-3 rounded-2xl border border-emerald/25 bg-emerald/8 px-5 py-4 light:border-emerald-200 light:bg-emerald-50">
@@ -224,7 +185,7 @@ export default function CaseStudiesPage() {
                         ))}
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
-                        {study.slug === "packslip-shopify-slips-fulfillment" && <a href="https://apps.shopify.com/packslip-dev" className="rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950">Shopify App Store ↗</a>}
+                        {study.slug === "packslip-shopify-slips-fulfillment" && <a href="https://apps.shopify.com/packslip-dev" className="site-button">Shopify App Store ↗</a>}
                         <Link
                           href={`/case-studies/${study.slug}`}
                           className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-silver/76 transition hover:border-cyan/35 hover:text-cyan light:border-slate-200 light:bg-white light:text-slate-700"

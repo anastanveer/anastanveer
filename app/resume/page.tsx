@@ -129,8 +129,8 @@ export default function ResumePage() {
       />
       <section className="section-pad page-start">
         <div className="mx-auto max-w-7xl px-5">
-          <div className="grid gap-8 lg:grid-cols-[320px_1fr] lg:items-start">
-            <div className="glass overflow-hidden rounded-3xl p-4">
+          <div className="resume-hero">
+            <div className="resume-identity">
               <div className="relative mx-auto max-w-[240px] overflow-hidden rounded-2xl border border-white/12 bg-white light:border-slate-900/10">
                 <Image
                   src="/images/anas-resume.webp"
@@ -152,15 +152,9 @@ export default function ResumePage() {
               <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/10 px-4 py-2 text-sm font-medium text-cyan">
                 <Sparkles size={16} /> Resume & developer profile
               </p>
-              <h1 className="font-display text-4xl font-semibold leading-tight text-white md:text-6xl light:text-slate-950">
+              <h1 className="resume-title">
                 Web problem solver for UAE-ready Laravel, WordPress, Shopify, dashboards, APIs and ecommerce systems.
               </h1>
-              <p className="mt-6 max-w-3xl text-lg leading-8 text-silver/76 light:text-slate-600">
-                I build practical web systems that solve real business and hiring problems: slow websites, weak admin
-                panels, missing integrations, manual operations, poor performance, ecommerce friction and platforms that cannot scale.
-                My experience covers PHP, Laravel, React, WordPress, Shopify, REST APIs, MySQL, trading platforms,
-                ecommerce, dashboards and SEO-ready web applications.
-              </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href="/files/anas-tanveer-web-developer-cv.pdf"
@@ -176,6 +170,12 @@ export default function ResumePage() {
                   Contact Me
                 </a>
               </div>
+              <p className="mt-6 max-w-3xl text-base leading-8 text-silver/76 light:text-slate-600">
+                I build practical web systems that solve real business and hiring problems: slow websites, weak admin
+                panels, missing integrations, manual operations, poor performance, ecommerce friction and platforms that cannot scale.
+                My experience covers PHP, Laravel, React, WordPress, Shopify, REST APIs, MySQL, trading platforms,
+                ecommerce, dashboards and SEO-ready web applications.
+              </p>
               <div className="mt-8 grid gap-3 text-sm text-silver/72 light:text-slate-600 sm:grid-cols-2">
                 <span className="inline-flex items-center gap-2"><Mail size={16} className="text-cyan" /> info@anastanveer.com</span>
                 <span className="inline-flex items-center gap-2"><Phone size={16} className="text-cyan" /> +971 542435418</span>

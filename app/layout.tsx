@@ -5,11 +5,13 @@ import { Header } from "@/components/layout/Header";
 import { Providers } from "@/components/layout/Providers";
 import { FloatingAssistant } from "@/components/ai/FloatingAssistant";
 import { WhatsAppWidget } from "@/components/ui/WhatsAppWidget";
-import { ScrollProgress } from "@/components/animations/ScrollProgress";
+import { ScrollProgress, MotionPreferences } from "@/components/motion";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata, siteJsonLd } from "@/lib/seo";
 import { googleTagBootstrap } from "@/lib/analytics-config";
 import "./globals.css";
+import "./motion.css";
+import "./case-resume.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
@@ -68,12 +70,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.variable} ${display.variable} font-sans antialiased site-shell`} suppressHydrationWarning>
         <JsonLd data={jsonLd} id="site-json-ld" />
         <Providers>
+          <MotionPreferences>
+          <a className="skip-link" href="#main-content">Skip to content</a>
           <ScrollProgress />
           <Header />
-          <main id="main-content">{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
           <WhatsAppWidget />
           <FloatingAssistant />
+        </MotionPreferences>
         </Providers>
       </body>
     </html>

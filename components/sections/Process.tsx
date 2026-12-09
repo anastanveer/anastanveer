@@ -48,5 +48,5 @@ const process = [
 ];
 
 export function Process() {
-  return <ol className="editorial-process">{process.map((step,index) => <li key={step.title}><span className="site-kicker">{String(index + 1).padStart(2,"0")}</span><step.icon size={22} strokeWidth={1.5} /><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>;
+  return <ol className="editorial-process">{process.map((step,index) => <li key={step.title}><Reveal className="process-step" delay={.04}><span className="process-index">{String(index + 1).padStart(2,"0")}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><step.icon size={22} strokeWidth={1.4} aria-hidden="true" /></Reveal></li>)}</ol>;
 }

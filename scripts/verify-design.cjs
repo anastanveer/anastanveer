@@ -45,7 +45,7 @@ for(const preference of ['light','dark',null,'storage-blocked']){
  check(button.props['aria-pressed']===!expected,`${preference}: accessible pressed state matches the chosen mode`);
 }
 let state=false;
-const header=load('components/layout/Header.tsx',{modules:{react:{useState:()=>[state,value=>state=typeof value==='function'?value(state):value]},'next/navigation':{usePathname:()=>'/contact/'}}}).Header;
+const header=load('components/layout/Header.tsx',{modules:{react:{useState:()=>[state,value=>state=typeof value==='function'?value(state):value],useRef:()=>({current:null}),useEffect:()=>{}},'next/navigation':{usePathname:()=>'/contact/'}}}).Header;
 let nav=header();
 check(tree(nav,n=>n.props?.['aria-current']==='page' && n.props.href==='/contact').length===1,'Trailing-slash path identifies the current desktop page');
 const button=tree(nav,n=>n.props?.['aria-label']==='Open navigation')[0];
@@ -58,8 +58,8 @@ const expectedLinks=load('data/site.ts').navItems;
 check(expectedLinks.every(item=>links.some(n=>n.props.href===item.href)),'Every existing navigation destination remains available on mobile');
 links.find(n=>n.props.href==='/contact').props.onClick();nav=header();
 check(tree(nav,n=>n.props?.id==='site-mobile-menu').length===0,'Choosing a mobile destination closes the menu');
-state=true;nav=header();nav.props.onKeyDown({key:'Escape'});check(tree(header(),n=>n.props?.id==='site-mobile-menu').length===0,'Escape closes the navigation disclosure');
-const css=fs.readFileSync(path.join(root,'app/globals.css'),'utf8').split('/* Editorial design system')[1];
+state=true;nav=header();tree(nav,n=>n.props?.id==='site-mobile-menu')[0].props.onCancel();check(tree(header(),n=>n.props?.id==='site-mobile-menu').length===0,'Native dialog cancel (Escape) closes the navigation');
+const css=fs.readFileSync(path.join(root,'app/globals.css'),'utf8');
 function variables(block){return Object.fromEntries([...block.matchAll(/--site-([\w-]+):\s*(#[a-f0-9]{6})/gi)].map(x=>[x[1],x[2]]));}
 function luminance(hex){const rgb=hex.slice(1).match(/../g).map(n=>parseInt(n,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];}
 function ratio(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
@@ -67,6 +67,6 @@ for(const [mode,block] of [['dark',css.match(/:root\s*{([\s\S]*?)}/)[1]],['light
  const colors=variables(block);
  for(const text of ['ink','muted','accent'])check(ratio(colors[text],colors.canvas)>=4.5,`${mode}: ${text} text meets 4.5:1 contrast against the canvas`);
 }
-check(ratio('#ffffff','#254fd1')>=4.5,'Primary button text meets 4.5:1 contrast');
+check(ratio('#ffffff','#2454e6')>=4.5,'Primary button text meets 4.5:1 contrast');
 check(html.includes('data-design-version="editorial-2026-12-08"'),'Export visibly identifies the new shared design version');
 console.log(JSON.stringify({checks,result:'passed',scope:'theme logic, mobile navigation, shared color contrast and version marker; visual browser QA is separate'},null,2));

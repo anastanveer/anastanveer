@@ -210,8 +210,8 @@ export default function ArabicLandingPage() {
     <>
       <JsonLd data={jsonLd} id="ar-page-json-ld" />
 
-      <div dir="rtl" lang="ar" className="page-start section-pad">
-        <div className="mx-auto max-w-5xl px-5">
+      <div dir="rtl" lang="ar" className="arabic-page page-start section-pad">
+        <div className="site-container">
 
           {/* Language switcher */}
           <div className="mb-8 flex items-center justify-between">
@@ -228,7 +228,7 @@ export default function ArabicLandingPage() {
           </div>
 
           {/* Hero */}
-          <div className="rounded-3xl border border-white/10 bg-white/[0.025] p-8 shadow-[0_4px_60px_rgba(0,0,0,0.25)] light:border-slate-200 light:bg-white light:shadow-xl md:p-12">
+          <div className="arabic-hero">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan">
               مطور ويب — دبي، الإمارات العربية المتحدة
             </p>
@@ -261,7 +261,7 @@ export default function ArabicLandingPage() {
           </div>
 
           {/* Stats */}
-          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="arabic-credibility grid grid-cols-2 md:grid-cols-4">
             {[
               { value: "+7", label: "سنوات خبرة" },
               { value: "+100", label: "مشروع مُنجز" },
