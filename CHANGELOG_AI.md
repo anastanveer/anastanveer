@@ -1,3 +1,9 @@
+# 2026-12-09 — Custom hero artwork refinement
+
+- Replaced the homepage's stacked screenshot deck and rectangular grid backing with one custom ImageGen sapphire-glass/silver concept artwork on a transparent background.
+- Added responsive alpha WebP assets, native desktop parallax and reduced-motion support. Preserved the real case-study links and product screenshots in the work sections; the hero artwork is labelled as a concept.
+- Kept all existing H1/introductory copy, SEO/schema, forms, analytics, routes, backend and hosting configuration.
+
 # CHANGELOG_AI.md — AI-Assisted Changes Log
 
 Read this before every task to understand what was recently changed and why.

@@ -16,15 +16,20 @@ export function Hero() {
             <div className="visual-hero-actions"><Link href="/contact/" className="site-button">Discuss a Project <ArrowUpRight size={18} /></Link><Link href="#selected-work" className="site-text-link">Explore My Work <ArrowDown size={17} /></Link></div>
             <p className="visual-hero-note">Share your problem, existing website or project brief. We’ll discuss scope before work starts.</p>
           </div>
-          <figure className="hero-product-scene" aria-label="Real software built by Anas Tanveer">
-            <div className="hero-scene-heading"><span className="site-kicker">Ideas, made useful.</span><span>01—03 / Selected interfaces</span></div>
-            <div className="hero-product-deck">
-              <div className="hero-deck-grid" aria-hidden="true" />
-              <Link prefetch={false} className="hero-product-layer hero-product-layer--erp" href="/case-studies/erp-operations-workflow-system-dubai/" aria-label="Explore the ERP operations workflow case study"><span>Business platform / Portfolio <ArrowUpRight size={13} /></span><Image src="/images/Portfolio/ERP/1.avif" alt="Existing business platform interface from Anas Tanveer’s portfolio" width={1100} height={619} fetchPriority="low" sizes="(max-width: 767px) 75vw, 450px" /></Link>
-              <Link prefetch={false} className="hero-product-layer hero-product-layer--crm" href="/case-studies/business-finance-dashboard-analytics/" aria-label="Explore the business dashboard case study"><span>Dashboard / Connected workflows <ArrowUpRight size={13} /></span><Image src="/images/Portfolio/Crm/continentdispo/crm-main.avif" alt="Existing dashboard interface from Anas Tanveer’s portfolio" width={1100} height={619} fetchPriority="low" sizes="(max-width: 767px) 75vw, 450px" /></Link>
-              <Link prefetch={false} className="hero-product-layer hero-product-layer--packslip" href="/case-studies/packslip-shopify-slips-fulfillment/" aria-label="Explore the published PackSlip Shopify app"><span>PackSlip / Published Shopify app <ArrowUpRight size={13} /></span><ParallaxMedia amount={18} zoom={1.015}><img src="/images/packslip/dispatch-hero-640.webp" srcSet="/images/packslip/dispatch-hero-640.webp 640w, /images/packslip/dispatch-hero-1000.webp 1000w, /images/packslip/dispatch-sample.webp 1319w" sizes="(max-width: 767px) 90vw, (max-width: 1199px) 42vw, 44vw" alt="Actual PackSlip Dispatch Desk with fictional sample orders from the existing test store" width={1319} height={655} fetchPriority="high" decoding="sync" /></ParallaxMedia></Link>
+          <figure className="hero-product-scene hero-art-scene" aria-label="Connected by design, custom concept artwork">
+            <div className="hero-scene-heading"><span className="site-kicker">Ideas, made useful.</span><span>Connected by design</span></div>
+            <ParallaxMedia className="hero-art-stage" amount={16} zoom={1}>
+              <img className="hero-brand-art" src="/images/brand/connected-clarity-800.webp" srcSet="/images/brand/connected-clarity-480.webp 480w, /images/brand/connected-clarity-800.webp 800w, /images/brand/connected-clarity-1200.webp 1200w" sizes="(max-width: 767px) 90vw, (max-width: 900px) 580px, 44vw" alt="A flowing sapphire glass ribbon connects a sculpted silver arc around a chrome sphere" width={1200} height={1200} fetchPriority="high" decoding="async" />
+            </ParallaxMedia>
+            <figcaption className="hero-art-credit">Custom concept artwork · Connected systems, made clear.</figcaption>
+            <div className="hero-project-proof">
+              <p>Real project screens. PackSlip uses fictional sample orders.</p>
+              <nav aria-label="Explore the real projects">
+                <Link prefetch={false} href="/case-studies/packslip-shopify-slips-fulfillment/" aria-label="Explore the published PackSlip Shopify app">PackSlip <ArrowUpRight size={12} /></Link>
+                <Link prefetch={false} href="/case-studies/erp-operations-workflow-system-dubai/" aria-label="Explore the ERP operations workflow case study">Business platform <ArrowUpRight size={12} /></Link>
+                <Link prefetch={false} href="/case-studies/business-finance-dashboard-analytics/" aria-label="Explore the business dashboard case study">Dashboard <ArrowUpRight size={12} /></Link>
+              </nav>
             </div>
-            <figcaption>Real project screens. PackSlip uses fictional sample orders.</figcaption>
           </figure>
           <div className="visual-hero-footnote">
             <figure className="hero-owner"><div className="hero-owner-image"><Image src="/images/anas-identity-128.webp" alt="Anas Tanveer, independent software and web developer based in Dubai" width={128} height={128} fetchPriority="low" sizes="64px" /><SignatureFrame variant="portrait" /></div><figcaption><strong>Anas Tanveer</strong><span>One developer. Direct communication.</span><Link href="/about/" aria-label="Meet Anas and see his background">Meet Anas <ArrowUpRight size={13} /></Link></figcaption></figure>
