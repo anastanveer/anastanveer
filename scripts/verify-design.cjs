@@ -15,6 +15,7 @@ function load(file,overrides={}){
   if(overrides.modules && id in overrides.modules)return overrides.modules[id];
   if(id==='@/data/site')return load('data/site.ts');
   if(id==='@/components/ui/ThemeToggle')return {ThemeToggle:()=>null};
+  if(id==='@/components/motion/MotionControl')return {MotionControl:()=>null};
   if(id==='next/link')return props=>props.children;
   return require(id);
  };

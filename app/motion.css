@@ -28,7 +28,7 @@
   to { transform: none; }
 }
 @keyframes ui-motion-section-in {
-  from { transform: translate3d(0, 22px, 0); opacity: .84; }
+  from { transform: translate3d(0, 22px, 0); opacity: 1; }
   to { transform: none; opacity: 1; }
 }
 @keyframes ui-motion-card-in {
@@ -57,11 +57,11 @@
     animation-delay: calc(var(--motion-delay, 0s) + min(var(--motion-index, 0), 9) * 65ms);
   }
   .ui-motion-reveal[data-ui-entered="true"] {
-    animation: ui-motion-section-in .82s cubic-bezier(.2, .7, .2, 1) both;
+    animation: ui-motion-section-in var(--duration-entrance) var(--ease-editorial) both;
     animation-delay: var(--motion-delay, 0s);
   }
   .ui-motion-sequence[data-ui-entered="true"] > * {
-    animation: ui-motion-card-in .85s cubic-bezier(.2, .7, .2, 1) both;
+    animation: ui-motion-card-in var(--duration-entrance) var(--ease-editorial) both;
     animation-delay: calc(var(--motion-order, 0) * var(--motion-step, 65ms));
   }
   .ui-motion-signature[data-ui-entered="true"] .ui-motion-signature__trace {

@@ -15,6 +15,7 @@ import "./case-resume.css";
 import "./process-journey.css";
 import "./visual-story.css";
 import "./page-hero-evidence.css";
+import "./experience-tokens.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });

@@ -1,3 +1,4 @@
+import { ArtPresence } from "@/components/motion/ArtPresence";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -19,7 +20,7 @@ export function Hero() {
           <figure className="hero-product-scene hero-art-scene" aria-label="Connected by design, custom concept artwork">
             <div className="hero-scene-heading"><span className="site-kicker">Ideas, made useful.</span><span>Connected by design</span></div>
             <ParallaxMedia className="hero-art-stage" amount={16} zoom={1}>
-              <img className="hero-brand-art" src="/images/brand/connected-clarity-800.webp" srcSet="/images/brand/connected-clarity-480.webp 480w, /images/brand/connected-clarity-800.webp 800w, /images/brand/connected-clarity-1200.webp 1200w" sizes="(max-width: 767px) 90vw, (max-width: 900px) 580px, 44vw" alt="A flowing sapphire glass ribbon connects a sculpted silver arc around a chrome sphere" width={1200} height={1200} fetchPriority="high" decoding="async" />
+              <ArtPresence><img className="hero-brand-art" src="/images/brand/connected-clarity-800.webp" srcSet="/images/brand/connected-clarity-480.webp 480w, /images/brand/connected-clarity-800.webp 800w, /images/brand/connected-clarity-1200.webp 1200w" sizes="(max-width: 767px) 90vw, (max-width: 900px) 580px, 44vw" alt="A flowing sapphire glass ribbon connects a sculpted silver arc around a chrome sphere" width={1200} height={1200} fetchPriority="high" decoding="async" /></ArtPresence>
             </ParallaxMedia>
             <figcaption className="hero-art-credit">Custom concept artwork · Connected systems, made clear.</figcaption>
             <div className="hero-project-proof">

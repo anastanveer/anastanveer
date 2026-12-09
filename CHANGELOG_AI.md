@@ -1,3 +1,9 @@
+# 2026-12-09 — Readability tokens and controlled artwork motion
+
+- Centralized active small typography, fluid body/headline scales, spacing and motion timing in shared CSS variables; increased small labels and supporting copy while preserving content and hierarchy.
+- Added gentle transform-only float and pointer depth to the three approved artwork images, with persisted pause/play controls, offscreen/page-hidden suspension, reduced-motion and no-JavaScript fallbacks. Image binaries remain unchanged.
+- Updated compact navigation and preview wrapping for larger readable labels. Preserved native scroll, project interactions, SEO/schema, form/tracking contracts and backend/configuration.
+
 # 2026-12-09 — Homepage material and depth pass
 
 - Extended the approved hero's sapphire-glass and satin-silver direction with two distinct transparent ImageGen illustrations for services and the closing invitation, delivered as lazy responsive WebP.

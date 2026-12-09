@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { motionPreferenceEvent } from "./MotionControl";
 
 type ParallaxMediaProps = {
   children: ReactNode;
@@ -24,6 +25,7 @@ export function ParallaxMedia({ children, className, innerClassName, amount = 18
     let listening = false;
     let observer: IntersectionObserver | undefined;
     const travel = Math.max(0, Math.min(amount, 40));
+    const enabled = () => media.matches && document.documentElement.dataset.motion !== "paused";
 
     const update = () => {
       frame = 0;
@@ -43,7 +45,7 @@ export function ParallaxMedia({ children, className, innerClassName, amount = 18
       listening = false;
     };
     const start = () => {
-      if (listening || !media.matches) return;
+      if (listening || !enabled()) return;
       listening = true;
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule, { passive: true });
@@ -53,7 +55,7 @@ export function ParallaxMedia({ children, className, innerClassName, amount = 18
       stop();
       observer?.disconnect();
       node.style.setProperty("--motion-parallax-y", "0px");
-      if (!media.matches || !("IntersectionObserver" in window)) return;
+      if (!enabled() || !("IntersectionObserver" in window)) return;
       observer = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) start();
         else stop();
@@ -63,10 +65,12 @@ export function ParallaxMedia({ children, className, innerClassName, amount = 18
 
     configure();
     media.addEventListener("change", configure);
+    window.addEventListener(motionPreferenceEvent, configure);
     return () => {
       stop();
       observer?.disconnect();
       media.removeEventListener("change", configure);
+      window.removeEventListener(motionPreferenceEvent, configure);
     };
   }, [amount]);
 
