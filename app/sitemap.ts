@@ -11,18 +11,22 @@ export const dynamic = "force-static";
 // Unknown modification dates are omitted rather than assigning false freshness.
 const pageUpdates: Record<string, string> = {
   "/custom-software-development": "2026-12-04",
-  "/laravel-developer-dubai": "2026-12-04",
+  "/laravel-developer-dubai": "2026-12-09",
   "/erp-development-uae": "2026-12-04",
   "/crm-development-dubai": "2026-12-04",
   "/fix-ai-generated-website": "2026-12-04",
   "/ai-chatbot-integration": "2026-12-04",
-  "/web-developer-london": "2026-12-04",
-  "/web-developer-canada": "2026-12-04",
-  "/web-developer-uae": "2026-12-04",
-  "/": "2026-12-04",
-  "/services": "2026-12-04",
+  "/web-developer-london": "2026-12-09",
+  "/web-developer-canada": "2026-12-09",
+  "/web-developer-uae": "2026-12-09",
+  "/": "2026-12-09",
+  "/services": "2026-12-09",
   "/ai-automation-dubai": "2026-12-04",
-  "/dashboard-development-dubai": "2026-12-04"
+  "/dashboard-development-dubai": "2026-12-04",
+  "/wordpress-developer-dubai": "2026-12-09",
+  "/shopify-developer-dubai": "2026-12-09",
+  "/hire-laravel-developer": "2026-12-09",
+  "/web-developer-pakistan": "2026-12-09",
 };
 
 function canonicalSitemapUrl(path: string) {

@@ -1,3 +1,9 @@
+# 2026-12-09 — Client-intent organic acquisition
+
+- Strengthened seven canonical hiring/platform/market pages with commercial-intent titles, visible project-selection copy, useful decision guides and source-matched FAQs. Search volume/CPC remain unverified because Ahrefs plan access is unavailable.
+- Added one substantive Pakistan remote-development page with honest Dubai location, relevant project options, quote inputs and handover guidance. Added visible market links on home/services and updated sitemap dates for changed pages only.
+- Preserved the approved artwork, typography/motion behavior, existing redirects/noindex consolidation, unrelated content, forms, tracking and backend/configuration. No ranking or lead-volume guarantee, fake local office or mass city-page generation.
+
 # 2026-12-09 — Readability tokens and controlled artwork motion
 
 - Centralized active small typography, fluid body/headline scales, spacing and motion timing in shared CSS variables; increased small labels and supporting copy while preserving content and hierarchy.

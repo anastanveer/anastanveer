@@ -57,6 +57,11 @@
 .site-footer-grid p { font-size:var(--type-body); }
 .site-footer-grid a,.site-footer-grid span,.site-footer-bottom { font-size:var(--type-small); }
 .site-footer-grid .site-footer-name,.site-footer-name span { font-size:28px; }
+.market-links { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-3) var(--space-6); margin-top:var(--space-10); padding-block:var(--space-4); border-block:1px solid var(--site-rule); }
+.market-links > span { font-size:var(--type-small); color:var(--site-muted); }
+.market-links > div { display:flex; flex-wrap:wrap; gap:var(--space-2) var(--space-5); }
+.market-links a { display:inline-flex; gap:var(--space-2); align-items:center; min-height:44px; color:var(--site-accent); font-size:var(--type-small); }
+.market-links a:hover { text-decoration:underline; text-underline-offset:4px; }
 @keyframes artwork-presence {
   0%,100% { transform:translate3d(0,0,0) rotate(calc(var(--art-turn)*-.5)); }
   50% { transform:translate3d(0,calc(var(--art-travel)*-1),0) rotate(var(--art-turn)); }

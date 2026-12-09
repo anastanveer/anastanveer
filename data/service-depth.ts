@@ -3,6 +3,7 @@ import { solutionDepth } from "@/data/solution-pages";
 import { internationalMarketDepth } from "@/data/international-markets";
 import { softwareDevelopmentDepth } from "@/data/software-development";
 import { businessSystemDepth } from "@/data/business-systems";
+import { pakistanDevelopmentDepth } from "@/data/client-intent";
 
 /**
  * Substantive, page-specific writing for the service pages that were running thin.
@@ -27,6 +28,7 @@ export interface DepthSection {
 }
 
 export const serviceDepth: Record<string, DepthSection[]> = {
+  "web-developer-pakistan": pakistanDevelopmentDepth,
   "custom-software-development": softwareDevelopmentDepth,
   ...solutionDepth,
   ...internationalMarketDepth,

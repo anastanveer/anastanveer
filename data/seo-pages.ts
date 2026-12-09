@@ -4,6 +4,7 @@ import { businessSystemPages } from "@/data/business-systems";
 import { internationalMarketUpdates } from "@/data/international-markets";
 import { softwareDevelopmentPage } from "@/data/software-development";
 import { quickAnswers } from "@/data/quick-answers";
+import { applyClientIntent, pakistanDevelopmentPage } from "@/data/client-intent";
 
 export type SeoServicePage = {
   slug: string;
@@ -19,6 +20,8 @@ export type SeoServicePage = {
   areasServed?: string[];
   quickAnswer?: { question: string; answer: string };
   decisionGuide?: Array<{ need: string; approach: string; href: string; label: string }>;
+  decisionGuideTitle?: string;
+  quoteCurrency?: string | null;
   intro: string[];
   bestFor: string[];
   problems: string[];
@@ -5308,8 +5311,9 @@ export const seoServicePages: SeoServicePage[] = [
   softwareDevelopmentPage,
   ...solutionPages,
   ...existingSeoServicePages.map((page) => ({ ...page, ...internationalMarketUpdates[page.slug] })),
-  ...businessSystemPages
-].map((page) => ({
+  ...businessSystemPages,
+  pakistanDevelopmentPage
+].map(applyClientIntent).map((page) => ({
   ...page,
   quickAnswer: page.quickAnswer ?? quickAnswers[page.slug],
   related: softwareHubRelated.has(page.slug)

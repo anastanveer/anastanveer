@@ -1,3 +1,4 @@
+import { MarketLinks } from "@/components/seo/MarketLinks";
 import { AutomationOverview } from "@/components/sections/AutomationOverview";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -20,8 +21,8 @@ const publicServicePages = seoServicePages.filter((page) => routes.some((route) 
 const servicesFaqs = allFaqs.map(({ q, a }) => ({ question: q, answer: a }));
 
 export const metadata: Metadata = pageMetadata({
-  title: "Website Repairs, AI & Web Development | UAE, UK & Canada",
-  description: "Fix an AI-built website, improve a Shopify store or connect CRM and AI workflows. Remote web development for UAE, UK and Canadian businesses.",
+  title: "Web Development Services | Hire a Freelance Developer",
+  description: "Hire a freelance developer for business websites, Shopify, Laravel apps and website repairs. Review real work and choose a clear project scope.",
   path: "/services"
 });
 
@@ -50,6 +51,7 @@ const locationSlugs = [
 ];
 
 const globalSlugs = [
+  "web-developer-pakistan",
   "web-developer-london",
   "web-developer-uk",
   "laravel-developer-uk",
@@ -188,9 +190,9 @@ const categories = [
   },
   {
     id: "global",
-    eyebrow: "04 / UK, Canada & Australia",
-    title: "UK, Canada & Australia Web Development",
-    desc: "Laravel, WordPress, Shopify, and full-stack development for businesses across London, the United Kingdom, Toronto, Canada, Sydney, Melbourne, Brisbane, Perth, and Australia.",
+    eyebrow: "04 / Remote client markets",
+    title: "Development for International Businesses",
+    desc: "Remote business website, Shopify and application development for UK, Canadian, Pakistan and international teams. Review the relevant market page and agree your delivery scope.",
     icon: Globe,
     accent: "amber-400",
     borderClass: "border-amber-400/20",
@@ -275,12 +277,13 @@ export default function ServicesPage() {
           <PageHero
             eyebrow="Services"
             title="Turn a Website or Workflow Problem into a Clear Development Scope."
-            description="For UAE, UK and Canadian teams: complete an AI-built site, fix a customer journey, improve Shopify or connect your website, CRM and reporting. Start with the problem and review the relevant work."
+            description="For UAE, UK, Canadian and Pakistan teams: complete an AI-built site, fix a customer journey, improve Shopify or connect your website, CRM and reporting. Start with the problem and review the relevant work."
             image="/images/services-architecture-760.webp"
             imageAlt="Premium service architecture for Laravel WordPress Shopify ERP and SEO"
             label="Laravel, WordPress, Shopify, dashboards, APIs, ecommerce, ERP and technical SEO."
             points={["Manual work to systems", "Slow websites to speed", "Plugin limits to custom logic", "Traffic to better leads"]}
           />
+          <MarketLinks />
           <div className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
             {services.map((service, index) => (
               <ServiceCard key={service.title} service={service} detailed index={index} />

@@ -82,6 +82,7 @@ export function serviceHeadings(navLabel: string, slug: string): ServiceHeadings
   const market = {
     "web-developer-london": "UK businesses",
     "web-developer-canada": "Canadian businesses",
+    "web-developer-pakistan": "Pakistan businesses",
     "web-developer-uae": "UAE businesses"
   }[slug];
   if (market) return {

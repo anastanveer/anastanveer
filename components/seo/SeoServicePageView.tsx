@@ -112,9 +112,9 @@ function serviceJsonLd(page: SeoServicePage) {
       availability: "https://schema.org/InStock",
       priceSpecification: {
         "@type": "PriceSpecification",
-        ...(page.areasServed && page.areasServed.length > 1
+        ...(page.quoteCurrency === null || (page.areasServed && page.areasServed.length > 1)
           ? {}
-          : { priceCurrency: getOfferCurrency(page.slug) }),
+          : { priceCurrency: page.quoteCurrency ?? getOfferCurrency(page.slug) }),
         description: "Project pricing depends on scope, platform, integrations, timeline, and required support."
       }
     },
@@ -238,10 +238,10 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
 
             {page.decisionGuide && (
               <section className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 light:border-slate-200 light:bg-white md:p-8">
-                <h2 className="font-display text-2xl font-semibold text-white light:text-slate-950">Configure, integrate or build: compare the options</h2>
+                <h2 className="font-display text-2xl font-semibold text-white light:text-slate-950">{page.decisionGuideTitle ?? "Configure, integrate or build: compare the options"}</h2>
                 <div className="mt-5 overflow-x-auto">
                   <table className="w-full min-w-[600px] text-left text-sm leading-7 text-silver/80 light:text-slate-700">
-                    <caption className="sr-only">Compare configuration, integration and custom software development</caption>
+                    <caption className="sr-only">{page.decisionGuideTitle ?? "Compare configuration, integration and custom software development"}</caption>
                     <thead><tr className="border-b border-white/15 light:border-slate-200">
                       <th scope="col" className="p-3">Business need</th><th scope="col" className="p-3">Approach to assess</th><th scope="col" className="p-3">Related service</th>
                     </tr></thead>
