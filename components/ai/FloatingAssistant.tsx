@@ -72,12 +72,20 @@ function buildWhatsAppText(messages: Message[]) {
   );
 }
 
-export function FloatingAssistant() {
-  const [isOpen, setIsOpen] = useState(false);
+export function FloatingAssistant({ initialOpen = false }: { initialOpen?: boolean } = {}) {
+  const [isOpen, setIsOpen] = useState(initialOpen);
   const [messages, setMessages] = useState<Message[]>(starterMessages);
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const focusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => { if (initialOpen) inputRef.current?.focus(); }, [initialOpen]);
+
+  useEffect(() => () => { if (focusTimer.current) clearTimeout(focusTimer.current); }, []);
+
+  const closeAssistant = () => { if (focusTimer.current) clearTimeout(focusTimer.current); setIsOpen(false); toggleRef.current?.focus(); };
 
   // Keep free text out of the DOM href: automatic outbound analytics can read it.
   const whatsappHref = `https://wa.me/${whatsappNumber}`;
@@ -103,11 +111,12 @@ export function FloatingAssistant() {
       { role: "assistant", text: buildAssistantReply(clean) }
     ]);
     setInput("");
-    window.setTimeout(() => inputRef.current?.focus(), 80);
+    if (focusTimer.current) clearTimeout(focusTimer.current);
+    focusTimer.current = setTimeout(() => inputRef.current?.focus(), 80);
   }
 
   return (
-    <div className="editorial-assistant pointer-events-none fixed inset-x-3 bottom-24 z-[60] flex flex-col items-end lg:bottom-6 lg:left-auto lg:right-4">
+    <div className="editorial-assistant pointer-events-none fixed inset-x-3 bottom-24 z-[60] flex flex-col items-end lg:bottom-6 lg:left-auto lg:right-4" onKeyDown={event => { if (event.key === "Escape" && isOpen) { event.stopPropagation(); closeAssistant(); } }}>
       <AnimatePresence>
         {isOpen ? (
           <motion.div
@@ -126,13 +135,13 @@ export function FloatingAssistant() {
                   </span>
                   <div>
                     <p className="font-display text-base font-semibold text-white light:text-slate-950">Project assistant</p>
-                    <p className="text-xs text-silver/65 light:text-slate-600">Project guide and WhatsApp handoff</p>
+                    <p className="assistant-description text-xs">Project guide and WhatsApp handoff</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   aria-label="Close assistant"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeAssistant}
                   className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/5 text-silver transition hover:border-cyan/35 hover:text-white light:border-slate-900/10 light:bg-slate-50 light:text-slate-700"
                 >
                   <X size={17} />
@@ -142,6 +151,9 @@ export function FloatingAssistant() {
 
             <div
               ref={messagesRef}
+              role="log"
+              aria-label="Project conversation"
+              aria-live="polite"
               className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5 [scrollbar-color:rgba(38,217,255,0.45)_transparent] [scrollbar-width:thin]"
             >
               {messages.map((message, index) => (
@@ -182,6 +194,7 @@ export function FloatingAssistant() {
               >
                 <input
                   ref={inputRef}
+                  aria-label="Your project problem"
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
                   placeholder="Type your project problem..."
@@ -217,7 +230,9 @@ export function FloatingAssistant() {
       <div className="pointer-events-auto flex flex-col items-end gap-2">
         <button
           type="button"
+          ref={toggleRef}
           aria-label="Open project assistant"
+          aria-expanded={isOpen}
           onClick={() => setIsOpen((value) => !value)}
           className="editorial-assistant-toggle group relative grid h-12 w-12 place-items-center rounded-full border border-cyan/30 bg-ink/88 text-cyan shadow-[0_16px_44px_rgba(38,217,255,0.18)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:scale-105 hover:bg-cyan/12 light:border-blue-500/25 light:bg-white/92 sm:h-14 sm:w-14"
         >

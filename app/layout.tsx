@@ -3,9 +3,9 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Providers } from "@/components/layout/Providers";
-import { FloatingAssistant } from "@/components/ai/FloatingAssistant";
+import { DeferredAssistant } from "@/components/ai/DeferredAssistant";
 import { WhatsAppWidget } from "@/components/ui/WhatsAppWidget";
-import { ScrollProgress, MotionPreferences } from "@/components/motion";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata, siteJsonLd } from "@/lib/seo";
 import { googleTagBootstrap } from "@/lib/analytics-config";
@@ -73,15 +73,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.variable} ${display.variable} font-sans antialiased site-shell`} suppressHydrationWarning>
         <JsonLd data={jsonLd} id="site-json-ld" />
         <Providers>
-          <MotionPreferences>
           <a className="skip-link" href="#main-content">Skip to content</a>
           <ScrollProgress />
           <Header />
           <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
           <WhatsAppWidget />
-          <FloatingAssistant />
-        </MotionPreferences>
+          <DeferredAssistant />
         </Providers>
       </body>
     </html>

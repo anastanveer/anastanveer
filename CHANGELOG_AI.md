@@ -4,6 +4,18 @@ Read this before every task to understand what was recently changed and why.
 
 ---
 
+## 2026-12-09 — Load assistant conversation code on intent
+
+**Authorization/problem:** Owner explicitly approved publishing the verified design. Release891a06d is live with successful CI and174-route verification. Production slow-network lab still exceeds the LCP target; the closed assistant loads noncritical conversation/motion code during startup.
+
+**Change/risk:** Keep the same immediate launcher and import the full assistant on pointer/focus/click intent. Scope MotionConfig to the lazy assistant; main-page nativeCSS motion remains unchanged. Preserve local replies, user-triggered WhatsApp handoff/privacy and enquiry handlers. First click opens the assistant directly. Add focus-timeout cleanup, Escape/close focus restoration, conversation/input names and an explicit refresh/contact fallback for a failed deferred download. A small subtitle palette fix keeps resting contrast readable. All metadata, indexed content, URLs, redirects, forms/backend, tracking IDs and dependencies are unchanged.
+
+**Evidence:** Typecheck/build,47 analytics and35 navigation/theme checks pass. Exact176-page preservation passes with all28 protected source contracts unchanged.13 focused browser checks cover first click, both sizes, local replies/private handoff, focus, reduced motion and failed-download recovery. Open-panel accessibility passes in both themes. Measured pre-interaction decodedJS778309→646666 bytes (~17%less); this is a decoded-payload comparison, not a timing/field-score claim. Actual before/after public performance is retained in the release evidence. No test message/email/analytics event was sent.
+
+**Rollback:** Revert this focused follow-up to return to release891a06d; the release/visual-story-2026-12-09 reference retains that version. The original production backup remains backup/pre-visual-story-2026-12-09 at1a75f0d. Preserve concurrent changes when updating main.
+
+---
+
 ## 2026-12-09 — Image-led visual storytelling revision
 
 **Authorization:** Owner reviewed the first preview and explicitly asked to continue because it felt too text-heavy/static for the reference-led experience. Preserve preview commit `4e66000` and its static export; this revision is isolated on `design/visual-storytelling-2026-12-09`. No production deployment was performed.

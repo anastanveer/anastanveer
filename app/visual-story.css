@@ -78,3 +78,7 @@
 .hero-product-layer:focus-visible{z-index:6;outline:3px solid var(--site-accent);outline-offset:4px;}.hero-product-scene>figcaption{font-size:10px;}
 @media(hover:hover) and (pointer:fine){.hero-product-layer:hover{z-index:5;}}
 @media(max-width:767px){.hero-product-scene>figcaption{font-size:9px;}}
+
+.assistant-load-feedback{max-width:22rem;background:var(--site-canvas);color:var(--site-ink);border:1px solid var(--site-rule);padding:15px 18px;margin-bottom:12px;font-size:12px;line-height:1.8;}.assistant-load-feedback a{color:var(--site-accent);text-decoration:underline;text-underline-offset:3px;}
+
+.editorial-assistant-panel .assistant-description{color:var(--site-muted);}
