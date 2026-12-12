@@ -1,3 +1,9 @@
+## 2026-12-12 — Align accessible link names with visible labels
+
+- Remove redundant home-wordmark labels and align hero/project accessible names with their visible text. Preserve the approved design, artwork, motion, all copy, metadata, schemas, routes, forms and analytics.
+- Validation: production build/TypeScript, 47 analytics checks, 35 design checks and SEO/analytics/design export checks pass. Strict comparison retains all 177 exported pages with no protected content, metadata, schema, links or assets lost. Local phone/desktop axe checks pass.
+- Risk: low; accessible names only. Rollback: revert this task commit and redeploy using the existing workflow.
+
 # 2026-12-09 — Client-intent organic acquisition
 
 ## 2026-12-12 — Connect buyer guidance, services and real project evidence

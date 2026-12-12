@@ -26,9 +26,9 @@ export function Hero() {
             <div className="hero-project-proof">
               <p>Real project screens. PackSlip uses fictional sample orders.</p>
               <nav aria-label="Explore the real projects">
-                <Link prefetch={false} href="/case-studies/packslip-shopify-slips-fulfillment/" aria-label="Explore the published PackSlip Shopify app">PackSlip <ArrowUpRight size={12} /></Link>
-                <Link prefetch={false} href="/case-studies/erp-operations-workflow-system-dubai/" aria-label="Explore the ERP operations workflow case study">Business platform <ArrowUpRight size={12} /></Link>
-                <Link prefetch={false} href="/case-studies/business-finance-dashboard-analytics/" aria-label="Explore the business dashboard case study">Dashboard <ArrowUpRight size={12} /></Link>
+                <Link prefetch={false} href="/case-studies/packslip-shopify-slips-fulfillment/" aria-label="PackSlip: published Shopify app case study">PackSlip <ArrowUpRight size={12} /></Link>
+                <Link prefetch={false} href="/case-studies/erp-operations-workflow-system-dubai/" aria-label="Business platform: ERP operations workflow case study">Business platform <ArrowUpRight size={12} /></Link>
+                <Link prefetch={false} href="/case-studies/business-finance-dashboard-analytics/" aria-label="Dashboard: business finance case study">Dashboard <ArrowUpRight size={12} /></Link>
               </nav>
             </div>
           </figure>

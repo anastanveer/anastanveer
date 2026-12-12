@@ -34,7 +34,7 @@ export function Header() {
   return (
     <header className="site-header" data-design-version="editorial-2026-12-08">
       <div className="site-header-inner">
-        <Link href="/" className="site-wordmark" aria-label="Anas Tanveer home"><span className="site-monogram" aria-hidden="true">a<span>t</span><i>•</i></span><span><strong>Anas Tanveer</strong><small>Software &amp; web development</small></span></Link>
+        <Link href="/" className="site-wordmark"><span className="site-monogram" aria-hidden="true">a<span>t</span><i>•</i></span><span><strong>Anas Tanveer</strong><small>Software &amp; web development</small></span></Link>
         <nav className="site-desktop-nav" aria-label="Primary navigation">{navItems.map(item => <Link key={item.href} href={item.href} aria-current={current === item.href ? "page" : undefined}>{item.label}</Link>)}</nav>
         <div className="site-header-actions"><MotionControl compact /><ThemeToggle /><Link className="site-button site-header-cta" href="/contact/">Let’s talk <ArrowUpRight size={16} /></Link><button ref={trigger} type="button" className="site-menu-toggle" onClick={() => setOpen(true)} aria-label="Open navigation" aria-expanded={open} aria-controls="site-mobile-menu"><Menu size={22} /></button></div>
       </div>
