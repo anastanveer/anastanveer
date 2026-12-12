@@ -68,7 +68,7 @@ export function ProcessJourneyFrame({ id, labels, children }: { id: string; labe
           <g className="process-journey-terminal" aria-hidden="true"><path d="M250 372H342" strokeDasharray="3 6" /><circle cx="352" cy="372" r="4" /><text x="274" y="394">CONTINUE</text></g>
         </svg>
       </nav>
-      <nav className="process-journey-mobile" aria-label="Navigate project delivery steps on mobile">{labels.map((label,index) => <a key={label} href={`#${id}-step-${index + 1}`} aria-label={`Step ${index + 1}: ${label}`} aria-current={active === index ? "step" : undefined} data-state={active === index ? "active" : active > index ? "complete" : "upcoming"} onClick={() => setActive(index)}>{String(index + 1).padStart(2,"0")}</a>)}</nav>
+      <nav className="process-journey-mobile" aria-label="Navigate project delivery steps on mobile">{labels.map((label,index) => <a key={label} href={`#${id}-step-${index + 1}`} aria-label={`Step ${String(index + 1).padStart(2, "0")}: ${label}`} aria-current={active === index ? "step" : undefined} data-state={active === index ? "active" : active > index ? "complete" : "upcoming"} onClick={() => setActive(index)}>{String(index + 1).padStart(2,"0")}</a>)}</nav>
       <div className="process-journey-map-bottom"><span>Brief → Build → Beyond</span><span>Choose a node to explore ↗</span></div>
     </div>
     {children}

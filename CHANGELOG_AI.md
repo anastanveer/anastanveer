@@ -1,3 +1,7 @@
+## 2026-12-12 — Include displayed mobile step numbers in accessible names
+
+- Fresh live Lighthouse found that the mobile process controls show padded numbers (01–07) while their names used 1–7. Use the same displayed number in each accessible name. No visual, behavior, content or SEO change. Production build, export preservation and existing design/analytics checks repeated.
+
 ## 2026-12-12 — Align accessible link names with visible labels
 
 - Remove redundant home-wordmark labels and align hero/project accessible names with their visible text. Preserve the approved design, artwork, motion, all copy, metadata, schemas, routes, forms and analytics.
