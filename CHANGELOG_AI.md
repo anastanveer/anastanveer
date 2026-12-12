@@ -1,5 +1,14 @@
 # 2026-12-09 — Client-intent organic acquisition
 
+## 2026-12-12 — Focus existing Dubai services on client projects
+
+- Shorten repeated intros on dashboard, full-stack, freelance and WordPress pages; separate project buying from recruitment language and qualify dashboard data freshness.
+- Surface existing service and quote-guide links on Home/Services and near the start of the existing cost guide. Preserve images, motion, metadata on the recently revised pages, URL inventory and canonical/indexing rules.
+- Add the focused full-stack title/description and service-selection guide; visible FAQs and their schema share the same source. Update modification dates only for edited pages.
+- Informed by existing-site Search Console query/page signals; no verified market-wide volume, CPC, ranking or lead guarantee. No tracking or real enquiry actions.
+- Validation: production build, TypeScript, 47 tracking checks, 35 design checks and full export crawl pass. All 177 HTML pages and 114 sitemap URLs retained; 28 focused phone/desktop/theme cases pass. Four service intros reduced from 123–179 words to 77–83 words.
+- Rollback: revert this task commit and run the unchanged static deployment workflow.
+
 - Strengthened nine canonical hiring/platform/market pages with commercial-intent titles, visible project-selection copy, useful decision guides and source-matched FAQs. Search volume/CPC remain unverified because Ahrefs plan access is unavailable.
 - Used recent main-site Search Console query signals to refine dashboard/freelance hiring coverage and the existing Dubai website-development cost guide; preserved its labelled illustrative pricing and added a scoped-quote next step.
 - Added one substantive Pakistan remote-development page with honest Dubai location, relevant project options, quote inputs and handover guidance. Added visible market links on home/services and updated sitemap dates for changed pages only.

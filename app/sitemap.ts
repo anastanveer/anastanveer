@@ -19,15 +19,16 @@ const pageUpdates: Record<string, string> = {
   "/web-developer-london": "2026-12-09",
   "/web-developer-canada": "2026-12-09",
   "/web-developer-uae": "2026-12-09",
-  "/": "2026-12-09",
-  "/services": "2026-12-09",
+  "/": "2026-12-12",
+  "/services": "2026-12-12",
   "/ai-automation-dubai": "2026-12-04",
-  "/dashboard-development-dubai": "2026-12-09",
-  "/wordpress-developer-dubai": "2026-12-09",
+  "/dashboard-development-dubai": "2026-12-12",
+  "/fullstack-developer-dubai": "2026-12-12",
+  "/wordpress-developer-dubai": "2026-12-12",
   "/shopify-developer-dubai": "2026-12-09",
   "/hire-laravel-developer": "2026-12-09",
   "/web-developer-pakistan": "2026-12-09",
-  "/freelance-web-developer-dubai": "2026-12-09",
+  "/freelance-web-developer-dubai": "2026-12-12",
 };
 
 function canonicalSitemapUrl(path: string) {

@@ -5,15 +5,55 @@ type IntentUpgrade = Pick<SeoServicePage, "metaTitle" | "metaDescription" | "key
   title?: string;
   introAddition: string;
   faq: { question: string; answer: string };
+  pageOverrides?: Partial<Pick<SeoServicePage, "intro" | "heroCta" | "heroPoints" | "bestFor" | "problems" | "faqs">>;
 };
 
 // Commercial intent plus existing-site Search Console signals. Market-wide volumes/CPC are unverified.
 const upgrades: Record<string, IntentUpgrade> = {
+  "fullstack-developer-dubai": {
+    metaTitle: "Full Stack Developer Dubai | Laravel & React Projects",
+    metaDescription: "Hire a full stack developer in Dubai for Laravel and React web apps, dashboards and API integrations. Review project work and request a clear delivery scope.",
+    keywords: ["full stack developer Dubai", "full stack development Dubai", "hire full stack developer Dubai", "Laravel React developer Dubai"],
+    introAddition: "Start with the workflow, users and systems the application must connect.",
+    pageOverrides: {
+      intro: [
+        "Hire a full stack developer in Dubai when your project needs the interface, database and backend to work together. I build Laravel and React applications, business dashboards and API integrations for companies, founders and agencies, with one agreed scope and review process.",
+        "Share the existing application or a short brief, the user roles and the workflow you need to improve. We can assess a focused repair, an integration or a new build, then define the first release, testing, source ownership and handover."
+      ],
+      heroCta: { label: "Discuss your web application", href: "/contact/" },
+      heroPoints: ["Laravel and React delivery", "Dashboards and business workflows", "API and database integration", "Staging review and code handover"],
+      problems: ["A customer or staff workflow fails across the interface and backend.", "The business needs a connected dashboard, API and user interface.", "The first release is unclear because the feature list keeps expanding.", "An existing application needs one developer to investigate a complete failing journey."],
+      faqs: [
+        { question: "What does a full stack developer in Dubai do?", answer: "A full stack developer works across the user interface, backend, database and integrations. My project work includes Laravel and React applications, dashboards and API-connected business workflows. The proposal identifies the parts included in your engagement." },
+        { question: "Should we hire one full stack developer or a larger team?", answer: "A defined website or application release may suit one developer. A larger programme, specialist security requirements or several simultaneous workstreams may need a team. The review should establish the skills, responsibilities and delivery capacity your project requires." },
+        { question: "Can you improve an existing application?", answer: "Yes, after reviewing the codebase, deployment and failing workflow. Access, backups and a staging review are agreed before production changes. A focused repair can be more appropriate than rebuilding the entire application." }
+      ]
+    },
+    decisionGuide: [
+      { need: "A reporting or operations application", approach: "Review the records, user roles and decisions the system must support before specifying screens.", href: "/case-studies/business-finance-dashboard-analytics/", label: "Review a business dashboard project" },
+      { need: "An application that connects existing tools", approach: "Define data ownership, API permissions, mapping and error handling before implementation.", href: "/api-integration-services/", label: "API integration services" },
+      { need: "A business website rather than a custom app", approach: "Compare the pages, content, enquiry journey and ongoing responsibilities before requesting a quote.", href: "/blog/website-cost-dubai-2026/", label: "Website cost and quote checklist" }
+    ],
+    faq: { question: "What should I send before requesting a full stack development quote?", answer: "Send the public URL or project brief, the intended users, the task that needs to work, current platform, integrations and any fixed deadline. The review can then identify dependencies, a practical first release and how the work will be accepted." }
+  },
   "dashboard-development-dubai": {
     title: "Business Dashboard Development for Dubai and UAE Teams",
     metaTitle: "Dashboard Development UAE | Dubai-Based Developer",
     metaDescription: "Business dashboard development for UAE teams: reports, operations views, permissions and API integrations. Review real work and scope a useful release.",
     keywords: ["dashboard development UAE", "dashboard development Dubai", "business dashboard development", "Laravel dashboard developer"],
+    pageOverrides: {
+      intro: [
+        "Dashboard development for UAE businesses starts with the decisions your team needs to make. I build reporting dashboards and role-based admin panels for finance, orders, stock and operations, connecting the data sources needed for an agreed view.",
+        "Send an example report, the source systems and who needs access. We define the metrics, permissions, refresh interval and checks against source records before building. Review the business finance dashboard case study below, then discuss the requirements of your own release."
+      ],
+      heroCta: { label: "Discuss your dashboard project", href: "/contact/" },
+      heroPoints: ["Finance and operations reporting", "Agreed metric definitions", "Role-based access", "Source-data reconciliation"],
+      faqs: [
+        { question: "Can a dashboard connect to our existing systems?", answer: "It can use supported APIs, databases or agreed file imports after reviewing access, data ownership and provider restrictions. The scope identifies which sources are included, how records are mapped and what happens when a source is unavailable." },
+        { question: "Can different staff roles see different dashboard data?", answer: "Yes. The scope defines each role, its records and permitted actions. Access checks must apply to the backend and API as well as the visible interface, with agreed role-based acceptance cases." },
+        { question: "Will our dashboard update in real time?", answer: "The refresh interval depends on the source systems and the business need. A live API, scheduled import and manually supplied spreadsheet have different limits. We agree the interval, display data freshness and define how stale or failed updates are handled." }
+      ]
+    },
     introAddition: "For dashboard development in the UAE, begin with the business decision rather than a chart library. Show the source records, who will use the view and what they need to decide. A finance dashboard, operations report and role-based admin panel have different rules; the proposal should identify data ownership, refresh expectations and acceptance checks before the interface is built.",
     decisionGuide: [
       { need: "Finance or management reporting", approach: "Define each metric, reconcile it with representative records and agree who can see the underlying data.", href: "/case-studies/business-finance-dashboard-analytics/", label: "Review a business dashboard example" },
@@ -26,6 +66,21 @@ const upgrades: Record<string, IntentUpgrade> = {
     metaTitle: "Freelance Web Developer Dubai | Hire for Your Project",
     metaDescription: "Hire a Dubai-based freelance web developer for websites, WordPress fixes, Shopify changes and Laravel projects. Review work and agree your project scope.",
     keywords: ["freelance web developer Dubai", "freelance web developer in Dubai", "hire freelance web developer Dubai", "project-based web developer UAE"],
+    pageOverrides: {
+      intro: [
+        "Hire a Dubai-based freelance web developer for a defined website or application project. I work directly with businesses and agencies on WordPress websites and repairs, Shopify changes, Laravel applications and reporting dashboards.",
+        "Send your current URL or brief and the customer or staff task that needs to work better. After reviewing the platform and constraints, we agree deliverables, review milestones, account ownership and handover. Existing-site work can begin with a focused fix when a rebuild is unnecessary."
+      ],
+      heroCta: { label: "Request a project review", href: "/contact/" },
+      heroPoints: ["Direct developer communication", "New builds and existing-site repairs", "Written scope and milestones", "Account ownership and handover"],
+      bestFor: ["Business website projects", "Agency development support", "Existing-site repairs", "Remote project delivery", "Laravel and dashboard development"],
+      problems: ["The business needs a developer for a specific website or application outcome.", "An agency has an implementation backlog and needs an agreed delivery scope.", "An existing site has a broken customer journey that needs investigation.", "The project needs clear ownership, review milestones and release checks."],
+      faqs: [
+        { question: "Can I hire you for a fixed-scope freelance project?", answer: "Yes, after reviewing the required pages, features, integrations, content and launch constraints. A written proposal records deliverables, exclusions, responsibilities and acceptance checks before development starts." },
+        { question: "How will we review the project?", answer: "We agree a review owner, meeting window and milestone previews. Written decisions and a staging version help your team review the work before publication." },
+        { question: "Can you work with a business outside Dubai?", answer: "Yes. I am based in Dubai and work remotely with businesses and agencies in the UAE and internationally. Meeting windows, quote currency and delivery arrangements are agreed for the engagement." }
+      ]
+    },
     introAddition: "When hiring a freelance web developer in Dubai, make the engagement concrete: a new website, a WordPress repair, a Shopify change or a Laravel feature. Review a relevant implementation, compare the proposed deliverables and agree who owns the accounts and source code. A clear project brief makes quotes more useful than choosing on an hourly rate alone.",
     decisionGuide: [
       { need: "Compare a website project budget", approach: "Use the same pages, content, integrations, testing and support assumptions when comparing proposals.", href: "/blog/website-cost-dubai-2026/", label: "Website development cost and quote checklist" },
@@ -90,6 +145,14 @@ const upgrades: Record<string, IntentUpgrade> = {
     metaTitle: "WordPress Developer Dubai | Websites, Redesigns & Fixes",
     metaDescription: "Hire a WordPress developer in Dubai for business websites, redesigns, form fixes and performance work. Agree the scope, ownership and release checks.",
     keywords: ["WordPress developer Dubai", "WordPress website redesign Dubai", "WordPress website development Dubai", "WordPress website fixes Dubai"],
+    pageOverrides: {
+      intro: [
+        "Need a WordPress developer in Dubai for a new business website, a redesign or a specific website fix? I review the content, theme, plugins and enquiry journey before proposing the work. Existing pages and useful URLs are part of that review.",
+        "For a new build, agree the page inventory, content responsibilities and mobile layouts. For a repair, share the public URL and an example of the problem. The proposal identifies staging checks, forms, release responsibilities and ownership so the next step is clear."
+      ],
+      heroCta: { label: "Discuss your WordPress website", href: "/contact/" },
+      heroPoints: ["Business websites and redesigns", "Theme, plugin and form review", "Mobile enquiry journeys", "Staging checks and handover"]
+    },
     introAddition: "WordPress website development, redesign and repairs need different scopes. For a new business website, start with approved content and the enquiry journey. For an existing site, share the theme, plugins and a failing page or form so I can assess a targeted fix before recommending a redesign. Useful URLs and content should be inventoried before changes go live.",
     decisionGuide: [
       { need: "A new business website or redesign", approach: "Agree the page inventory, content responsibilities, mobile layouts and enquiry checks.", href: "/contact/", label: "Request a WordPress project review" },
@@ -130,14 +193,15 @@ export function applyClientIntent(page: SeoServicePage): SeoServicePage {
   if (!upgrade) return page;
   return {
     ...page,
+    ...upgrade.pageOverrides,
     ...(upgrade.title ? { title: upgrade.title } : {}),
     metaTitle: upgrade.metaTitle,
     metaDescription: upgrade.metaDescription,
-    keywords: [...new Set([...page.keywords, ...upgrade.keywords])],
-    intro: [...page.intro, upgrade.introAddition],
+    keywords: upgrade.pageOverrides ? upgrade.keywords : [...new Set([...page.keywords, ...upgrade.keywords])],
+    intro: upgrade.pageOverrides?.intro ?? [...page.intro, upgrade.introAddition],
     decisionGuideTitle: "Choose the right development service for your project",
     decisionGuide: upgrade.decisionGuide,
-    faqs: [...page.faqs, upgrade.faq]
+    faqs: [...(upgrade.pageOverrides?.faqs ?? page.faqs), upgrade.faq]
   };
 }
 

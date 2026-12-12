@@ -1,4 +1,5 @@
 import { MarketLinks } from "@/components/seo/MarketLinks";
+import { ClientServiceLinks } from "@/components/seo/ClientServiceLinks";
 import { AutomationOverview } from "@/components/sections/AutomationOverview";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -283,6 +284,7 @@ export default function ServicesPage() {
             label="Laravel, WordPress, Shopify, dashboards, APIs, ecommerce, ERP and technical SEO."
             points={["Manual work to systems", "Slow websites to speed", "Plugin limits to custom logic", "Traffic to better leads"]}
           />
+          <ClientServiceLinks />
           <MarketLinks />
           <div className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
             {services.map((service, index) => (

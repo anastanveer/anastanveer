@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { CTASection } from "@/components/sections/CTASection";
+import { ClientServiceLinks } from "@/components/seo/ClientServiceLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { blogSeoContent } from "@/data/blogSeo";
 import { howToBySlug } from "@/data/howTo";
@@ -312,6 +313,8 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
             {post.revisionNote ? (
               <p className="mb-8 border-l-2 border-cyan pl-4 text-sm leading-7 text-silver/75 light:text-slate-600">{post.revisionNote}</p>
             ) : null}
+
+            {post.slug === "website-cost-dubai-2026" && <ClientServiceLinks includeQuoteGuide={false} />}
 
             {allSections.map((section) => (
               <section className="mb-10 last:mb-0" key={section.heading}>
