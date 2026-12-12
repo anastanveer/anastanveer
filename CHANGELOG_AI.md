@@ -1,5 +1,16 @@
 # 2026-12-09 — Client-intent organic acquisition
 
+## 2026-12-12 — Connect buyer guidance, services and real project evidence
+
+- Rewrite only the existing ERP-vs-spreadsheets and remote-developer-vs-agency guides and their FAQ/checklist supplements. Explain alternatives, scope, ownership, migration, acceptance and support without blanket savings, delivery or timezone claims. Keep titles, URLs, original publication dates and image sources.
+- Add a small server-rendered BuyerResources nav to those guides and the matching ERP, dashboard, full-stack and freelance service pages. It links the existing guide, relevant service, recorded case study and contact route; other page templates render identically.
+- Update actual article modification dates and the ERP service sitemap date. Blog-index structured data and existing related cards propagate only those revised dates/excerpts.
+- Record GA4 account read-back in the existing measurement runbook: correct stream and four named key events present with ONCE_PER_EVENT counting. No account setting or Anas tracking source changed.
+- Files: data/site.ts and data/blogSeo.ts (two guides); components/seo/BuyerResources.tsx (existing-URL navigation); app/blog/[slug]/page.tsx and components/seo/SeoServicePageView.tsx (exact slug scoping); app/sitemap.ts (real revision date); docs/analytics-measurement-runbook.txt (verified account evidence).
+- Risk: medium, indexed editorial content and shared server components. Preserve all 177 HTML pages, 114 sitemap URLs, existing link destinations, canonical/indexing rules, unrelated data entries, images, motion, forms, tracking, dependencies and hosting configuration.
+- Validation: production build/TypeScript, 47 analytics checks, 35 design checks, SEO/analytics/design export checks and scoped all-page comparison pass. Two guide FAQs match visible data exactly. All 24 phone/desktop/theme cases pass. Test transports were mocked or blocked; no real enquiry or analytics event sent.
+- Rollback: revert this focused task commit and deploy through the unchanged workflow. Private audience extracts remain outside public source; no ranking, CPC, traffic or lead guarantee.
+
 ## 2026-12-12 — Focus existing Dubai services on client projects
 
 - Shorten repeated intros on dashboard, full-stack, freelance and WordPress pages; separate project buying from recruitment language and qualify dashboard data freshness.

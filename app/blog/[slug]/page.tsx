@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { CTASection } from "@/components/sections/CTASection";
 import { ClientServiceLinks } from "@/components/seo/ClientServiceLinks";
+import { BuyerResources } from "@/components/seo/BuyerResources";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { blogSeoContent } from "@/data/blogSeo";
 import { howToBySlug } from "@/data/howTo";
@@ -41,6 +42,8 @@ const serviceMap: Record<string, { href: string; label: string }> = {
 // Posts whose subject has its own service page link to that page rather than
 // to the general page for their tag.
 const serviceBySlug: Record<string, { href: string; label: string }> = {
+  "erp-vs-spreadsheets-uae-business-custom-system": { href: "/erp-development-uae", label: "Discuss ERP development in the UAE" },
+  "remote-full-stack-developer-vs-agency": { href: "/fullstack-developer-dubai", label: "Discuss a full-stack development project" },
   "website-cost-dubai-2026": { href: "/contact", label: "Request a scoped website development quote" },
   "uae-einvoicing-peppol-software-readiness-2026": { href: "/e-invoicing-software-uae", label: "E-Invoicing Software UAE" },
   "signs-business-needs-custom-erp-crm-uae": { href: "/erp-development-uae", label: "ERP Development UAE" },
@@ -315,6 +318,8 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
             ) : null}
 
             {post.slug === "website-cost-dubai-2026" && <ClientServiceLinks includeQuoteGuide={false} />}
+            {post.slug === "erp-vs-spreadsheets-uae-business-custom-system" && <BuyerResources topic="erp" context="guide" />}
+            {post.slug === "remote-full-stack-developer-vs-agency" && <BuyerResources topic="delivery" context="guide" />}
 
             {allSections.map((section) => (
               <section className="mb-10 last:mb-0" key={section.heading}>

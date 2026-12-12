@@ -1,6 +1,9 @@
 ANASTANVEER.COM CONVERSION MEASUREMENT
 Tracking release: 8 December 2026
 
+Account read-back — 12 December 2026
+Connected Opus Growth property properties/406288178 exposes one web stream, Anastanveer Website, G-3DEZL0WXWD, bound to https://anastanveer.com. generate_lead, whatsapp_click, cv_download and packslip_app_store_click are all present as ONCE_PER_EVENT key events. The existing purchase key event is retained. No account settings were changed in this follow-up. This confirms key-event definitions, not attribution accuracy or qualified clients. Event-generation rules, data filters, redaction and actual enquiry qualification still require their own evidence; do not treat all key events as successful forms or revenue.
+
 IMPLEMENTED TRACKING CONTRACT
 - generate_lead: emitted only after /api/contact returns an OK response and JSON success === true. form_name is project_enquiry or website_audit. Keep this existing event name to retain its historical series. A thank-you page view, form_start or submit-button click is not a lead.
 - whatsapp_click: one WhatsApp link activation; contact_method=whatsapp. This is contact intent, not proof a message was sent or a client acquired.
