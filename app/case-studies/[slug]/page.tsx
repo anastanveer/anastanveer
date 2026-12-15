@@ -14,6 +14,11 @@ import { absoluteUrl } from "@/lib/utils";
 type Props = { params: Promise<{ slug: string }> };
 
 const serviceLinks: Record<string, { href: string; label: string }[]> = {
+  "freightmargin-freight-document-review-prototype": [
+    { href: "/dashboard-development-dubai/", label: "Dashboard development UAE" },
+    { href: "/ai-automation-dubai/", label: "Document and workflow automation" },
+    { href: "/api-integration-services/", label: "API integration services" },
+  ],
   "trading-platform-prop-firm-dubai": [
     { href: "/laravel-developer-dubai", label: "Laravel Developer Dubai" },
     { href: "/dashboard-development-dubai", label: "Dashboard Development" },
@@ -41,6 +46,7 @@ export function generateStaticParams() {
 }
 
 const caseStudyMetaTitles: Record<string, string> = {
+  "freightmargin-freight-document-review-prototype": "Freight Document Review Prototype | FreightMargin AI",
   "trading-platform-prop-firm-dubai": "Trading Platform & Calculator System | Case Study",
   "shopify-conversion-optimization-size-mapping": "Shopify Size Mapping & Product UX | Case Study",
 };
@@ -52,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return pageMetadata({
     title: caseStudyMetaTitles[slug] ?? `${study.title} | Case Study`,
-    description: `${study.challenge.slice(0, 155)}`,
+    description: slug === "freightmargin-freight-document-review-prototype" ? "Explore FreightMargin's Python and FastAPI freight-review prototype: connected source evidence, human review and a clearly labelled synthetic demo." : `${study.challenge.slice(0, 155)}`,
     path: `/case-studies/${slug}`,
     image: study.images[0],
   });
@@ -79,13 +85,13 @@ export default async function CaseStudyDetailPage({ params }: Props) {
     image: {
       "@type": "ImageObject",
       url: absoluteUrl(study.images[0]),
-      width: slug === "packslip-shopify-slips-fulfillment" ? 1319 : 1200,
-      height: slug === "packslip-shopify-slips-fulfillment" ? 655 : 630,
+      width: slug === "freightmargin-freight-document-review-prototype" ? 900 : slug === "packslip-shopify-slips-fulfillment" ? 1319 : 1200,
+      height: slug === "freightmargin-freight-document-review-prototype" ? 600 : slug === "packslip-shopify-slips-fulfillment" ? 655 : 630,
       caption: study.title
     },
     thumbnailUrl: absoluteUrl(study.images[0]),
-    datePublished: slug === "packslip-shopify-slips-fulfillment" ? "2026-12-08" : "2024-09-01",
-    dateModified: slug === "packslip-shopify-slips-fulfillment" ? "2026-12-08" : "2025-05-22",
+    datePublished: slug === "freightmargin-freight-document-review-prototype" ? "2026-12-15" : slug === "packslip-shopify-slips-fulfillment" ? "2026-12-08" : "2024-09-01",
+    dateModified: slug === "freightmargin-freight-document-review-prototype" ? "2026-12-15" : slug === "packslip-shopify-slips-fulfillment" ? "2026-12-08" : "2025-05-22",
     author: { "@id": absoluteUrl("/#person") },
     publisher: { "@id": "https://arsdeveloper.co.uk/#organization" },
     mainEntityOfPage: {
@@ -244,16 +250,16 @@ export default async function CaseStudyDetailPage({ params }: Props) {
 
           {/* Screenshot gallery */}
           {study.images.length > 1 && (
-            <div className={slug === "packslip-shopify-slips-fulfillment" ? "mt-5 grid gap-3" : "mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4"}>
+            <div className={slug === "packslip-shopify-slips-fulfillment" || slug === "freightmargin-freight-document-review-prototype" ? "mt-5 grid gap-3" : "mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4"}>
               {study.images.slice(1, 5).map((img, i) => (
                 <div key={img} className="overflow-hidden rounded-xl border border-white/8 light:border-slate-200">
                   <Image
                     src={img}
-                    alt={`${study.title} screenshot ${i + 2}`}
+                    alt={`${study.title} ${slug === "freightmargin-freight-document-review-prototype" ? "synthetic demonstration" : "screenshot"} ${i + 2}`}
                     width={400}
                     height={250}
                     className="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-105"
-                    sizes="(max-width: 640px) 50vw, 25vw"
+                    sizes={slug === "freightmargin-freight-document-review-prototype" ? "(max-width: 767px) 92vw, 1000px" : "(max-width: 640px) 50vw, 25vw"}
                   />
                 </div>
               ))}
@@ -306,6 +312,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
       </section>
 
       {slug === "packslip-shopify-slips-fulfillment" && <section className="mx-auto max-w-7xl px-5 pb-12"><p className="mb-5 text-sm">Actual product screenshot with fictional sample orders. No merchant counts, revenue or performance results are claimed.</p><a href="https://apps.shopify.com/packslip-dev" className="site-button">View PackSlip on Shopify App Store ↗</a><Link href="/blog/how-to-print-packing-slips-shopify-free-app/" className="ml-5 inline-block py-3 underline">Read the packing-slip guide</Link></section>}
+      {slug === "freightmargin-freight-document-review-prototype" && <section className="mx-auto max-w-7xl px-5 pb-12"><p className="mb-5 text-sm">The cover is an editorial illustration. The review and evidence images are genuine application screens using synthetic demonstration records. No customer data or business results are shown.</p><a href="https://freightmargin.arsdeveloper.com/demo" className="site-button">Explore the synthetic demo ↗</a><a href="https://arsdeveloper.co.uk/portfolio-details/freightmargin-ai-revenue-assurance-prototype" className="ml-5 inline-block py-3 underline">Read the ARS product case</a></section>}
       <CTASection
         title="Want a similar solution for your business?"
         text="Send the business problem, current platform, and goal. I will review it and respond with a practical approach."

@@ -5,6 +5,8 @@ import { WorkGrid } from "@/components/sections/WorkGrid";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
 import { jsonLdForPage, pageMetadata, pageTypeSchema } from "@/lib/seo";
+import { portfolioProjects } from "@/data/site";
+import { absoluteUrl } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
   title: "Web Development Portfolio Dubai | Laravel & Shopify",
@@ -17,6 +19,7 @@ export default function WorkPage() {
   return (
     <>
       <JsonLd data={jsonLdForPage("/work")} id="work-json-ld" />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", "@id": absoluteUrl("/work/#project-list"), name: "Anas Tanveer portfolio", numberOfItems: portfolioProjects.length, itemListElement: portfolioProjects.map((project, index) => ({ "@type": "ListItem", position: index + 1, url: absoluteUrl(`/work/#${project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`), name: project.title })) }} id="work-project-list-json-ld" />
       <JsonLd
         data={pageTypeSchema("CollectionPage", "/work", {
           name: "Work — Web Development Projects by Anas Tanveer Dubai",
@@ -35,6 +38,7 @@ export default function WorkPage() {
             label="Trading tools, dashboards, Shopify features, ERP systems, CMS builds and agency websites."
             points={["Business pain points", "Custom web systems", "Conversion fixes", "SEO-ready delivery"]}
           />
+          <nav className="market-links" aria-label="Recent products and delivery portfolio"><span>Explore the work</span><div><a href="/case-studies/freightmargin-freight-document-review-prototype/">FreightMargin: internal prototype</a><a href="/case-studies/packslip-shopify-slips-fulfillment/">PackSlip: published Shopify app</a><a href="https://www.fiverr.com/users/anasjutt244/portfolio/">Freelance delivery portfolio ↗</a></div></nav>
           <div className="mt-12">
             <WorkGrid />
           </div>

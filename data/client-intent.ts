@@ -8,7 +8,8 @@ type IntentUpgrade = Pick<SeoServicePage, "metaTitle" | "metaDescription" | "key
   pageOverrides?: Partial<Pick<SeoServicePage, "intro" | "heroCta" | "heroPoints" | "bestFor" | "problems" | "faqs">>;
 };
 
-// Commercial intent plus existing-site Search Console signals. Market-wide volumes/CPC are unverified.
+// Commercial intent plus existing-site Search Console signals. Keyword research estimates
+// are separate from these page/query observations and do not establish supplier scarcity.
 const upgrades: Record<string, IntentUpgrade> = {
   "fullstack-developer-dubai": {
     metaTitle: "Full Stack Developer Dubai | Laravel & React Projects",
@@ -57,6 +58,7 @@ const upgrades: Record<string, IntentUpgrade> = {
     introAddition: "For dashboard development in the UAE, begin with the business decision rather than a chart library. Show the source records, who will use the view and what they need to decide. A finance dashboard, operations report and role-based admin panel have different rules; the proposal should identify data ownership, refresh expectations and acceptance checks before the interface is built.",
     decisionGuide: [
       { need: "Finance or management reporting", approach: "Define each metric, reconcile it with representative records and agree who can see the underlying data.", href: "/case-studies/business-finance-dashboard-analytics/", label: "Review a business dashboard example" },
+      { need: "Document findings with traceable source evidence", approach: "Inspect a synthetic freight-review prototype that keeps quotations, supplier charges and customer billing beside the finding. A real deployment needs a separately agreed data and review workflow.", href: "/case-studies/freightmargin-freight-document-review-prototype/", label: "Explore the document review prototype" },
       { need: "An operations or ERP view", approach: "Map approvals, status changes, role permissions and the systems that supply the records.", href: "/erp-development-uae/", label: "ERP and operational workflows" },
       { need: "Connect existing tools before building charts", approach: "Assess the source APIs, update frequency, access permissions and behavior when a provider fails.", href: "/api-integration-services/", label: "Plan the data integrations" }
     ],

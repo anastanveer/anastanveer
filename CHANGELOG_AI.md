@@ -341,3 +341,10 @@ Read this before every task to understand what was recently changed and why.
 - Integration: retains e134e17 (published PackSlip Free Core / AI Pro copy and project assets) without conflict.
 
 - Final full-crawl follow-up: derive the Arabic FAQ schema from the five visible FAQ entries; remove the unsupported sixth question and answer-copy drift.
+
+### 2026-12-15 — Connect verified product and project evidence to buyer journeys
+- **Type**: Content and portfolio navigation.
+- **Scope**: Register the FreightMargin internal prototype, link 18 existing ARS project cases and live sites, connect relevant dashboard/automation pages, and align portfolio catalogue schema and dates. Preserve all existing entries and URLs.
+- **Risk**: Content is reversible; no auth, contact delivery, tracking or payment changes. No new package.
+- **Validation**: Production build, typecheck, SEO/analytics/design export checks and 177-page metadata/tracking preservation; mobile/desktop browser review recorded in the local audit.
+- **Limits**: Public demo records are synthetic; no live AI-model calls or uploads. No new client results or ranking guarantees claimed.

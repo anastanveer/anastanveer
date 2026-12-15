@@ -13,7 +13,7 @@ export const automationPage: SeoServicePage = {
   heroCta: { label: "Discuss your automation project", href: "/contact/" },
   intro: [
     "If your team copies enquiries between WhatsApp, email and spreadsheets, start with that workflow. I help Dubai and UAE businesses plan and build connected systems for lead routing, follow-up tasks, document handling and reporting. AI is useful where a task involves language or unstructured documents; predictable business rules often need a reliable integration rather than a model.",
-    "The first step is a scoped pilot: one process, named users, agreed data access and a measurable acceptance check. Examples below describe possible implementations, not completed AI client projects or guaranteed savings. My existing Laravel, API, dashboard and ERP work provides relevant examples of the systems these workflows connect to.",
+    "The first step is a scoped pilot: one process, named users, agreed data access and a measurable acceptance check. My FreightMargin internal prototype shows document findings beside their source evidence for human review; its public demo uses synthetic records and pattern rules, with no uploads or live AI-model calls. The industry examples below are possible engagements, not completed AI client projects or guaranteed savings.",
     "Share the tools you use, one sample process with sensitive details removed, the weekly workload and what goes wrong today. I can review whether an existing product, a custom integration or an AI-assisted step is appropriate before proposing a build."
   ],
   bestFor: ["SMEs with repeated administrative work", "Sales teams losing enquiry follow-ups", "Ecommerce teams handling order questions", "Agencies coordinating client requests", "Trading and distribution operations"],
@@ -31,6 +31,7 @@ export const automationPage: SeoServicePage = {
     { question: "Will AI send messages or change records without review?", answer: "That depends on the agreed workflow. A sensible first pilot drafts or recommends actions and requires approval before external messages or consequential record changes. Access controls, logging and a way to stop processing are part of the implementation plan." }
   ],
   related: [
+    { label: "Freight document review: prototype and implementation", href: "/case-studies/freightmargin-freight-document-review-prototype/" },
     { label: "CRM development in Dubai", href: "/crm-development-dubai" },
     { label: "API integration services", href: "/api-integration-services" },
     { label: "Dashboard development", href: "/dashboard-development-dubai" },

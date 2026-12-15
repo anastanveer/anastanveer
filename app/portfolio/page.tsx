@@ -3,7 +3,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { WorkGrid } from "@/components/sections/WorkGrid";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
-import { projects } from "@/data/site";
+import { portfolioProjects as projects } from "@/data/site";
 import { jsonLdForPage, pageMetadata, pageTypeSchema } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/utils";
 
@@ -31,7 +31,7 @@ const projectsItemListJsonLd = {
       about: p.problem,
       genre: p.category,
       keywords: p.stack.join(", "),
-      image: { "@type": "ImageObject", url: absoluteUrl(p.image), width: 520, height: 350 }
+      image: { "@type": "ImageObject", url: absoluteUrl(p.image) }
     }
   }))
 };
@@ -60,6 +60,7 @@ export default function PortfolioPage() {
             label="Trading tools, dashboards, Shopify features, ERP systems, CMS builds and agency websites."
             points={["Business pain points", "Custom web systems", "Conversion fixes", "SEO-ready delivery"]}
           />
+          <nav className="market-links" aria-label="Recent products and delivery portfolio"><span>Explore the work</span><div><a href="/case-studies/freightmargin-freight-document-review-prototype/">FreightMargin: internal prototype</a><a href="/case-studies/packslip-shopify-slips-fulfillment/">PackSlip: published Shopify app</a><a href="https://www.fiverr.com/users/anasjutt244/portfolio/">Freelance delivery portfolio ↗</a></div></nav>
           <div className="mt-12">
             <WorkGrid />
           </div>

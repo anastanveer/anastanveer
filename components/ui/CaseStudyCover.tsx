@@ -14,10 +14,11 @@ const tones = ["sage", "blue", "sand", "ink"] as const;
 
 /** The title and technology stay outside the actual software interface. */
 export function CaseStudyCover({ study, index, detail = false }: { study: CaseStudySummary; index: number; detail?: boolean }) {
+  const freightPrototype = study.slug === "freightmargin-freight-document-review-prototype";
   const screens = study.images.slice(0, 5).map((src, imageIndex) => ({
     src,
-    alt: `${study.title} — project screenshot ${imageIndex + 1}`,
-    label: imageIndex === 0 ? "Overview" : `Screen ${String(imageIndex + 1).padStart(2, "0")}`
+    alt: freightPrototype ? (imageIndex === 0 ? "FreightMargin editorial illustration of linked freight documents" : `FreightMargin synthetic demonstration ${imageIndex === 1 ? "review" : "evidence"} screen`) : `${study.title} — project screenshot ${imageIndex + 1}`,
+    label: freightPrototype ? ["Editorial cover", "Review screen", "Evidence screen"][imageIndex] : imageIndex === 0 ? "Overview" : `Screen ${String(imageIndex + 1).padStart(2, "0")}`
   }));
   const title = <TextReveal text={study.title} className="case-cover-title-text" />;
 
@@ -32,8 +33,8 @@ export function CaseStudyCover({ study, index, detail = false }: { study: CaseSt
       </div>
       <ProjectPreview title={study.title} tone={tones[index % tones.length]} screens={screens} priority={detail || index === 0} />
       <div className="case-cover-caption">
-        <span>Portfolio interface · {study.slug === "packslip-shopify-slips-fulfillment" ? "Fictional sample orders" : "Project screenshots"}</span>
-        <a href={study.images[0]} target="_blank" rel="noreferrer">View full screenshot <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <span>{freightPrototype ? "Editorial cover · Synthetic demo screens" : `Portfolio interface · ${study.slug === "packslip-shopify-slips-fulfillment" ? "Fictional sample orders" : "Project screenshots"}`}</span>
+        <a href={study.images[0]} target="_blank" rel="noreferrer">{freightPrototype ? "View full image" : "View full screenshot"} <ArrowUpRight size={14} aria-hidden="true" /></a>
       </div>
     </div>
   );

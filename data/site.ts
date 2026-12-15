@@ -1,3 +1,4 @@
+import { freightMarginProject, freightMarginCase } from "@/data/freightmargin";
 import {
   BarChart3,
   BriefcaseBusiness,
@@ -161,6 +162,7 @@ export const services = [
 ];
 
 export const projects = [
+  freightMarginProject,
 {
   "title": "PackSlip: Slips & Fulfillment",
   "category": "Shopify",
@@ -252,6 +254,7 @@ export const projects = [
 ];
 
 export const portfolioProjects = [
+  freightMarginProject,
 {
   "title": "PackSlip: Slips & Fulfillment",
   "category": "Shopify",
@@ -604,6 +607,7 @@ export const portfolioProjects = [
 ];
 
 export const caseStudies = [
+  freightMarginCase,
 {
   "slug": "packslip-shopify-slips-fulfillment",
   "title": "PackSlip: Slips & Fulfillment",
