@@ -322,6 +322,15 @@ function clampDescription(text: string, max = 160): string {
   return cut.replace(/[\s,;:.\-–—]+$/g, "");
 }
 
+// Complete editorial descriptions for the pages reviewed in the December SEO audit.
+const descriptionOverrides: Record<string, string> = {
+  "/": "Dubai-based developer for websites, Shopify stores and Laravel business systems. Explore real projects and discuss a clear, practical scope.",
+  "/laravel-developer-uk": "Build or improve Laravel apps, dashboards and APIs for your UK business. Work directly with Anas, a Dubai-based developer supporting UK teams remotely.",
+  "/contact": "Share your website, software or role requirements with Anas Tanveer in Dubai. Discuss the problem, platform, timeline and next step.",
+  "/resume": "Review Anas Tanveer's full-stack development background, project experience and skills. Download the CV or discuss a role or project.",
+  "/blog/web-developer-uk-cities-guide": "Plan a UK web development project with a clear brief. Compare proposals, access ownership, accessibility, data responsibilities and remote delivery."
+};
+
 export function pageMetadata({
   title,
   description,
@@ -341,7 +350,7 @@ export function pageMetadata({
 }): Metadata {
   const url = absoluteUrl(path);
   const imageUrl = absoluteUrl(image);
-  description = clampDescription(description);
+  description = clampDescription(descriptionOverrides[path.replace(/\/$/, "") || "/"] ?? description);
   const indexable = !deindexedSlugs.has(path.replace(/^\/|\/$/g, ""));
   const canonicalUrl = absoluteUrl(canonicalOverrides[path.replace(/\/$/, "")] ?? path);
 

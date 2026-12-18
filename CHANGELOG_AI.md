@@ -1,3 +1,11 @@
+## 2026-12-18 — Finish audited descriptions and preserve a legacy pricing link
+
+- Supply five complete, individually written descriptions for Home, Laravel UK, Contact, Resume and the UK hiring guide; preserve current titles, canonicals, indexing rules, schema and all visual content. Other descriptions retain the existing formatter.
+- Redirect the missing legacy Laravel cost slug to the existing consolidated website-cost guide, matching its pricing-guide alias. Preserve all security, backend and existing redirect rules.
+- Scope: lib/seo.ts, public/.htaccess and this change log. No dependency, backend, form, tracking or credential change.
+- Validation: typecheck, production build, existing SEO/analytics/design checks and full exported-page preservation before deployment. Private dated evidence records final results.
+- Rollback: revert this focused source commit and redeploy with the existing workflow; the previous source is 52420abb96c485df334a73a67b7c096e0a1edd25.
+
 ## 2026-12-12 — Include displayed mobile step numbers in accessible names
 
 - Fresh live Lighthouse found that the mobile process controls show padded numbers (01–07) while their names used 1–7. Use the same displayed number in each accessible name. No visual, behavior, content or SEO change. Production build, export preservation and existing design/analytics checks repeated.

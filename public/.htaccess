@@ -62,6 +62,7 @@ ServerSignature Off
   RewriteRule ^blog/custom-business-dashboard-laravel-react-2026-guide(/(index\.html)?)?$ /blog/custom-business-dashboard-development-dubai/ [R=301,L,NC]
   RewriteRule ^blog/wordpress-website-cost-dubai-2026-guide(/(index\.html)?)?$ /blog/website-cost-dubai-2026/ [R=301,L,NC]
   RewriteRule ^blog/custom-laravel-web-app-cost-dubai-2026-pricing-guide(/(index\.html)?)?$ /blog/website-cost-dubai-2026/ [R=301,L,NC]
+  RewriteRule ^blog/custom-laravel-web-app-cost-dubai-2026(/(index\.html)?)?$ /blog/website-cost-dubai-2026/ [R=301,L,NC]
 
   RewriteRule ^blog/ecommerce-shopify-vs-woocommerce(/(index\.html)?)?$ /blog/shopify-vs-woocommerce-uae-2026/ [R=301,L,NC]
   RewriteRule ^blog/custom-api-integration-payments-crm-maps(/(index\.html)?)?$ /blog/laravel-api-development/ [R=301,L,NC]
