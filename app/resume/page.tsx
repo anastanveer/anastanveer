@@ -164,10 +164,10 @@ export default function ResumePage() {
                   Download CV <Download size={16} />
                 </a>
                 <a
-                  href="/contact"
+                  href="/contact/#hiring-enquiries"
                   className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/14 px-6 text-sm font-semibold text-white transition hover:border-cyan/45 light:border-slate-900/15 light:text-slate-950"
                 >
-                  Contact Me
+                  Discuss a Role
                 </a>
               </div>
               <p className="mt-6 max-w-3xl text-base leading-8 text-silver/76 light:text-slate-600">

@@ -87,7 +87,6 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
 
           if ! ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null 2>&1; then
-            echo "what arrived: $(wc -l < ~/.ssh/deploy_key) lines, first=[$(head -1 ~/.ssh/deploy_key | cut -c1-40)] last=[$(tail -1 ~/.ssh/deploy_key | cut -c1-40)]"
             echo "::error::SSH_PRIVATE_KEY did not parse. Paste either the full PEM (BEGIN through END) or the single-line base64 form."
             exit 1
           fi
@@ -144,5 +143,7 @@ jobs:
       # After the new files are live, ping IndexNow so Bing/Yandex/Seznam/Naver
       # re-crawl quickly. Reads URLs from out/sitemap.xml; keyless (no secrets).
       - name: Submit URLs to IndexNow
+        # A deployment approval does not implicitly approve an indexing request.
+        if: ${{ !contains(github.event.head_commit.message, '[skip indexnow]') }}
         run: node scripts/indexnow-submit.mjs
         continue-on-error: true

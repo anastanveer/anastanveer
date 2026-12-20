@@ -32,6 +32,8 @@ const pageUpdates: Record<string, string> = {
   "/hire-laravel-developer": "2026-12-09",
   "/web-developer-pakistan": "2026-12-09",
   "/freelance-web-developer-dubai": "2026-12-12",
+  "/contact": "2026-12-20",
+  "/resume": "2026-12-20",
 };
 
 function canonicalSitemapUrl(path: string) {

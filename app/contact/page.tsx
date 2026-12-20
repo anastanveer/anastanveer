@@ -56,7 +56,16 @@ export default function ContactPage() {
 
 
 
-          <div className="mt-6 grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+          <section id="hiring-enquiries" aria-labelledby="hiring-enquiries-title" className="premium-card glass mt-6 rounded-2xl p-5 text-white light:text-slate-950">
+            <h2 id="hiring-enquiries-title" className="font-display text-xl font-semibold">Hiring for your team?</h2>
+            <p className="mt-2 text-base leading-relaxed">Review my CV and project experience, then email the role, employment type, location or remote arrangement, and your interview process. Client projects can use the project enquiry form below.</p>
+            <div className="mt-4 flex flex-wrap gap-4">
+              <a className="site-text-link" href="/resume/">Review experience and CV</a>
+              <a className="site-text-link" href={`mailto:${profile.email}?subject=Software%20development%20role%20enquiry`}>Discuss a role by email</a>
+              <a className="site-text-link" href="#project-enquiry">Discuss a client project</a>
+            </div>
+          </section>
+          <div id="project-enquiry" className="mt-6 grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
             <ContactForm />
             <aside className="editorial-contact-details mobile-rail grid gap-4 lg:block lg:space-y-4">
               <a className="premium-card glass group flex items-center gap-4 rounded-2xl p-4 md:gap-5 md:p-5" href="https://wa.me/971542435418">

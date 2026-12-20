@@ -13,6 +13,8 @@ function event(name: string, params: Record<string, string>): boolean {
   try {
     // Keep local development/QA out of the live property.
     if (!["anastanveer.com", "www.anastanveer.com"].includes(window.location.hostname)) return false;
+    if ((window as unknown as Record<string, unknown>)[`ga-disable-${GA4_MEASUREMENT_ID}`] === true ||
+        new URL(window.location.href).searchParams.get("utm_source") === "analytics_qa") return false;
     const gtag = (window as AnalyticsWindow).gtag;
     if (!gtag) return false;
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');

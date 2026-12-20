@@ -101,6 +101,32 @@ check(configs.every(x=>x.length===2),'Initial tag config preserves existing auto
 const preview={window:{location:new URL('http://localhost:4176/')},document,URL,Date};preview.window.dataLayer=[];preview.dataLayer=preview.window.dataLayer;vm.runInNewContext(cache.config.googleTagBootstrap,preview);
 check(preview.dataLayer.length===0,'Local preview cannot initialize production GA4 or Ads measurement');
 
+// Explicit QA campaigns must not re-enter production reports after navigation.
+const qaStore = new Map();
+const qaStorage={getItem:key=>qaStore.get(key)||null,setItem:(key,value)=>qaStore.set(key,value)};
+function bootstrapAt(url, storage=qaStorage) {
+  const run={window:{location:new URL(url),sessionStorage:storage},document,URL,Date};
+  run.window.dataLayer=[];run.dataLayer=run.window.dataLayer;
+  vm.runInNewContext(cache.config.googleTagBootstrap,run);
+  return run;
+}
+const qaBoot=bootstrapAt('https://anastanveer.com/contact/?utm_source=analytics_qa&utm_medium=debug');
+check(qaBoot.dataLayer.length===0 && qaBoot.window['ga-disable-G-3DEZL0WXWD']===true,'QA campaign suppresses Analytics and Ads configuration before any tag calls');
+const qaNext=bootstrapAt('https://anastanveer.com/resume/');
+check(qaNext.dataLayer.length===0,'QA mode persists across pages in the same tab');
+const normalCampaign=bootstrapAt('https://anastanveer.com/?utm_source=linkedin',{getItem:()=>null,setItem:()=>{}});
+check(normalCampaign.dataLayer.filter(x=>x[0]==='config').length===2,'Genuine campaign attribution and both normal tag configurations remain');
+const privateStorage=bootstrapAt('https://anastanveer.com/?utm_source=analytics_qa',{getItem:()=>{throw Error('storage blocked');},setItem:()=>{throw Error('storage blocked');}});
+check(privateStorage.dataLayer.length===0,'QA campaign remains suppressed when browser storage is unavailable');
+const savedLocation=window.location;
+window.location=new URL('https://anastanveer.com/contact/?utm_source=analytics_qa');
+const qaEvents=calls.length;analytics.trackLead('project_enquiry',{ok:true},{success:true});
+check(calls.length===qaEvents,'Successful QA submissions are not production conversion events');
+window.location=savedLocation;
+window['ga-disable-G-3DEZL0WXWD']=true;analytics.trackLead('project_enquiry',{ok:true},{success:true});
+check(calls.length===qaEvents,'Client-side navigation retains the Analytics opt-out for custom conversions');
+delete window['ga-disable-G-3DEZL0WXWD'];
+
 async function testForm(name) {
   let postCount=0, redirects=0, resets=0;
   let result={success:true};let ok=true;let recaptchaFails=false;
