@@ -138,11 +138,16 @@ jobs:
       - name: Verify the site responds
         run: |
           set -euo pipefail
-          for path in "" "blog/" "contact/"; do
+          for path in "" "blog/" "contact/" "sitemap.xml" "sitemap-images.xml"; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "https://anastanveer.com/$path")
             echo "  /$path -> $code"
             [ "$code" = "200" ] || { echo "::error::https://anastanveer.com/$path returned $code"; exit 1; }
           done
+          news_alias="$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 30 'https://anastanveer.com/sitemap-news.xml')"
+          [ "$news_alias" = "301 https://anastanveer.com/sitemap.xml" ] || {
+            echo "::error::Legacy sitemap redirect did not match the canonical sitemap: $news_alias"
+            exit 1
+          }
 
       # After the new files are live, ping IndexNow so Bing/Yandex/Seznam/Naver
       # re-crawl quickly. Reads URLs from out/sitemap.xml; keyless (no secrets).
