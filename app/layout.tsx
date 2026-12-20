@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -53,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="google-adsense-account" content="ca-pub-9027630763788678" />
         <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
         <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-3DEZL0WXWD" />
+        <Script id="google-tag-loader" strategy="lazyOnload" src="https://www.googletagmanager.com/gtag/js?id=G-3DEZL0WXWD" />
         <script
           dangerouslySetInnerHTML={{
             __html:

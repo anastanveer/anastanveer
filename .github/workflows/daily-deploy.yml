@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: "npm"
 
       - name: Install dependencies
@@ -73,6 +73,7 @@ jobs:
           echo "secrets present · host=${SSH_HOST} user=${SSH_USER} port=${SSH_PORT}"
 
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          cp deploy/namecheap-host-key.pub ~/.ssh/known_hosts
           # Accept the key either as PEM text or as a single base64 line. Pasting a
           # multi-line PEM into a secret field is easy to get subtly wrong — a stray
           # CR or a lost final newline is invisible and breaks parsing — so base64
@@ -101,7 +102,7 @@ jobs:
           echo "port reachable"
 
           ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
-          if ! ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o StrictHostKeyChecking=no \
+          if ! ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o HostKeyAlias=owner-cpanel -o StrictHostKeyChecking=yes \
                    -o BatchMode=yes -o ConnectTimeout=20 "$SSH_USER@$SSH_HOST" true; then
             echo "::error::SSH auth failed — the public half of this key is not in ~/.ssh/authorized_keys on the server, or SSH_USER is wrong."
             exit 1
@@ -109,15 +110,16 @@ jobs:
           echo "ssh auth OK"
 
           echo "runner rsync: $(rsync --version | head -1)"
-          echo "server rsync: $(ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o StrictHostKeyChecking=no "$SSH_USER@$SSH_HOST" 'rsync --version 2>&1 | head -1' || echo UNAVAILABLE)"
+          echo "server rsync: $(ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o HostKeyAlias=owner-cpanel -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" 'rsync --version 2>&1 | head -1' || echo UNAVAILABLE)"
 
           set +e
           rsync -az --delete --delete-after --stats \
+            --filter='P /_next/static/***' \
             --exclude '/backend/' \
             --exclude '/.well-known/' \
             --exclude '/.ftp-deploy-sync-state.json' \
             --exclude '/sitemap-news.xml' \
-            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=no" \
+            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o HostKeyAlias=owner-cpanel -o StrictHostKeyChecking=yes" \
             ./out/ "$SSH_USER@$SSH_HOST:/home/$SSH_USER/anastanveer.com/" 2>rsync.err
           rc=$?
           set -e

@@ -156,3 +156,6 @@
 @media(prefers-reduced-motion:reduce) {
  .home-depth-story .editorial-work-image img,.home-depth-story .process-journey-diagram > svg { transform:none!important; transition:none!important; }
 }
+
+/* Keep the responsive picture in the original art frame. */
+.hero-brand-picture { display:block; width:100%; height:100%; }
