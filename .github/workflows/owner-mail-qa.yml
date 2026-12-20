@@ -1,0 +1,66 @@
+name: Anas owner-only mailer QA
+
+on:
+  push:
+    branches: [qa/anas-owner-mail-20261220]
+    paths: [.github/workflows/owner-mail-qa.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  owner-mailer-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify owner routing and send one marked SMTP test
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: "21098"
+        run: |
+          set -euo pipefail
+          for required in SSH_KEY SSH_HOST SSH_USER; do
+            test -n "${!required:-}" || { echo "Missing required connection setting: $required"; exit 1; }
+          done
+          key_file="$RUNNER_TEMP/anas-owner-mail-key"
+          known_file="$RUNNER_TEMP/anas-owner-mail-hosts"
+          trap 'rm -f "$key_file" "$known_file"' EXIT
+          umask 077
+          if printf '%s' "$SSH_KEY" | grep -q 'BEGIN .*PRIVATE KEY'; then
+            printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$key_file"
+          else
+            printf '%s' "$SSH_KEY" | tr -d '[:space:]' | base64 -d > "$key_file"
+          fi
+          printf '\n' >> "$key_file"
+          ssh-keygen -y -f "$key_file" >/dev/null 2>&1
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" > "$known_file" 2>/dev/null
+          ssh -i "$key_file" -p "$SSH_PORT" -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" php <<'PHP'
+          <?php
+          try {
+              $root = realpath(getenv('HOME') . '/anastanveer.com/backend');
+              if (!$root || !str_ends_with($root, '/anastanveer.com/backend') || !is_file($root . '/vendor/autoload.php')) {
+                  throw new RuntimeException('Expected Anas backend not available');
+              }
+              require $root . '/vendor/autoload.php';
+              $app = require $root . '/bootstrap/app.php';
+              $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+              $to = (string) config('services.contact.to');
+              $cc = (string) config('services.contact.cc');
+              $driver = (string) config('mail.default');
+              if (strtolower($to) !== 'info@anastanveer.com' || strtolower($cc) !== 'anastanveer557@gmail.com' || in_array($driver, ['log', 'array'], true)) {
+                  throw new RuntimeException('Owner routing or live mail transport differs from expected configuration');
+              }
+              Illuminate\Support\Facades\Mail::raw(
+                  'Owner-authorised SMTP and routing verification for Anas release f97c081. This is a mailer-only QA test, not a contact-form submission or genuine sales lead. CAPTCHA protections and all runtime settings are unchanged.',
+                  function ($message) use ($to, $cc) {
+                      $message->to($to)->cc($cc)->subject('OWNER MAILER QA 20 Dec REL-f97c081');
+                  }
+              );
+              echo json_encode(['mailer_test_sent' => true, 'owner_routing_matches' => true, 'transport' => $driver, 'configuration_changed' => false]) . PHP_EOL;
+          } catch (Throwable $exception) {
+              fwrite(STDERR, 'Owner mailer verification failed: ' . get_class($exception) . PHP_EOL);
+              exit(1);
+          }
+          PHP
