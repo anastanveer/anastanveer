@@ -20,7 +20,7 @@ export async function GET() {
 
   const items = published
     .map((post) => {
-      const url = absoluteUrl(`/blog/${post.slug}`);
+      const url = absoluteUrl(`/blog/${post.slug}/`);
       const imageUrl = absoluteUrl(post.image);
       return `  <item>
     <title>${escape(post.seoTitle)}</title>
@@ -46,7 +46,7 @@ export async function GET() {
   xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Anas Tanveer — Web Development Blog</title>
-    <link>${absoluteUrl("/blog")}</link>
+    <link>${absoluteUrl("/blog/")}</link>
     <description>Web development insights for Dubai, UAE, UK and Canadian businesses — Laravel, WordPress, Shopify, performance and SEO.</description>
     <language>en</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>

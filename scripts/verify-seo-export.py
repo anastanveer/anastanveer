@@ -86,6 +86,18 @@ for path in ("/", "/ar/"):
 for entry in ET.parse(ROOT / "sitemap-images.xml").findall("{*}url/{*}loc"):
     assert entry.text in urls, (entry.text, "Noncanonical image sitemap page")
 
+# Feeds declared in robots.txt must advertise the same canonical pages as XML.
+rss = ET.parse(ROOT / "feed.xml").getroot()
+assert rss.tag == "rss", "Expected an RSS feed"
+assert rss.findtext("./channel/link") in urls, "Noncanonical RSS channel URL"
+rss_items = rss.findall("./channel/item")
+rss_links = [item.findtext("link") for item in rss_items]
+assert len(rss_links) == len(set(rss_links)), "Duplicate RSS article URLs"
+for item in rss_items:
+    link = item.findtext("link")
+    assert link in urls, (link, "Noncanonical or unlisted RSS article")
+    assert item.findtext("guid") == link, (link, "RSS permalink GUID mismatch")
+
 for path, page in pages.items():
     nodes = [item for schema in page.schemas for item in schema.get("@graph", [schema])]
     ids = [item["@id"] for item in nodes if "@id" in item]
@@ -135,4 +147,5 @@ service = next(item for item in pages[hub].schemas if item.get("@type") == "Serv
 assert {area["name"] for area in service["areaServed"]} == {"United Arab Emirates", "United Kingdom", "Canada"}
 
 print(json.dumps({"html_pages": len(pages), "sitemap_urls": len(urls),
-                  "checks": "metadata, hreflang, JSON-LD, sitemap, robots and internal links passed"}, indent=2))
+                  "rss_items": len(rss_items),
+                  "checks": "metadata, hreflang, JSON-LD, sitemap, canonical RSS, robots and internal links passed"}, indent=2))
