@@ -127,6 +127,10 @@ window['ga-disable-G-3DEZL0WXWD']=true;analytics.trackLead('project_enquiry',{ok
 check(calls.length===qaEvents,'Client-side navigation retains the Analytics opt-out for custom conversions');
 delete window['ga-disable-G-3DEZL0WXWD'];
 
+// The shared security module uses browser timers while the handler suite uses a stopped clock.
+window.setTimeout = () => 0;
+window.clearTimeout = () => {};
+
 async function testForm(name) {
   let postCount=0, redirects=0, resets=0;
   let result={success:true};let ok=true;let recaptchaFails=false;

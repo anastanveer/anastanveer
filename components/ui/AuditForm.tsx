@@ -1,5 +1,7 @@
 "use client";
 
+import { getContactRecaptchaToken } from "@/lib/recaptcha";
+
 import { FormEvent, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { trackLead } from "@/lib/analytics";
@@ -77,30 +79,15 @@ export function AuditForm() {
 
     let recaptchaToken = "";
     try {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      if (typeof (window as any).grecaptcha !== "undefined") {
-        recaptchaToken = await Promise.race([
-          new Promise<string>((resolve, reject) => {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            (window as any).grecaptcha.ready(() => {
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (window as any).grecaptcha
-                .execute("6Lf_8-ksAAAAAJt3RbumC-30_Y6CrVfo5u_uvx7f", { action: "contact_form" })
-                .then(resolve)
-                .catch(reject);
-            });
-          }),
-          new Promise<string>((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000))
-        ]);
-      }
+      recaptchaToken = await getContactRecaptchaToken();
     } catch {
-      // Server rejects if reCAPTCHA cannot be verified.
+      // Fail closed; keep entered details so the visitor can retry or use direct contact.
     }
 
     if (!recaptchaToken) {
       submissionInFlight.current = false;
       setStatus("error");
-      setFeedback("Security verification failed. Please refresh and try again.");
+      setFeedback("Security verification could not finish. Please try again, or use the direct contact options.");
       return;
     }
 
@@ -118,8 +105,16 @@ export function AuditForm() {
         headers: { Accept: "application/json" },
         body: formData
       });
-      const result = (await response.json()) as { success: boolean };
-      if (!response.ok || result.success !== true) throw new Error("Mail error");
+      const result = (await response.json()) as { success: boolean; errors?: { recaptchaToken?: unknown } };
+      if (!response.ok || result.success !== true) {
+        if (result.errors?.recaptchaToken) {
+          setStatus("error");
+          submissionInFlight.current = false;
+          setFeedback("The security check was not accepted. Refresh this page and try again, or use the direct contact options.");
+          return;
+        }
+        throw new Error("Mail error");
+      }
 
       trackLead("website_audit", response, result);
       form.reset();

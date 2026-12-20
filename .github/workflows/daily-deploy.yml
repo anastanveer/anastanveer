@@ -31,7 +31,9 @@ jobs:
         run: npm ci
 
       - name: Verify conversion tracking and privacy
-        run: node scripts/verify-analytics.cjs
+        run: |
+          node scripts/verify-analytics.cjs
+          node scripts/check-recaptcha.cjs
 
       - name: Build site
         run: npm run build

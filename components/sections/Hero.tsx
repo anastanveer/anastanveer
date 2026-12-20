@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import { ArtPresence } from "@/components/motion/ArtPresence";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,6 +6,13 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { TextReveal, SignatureFrame, ParallaxMedia } from "@/components/motion";
 
 export function Hero() {
+  preload("/images/brand/connected-clarity-800.avif", {
+    as: "image",
+    type: "image/avif",
+    imageSrcSet: "/images/brand/connected-clarity-480.avif 480w, /images/brand/connected-clarity-800.avif 800w, /images/brand/connected-clarity-1200.avif 1200w",
+    imageSizes: "(max-width: 767px) 90vw, (max-width: 900px) 580px, 44vw",
+    fetchPriority: "high",
+  });
   return (
     <section className="unified-hero visual-hero" aria-labelledby="home-title">
       <div className="site-container">
