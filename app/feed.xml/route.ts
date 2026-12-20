@@ -21,11 +21,13 @@ export async function GET() {
   const items = published
     .map((post) => {
       const url = absoluteUrl(`/blog/${post.slug}/`);
+      // Preserve the existing reader identity when normalising the public link.
+      const guid = absoluteUrl(`/blog/${post.slug}`);
       const imageUrl = absoluteUrl(post.image);
       return `  <item>
     <title>${escape(post.seoTitle)}</title>
     <link>${url}</link>
-    <guid isPermaLink="true">${url}</guid>
+    <guid isPermaLink="true">${guid}</guid>
     <description>${escape(post.seoDescription)}</description>
     <pubDate>${toRfc822(post.publishedAt)}</pubDate>
     <dc:creator>Anas Tanveer</dc:creator>

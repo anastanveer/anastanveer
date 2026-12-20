@@ -126,7 +126,7 @@ const items = published
   <item>
     <title>${escapeXml(p.title)}</title>
     <link>${SITE_URL}/blog/${p.slug}/</link>
-    <guid isPermaLink="true">${SITE_URL}/blog/${p.slug}/</guid>
+    <guid isPermaLink="true">${SITE_URL}/blog/${p.slug}</guid>
     <description>${escapeXml(p.excerpt)}</description>
     <pubDate>${rfc822(p.publishedAt)}</pubDate>
     <lastBuildDate>${rfc822(p.updatedAt)}</lastBuildDate>

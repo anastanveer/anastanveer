@@ -93,10 +93,16 @@ assert rss.findtext("./channel/link") in urls, "Noncanonical RSS channel URL"
 rss_items = rss.findall("./channel/item")
 rss_links = [item.findtext("link") for item in rss_items]
 assert len(rss_links) == len(set(rss_links)), "Duplicate RSS article URLs"
+rss_guid_baseline = json.loads((Path(__file__).parent / "fixtures/rss-guid-baseline.json").read_text())
+rss_guids = [item.findtext("guid") for item in rss_items]
+assert len(rss_guids) == len(set(rss_guids)), "Duplicate RSS reader identities"
 for item in rss_items:
     link = item.findtext("link")
     assert link in urls, (link, "Noncanonical or unlisted RSS article")
-    assert item.findtext("guid") == link, (link, "RSS permalink GUID mismatch")
+    guid = item.findtext("guid")
+    assert guid and guid.rstrip("/") == link.rstrip("/"), (link, "RSS permalink target mismatch")
+    if link in rss_guid_baseline:
+        assert guid == rss_guid_baseline[link], (link, "Existing RSS reader identity changed")
 
 for path, page in pages.items():
     nodes = [item for schema in page.schemas for item in schema.get("@graph", [schema])]
