@@ -11,6 +11,19 @@ export type ProjectGuide = {
 // Planning examples are illustrative. Project links point to existing public work;
 // they do not turn these examples into client results or performance claims.
 export const projectGuides: Record<string, ProjectGuide> = {
+  "saas-web-application-developer": {
+    title: "Define the first SaaS workflow you can test",
+    introduction: "A useful MVP brief describes one customer's journey and the evidence needed to accept it. Agree these checks before choosing a larger feature list or a subscription tier.",
+    checks: [
+      { title: "Separate each customer's workspace", detail: "Describe which records belong to a customer account and what each role can view or change. Acceptance checks should cover both an allowed action and an attempt to access another account's records." },
+      { title: "Write down subscription states", detail: "Specify what happens during a trial, a failed renewal, cancellation and a later return. Test these paths using the payment provider's test environment before accepting live subscriptions." },
+      { title: "Make background work visible", detail: "Choose one important email, report or integration job. Define its expected result, how a failed run is surfaced and how a retry avoids creating duplicate work." },
+      { title: "Agree the handover and running costs", detail: "Identify who owns the source, hosting and provider accounts. Separate development from subscriptions, usage charges and ongoing support, with an acceptance owner for the first release." }
+    ],
+    example: { label: "Illustrative acceptance scenario", text: "For a quotation SaaS, a member of Company A creates a draft, a manager approves it and the customer receives one notification. Company B cannot view it. A failed notification is visible to the operator and can be retried without creating a second quotation. This is a planning example, not a claimed customer result." },
+    brief: ["First customer and workflow:", "Account boundary and user roles:", "Trial, billing and cancellation rules:", "Background jobs and failure handling:", "Acceptance scenarios and reviewer:", "Ownership, hosting and ongoing budget:"],
+    proof: { label: "Review Laravel development services", href: "/laravel-developer-dubai/" }
+  },
   "dashboard-development-dubai": {
     title: "Define a dashboard your team can accept",
     introduction: "Before choosing charts, agree what one useful report must answer. A dashboard brief should identify the source records, the people using them and the decision they need to make.",

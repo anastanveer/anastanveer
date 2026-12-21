@@ -2742,7 +2742,7 @@ export const blogs: BlogPost[] = [
     tag: "Laravel",
     image: "/images/blog/saas-web-application-developer.webp",
     publishedAt: "2026-05-13",
-    updatedAt: "2026-05-13",
+    updatedAt: "2026-12-21",
     readingTime: "7 min read",
     seoTitle: "SaaS Web Application Developer | Plan Your First Platform",
     seoDescription: "Find the right SaaS web application developer and plan a scalable platform with the right architecture, user roles and monetisation logic.",

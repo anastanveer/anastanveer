@@ -9,6 +9,7 @@ import { BuyerResources } from "@/components/seo/BuyerResources";
 import { ProjectGuide } from "@/components/seo/ProjectGuide";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { blogSeoContent } from "@/data/blogSeo";
+import { projectGuides } from "@/data/project-guides";
 import { howToBySlug } from "@/data/howTo";
 import { blogs } from "@/data/site";
 import { compareNewestFirst, isPublished, publishDate } from "@/lib/publishing";
@@ -132,6 +133,7 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
   }
   const relatedPosts = related;
 
+  const projectGuide = projectGuides[post.slug];
   const articleText = [
     post.title,
     post.excerpt,
@@ -141,6 +143,9 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
       return items;
     }, []),
     ...(seoContent?.checklist ?? []),
+    ...(projectGuide ? [projectGuide.title, projectGuide.introduction,
+      ...projectGuide.checks.flatMap((item) => [item.title, item.detail]),
+      projectGuide.example.label, projectGuide.example.text, ...projectGuide.brief] : []),
     ...(seoContent?.faqs.reduce<string[]>((items, item) => {
       items.push(item.question, item.answer);
       return items;
