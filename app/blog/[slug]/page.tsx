@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, MessageCircle } from "lucide-rea
 import { CTASection } from "@/components/sections/CTASection";
 import { ClientServiceLinks } from "@/components/seo/ClientServiceLinks";
 import { BuyerResources } from "@/components/seo/BuyerResources";
+import { ProjectGuide } from "@/components/seo/ProjectGuide";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { blogSeoContent } from "@/data/blogSeo";
 import { howToBySlug } from "@/data/howTo";
@@ -317,6 +318,7 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
               <p className="mb-8 border-l-2 border-cyan pl-4 text-sm leading-7 text-silver/75 light:text-slate-600">{post.revisionNote}</p>
             ) : null}
 
+            <ProjectGuide slug={post.slug} />
             {post.slug === "website-cost-dubai-2026" && <ClientServiceLinks includeQuoteGuide={false} />}
             {post.slug === "erp-vs-spreadsheets-uae-business-custom-system" && <BuyerResources topic="erp" context="guide" />}
             {post.slug === "remote-full-stack-developer-vs-agency" && <BuyerResources topic="delivery" context="guide" />}

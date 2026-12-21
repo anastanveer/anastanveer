@@ -6,6 +6,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
 import { BuyerResources } from "@/components/seo/BuyerResources";
+import { ProjectGuide } from "@/components/seo/ProjectGuide";
 import { BrandIcon, slugToStack } from "@/components/ui/BrandIcon";
 import type { SeoServicePage } from "@/data/seo-pages";
 import { jsonLdForPage } from "@/lib/seo";
@@ -239,6 +240,8 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
 
             {["erp-development-uae", "dashboard-development-dubai"].includes(page.slug) && <BuyerResources topic="erp" />}
             {["fullstack-developer-dubai", "freelance-web-developer-dubai"].includes(page.slug) && <BuyerResources topic="delivery" />}
+
+            <ProjectGuide slug={page.slug} />
 
             {page.decisionGuide && (
               <section className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 light:border-slate-200 light:bg-white md:p-8">

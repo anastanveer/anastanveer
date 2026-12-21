@@ -1099,8 +1099,8 @@ export const blogs: BlogPost[] = [
     "tag": "Pricing",
     "image": "/images/blog/growth-2026/website-cost-dubai-2026.jpg",
     "publishedAt": "2026-08-06T10:00:00+04:00",
-    "updatedAt": "2026-12-12",
-    "readingTime": "3 min read",
+    "updatedAt": "2026-12-21",
+    "readingTime": "6 min read",
     "seoTitle": "Website Development Cost in Dubai | Scope & Quotes",
     "seoDescription": "Compare website development costs in Dubai by scope, content and integrations. Use a quote checklist and labelled AED example before requesting your own quote.",
     "takeaways": [
@@ -1164,7 +1164,7 @@ export const blogs: BlogPost[] = [
       }
     ],
     "editoriallyRevised": true,
-    "revisionNote": "Revised 9 December 2026: clarified website development cost searches and the project-quote checklist. The labelled AED example and the distinction from market-average pricing are retained. Added direct links to relevant development services so readers can choose the scope before requesting a quote."
+    "revisionNote": "Updated 21 December 2026 with a practical proposal comparison guide, a reusable project brief and enquiry acceptance checks. The labelled AED calculation is illustrative; it is not a market-average price or an individual quotation."
   },
   {
     "title": "Laravel or WordPress? Choose Around the Workflow",
