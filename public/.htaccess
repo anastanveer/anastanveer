@@ -6,6 +6,11 @@ ServerSignature Off
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Legacy URLs reported in Search Console, 2026-12-21. Exact service replacements;
+  # absolute targets avoid a second redirect from HTTP or www variants.
+  RewriteRule ^pricing-Pricing/?$ https://anastanveer.com/pricing/ [R=301,L,NC]
+  RewriteRule ^shopify-developer-(sharjah|uae)/?$ https://anastanveer.com/shopify-developer-dubai/ [R=301,L,NC]
+
   # Canonicalise host and HTTPS together, without an intermediate www URL.
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\.anastanveer\.com$ [NC]

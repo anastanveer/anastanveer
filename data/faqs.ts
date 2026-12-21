@@ -204,7 +204,7 @@ export const allFaqs: FaqItem[] = [
   },
   {
     q: "How do you handle redirects and HTTP status codes for SEO?",
-    a: "I audit and fix: 301 Permanent Redirects for all URL changes (never 302 for permanent moves), redirect chains resolved (A→B→C becomes A→C), 410 Gone status for intentionally removed pages, 200 status on all live pages, and canonical tags on duplicate or near-duplicate content. In Laravel via route-level redirect logic; in WordPress via .htaccess or server-level rules. Every redirect preserves approximately 90–99% of the original page's link equity."
+    a: "I check HTTP responses against each URL’s purpose: 200 for a working page, a permanent 301 or 308 when it has a relevant replacement, and 404 or 410 when removed content has no replacement. Redirects should go directly to the final relevant page, while internal links, canonicals and sitemaps use that destination. Search engines decide how signals are consolidated; a redirect does not guarantee a ranking or a fixed percentage of retained link equity."
   },
   {
     q: "How do you structure internal links for SEO authority flow?",

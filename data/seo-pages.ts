@@ -32,7 +32,7 @@ export type SeoServicePage = {
 };
 
 const coreRelated = [
-  { label: "View portfolio work", href: "/portfolio" },
+  { label: "View portfolio work", href: "/work/" },
   { label: "Read case studies", href: "/case-studies" },
   { label: "Discuss a project", href: "/contact" },
   { label: "Check pricing direction", href: "/pricing" }

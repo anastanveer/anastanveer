@@ -34,6 +34,10 @@ export function PageHero({ eyebrow, title, description, image, imageAlt, label, 
   eyebrow: string; title: string; description: string; image: string; imageAlt: string; label: string; points?: string[]; visualClassName?: string; primaryCta?: { href: string; label: string };
 }) {
   const action = primaryCta ?? { href: "/contact/", label: "Discuss your project" };
+  // Client CTAs land at the project form; the separate employer journey stays above it.
+  const actionHref = action.href === "/contact/" || action.href === "/contact"
+    ? "/contact/#project-enquiry"
+    : action.href;
   const portrait = /about-resume|anas-resume/.test(image);
   const realProject = image.startsWith("/images/Portfolio/") || image.startsWith("/images/packslip/");
   const evidence = portrait || eyebrow === "Contact" ? null : portfolioEvidence(title, image, imageAlt);
@@ -42,7 +46,7 @@ export function PageHero({ eyebrow, title, description, image, imageAlt, label, 
     <p className="editorial-brief-note">Clear scope. Useful milestones. A considered handover.</p></>;
   return (
     <div className={`editorial-page-hero ${portrait ? "editorial-page-hero--portrait" : ""} ${eyebrow === "Contact" ? "editorial-page-hero--contact" : ""} ${evidence ? "editorial-page-hero--evidence" : ""}`}>
-      <div className="page-hero-primary"><p className="site-kicker">{eyebrow}</p><h1><TextReveal text={title} /></h1><p className="editorial-intro">{description}</p>{eyebrow !== "Contact" && <Link className="site-button mt-7" href={action.href}>{action.label} <ArrowUpRight size={17} /></Link>}</div>
+      <div className="page-hero-primary"><p className="site-kicker">{eyebrow}</p><h1><TextReveal text={title} /></h1><p className="editorial-intro">{description}</p>{eyebrow !== "Contact" && <Link className="site-button mt-7" href={actionHref}>{action.label} <ArrowUpRight size={17} /></Link>}</div>
       <aside className={cn("editorial-brief", evidence && "page-hero-evidence", visualClassName)} aria-label={`${eyebrow} overview`}>
         {evidence ? <>
           <figure className={`hero-evidence-figure hero-evidence-figure--${evidence.tone}`}>

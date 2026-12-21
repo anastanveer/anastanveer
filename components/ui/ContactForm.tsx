@@ -43,43 +43,19 @@ function SelectField({
   name: string;
   options: string[];
 }) {
-  const [open, setOpen] = useState(false);
-  const [value, setValue] = useState("");
-
   return (
     <Field label={label}>
-      <input type="hidden" name={name} value={value} readOnly />
-      <button
-        aria-expanded={open}
-        className={`${fieldClass} flex min-h-[58px] items-end justify-between pr-10 text-left`}
-        type="button"
-        onBlur={() => window.setTimeout(() => setOpen(false), 120)}
-        onClick={() => setOpen((current) => !current)}
+      <select
+        className={`${fieldClass} min-h-[58px] appearance-none pr-10`}
+        name={name}
+        defaultValue=""
       >
-        <span className={value ? "text-white light:text-slate-950" : "text-silver/62 light:text-slate-500"}>
-          {value || "Select"}
-        </span>
-      </button>
-      <ChevronDown className={`pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-silver/60 transition group-focus-within:text-cyan light:text-slate-500 ${open ? "rotate-180 text-cyan" : ""}`} size={18} />
-      {open ? (
-        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 overflow-hidden rounded-2xl border border-cyan/20 bg-[#080d16]/95 p-1.5 shadow-[0_22px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl light:border-blue-500/20 light:bg-white/95 light:shadow-[0_18px_45px_rgba(15,23,42,0.14)]">
-          {options.map((option) => (
-            <button
-              className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm text-silver/82 transition hover:bg-cyan/10 hover:text-white light:text-slate-700 light:hover:bg-blue-50 light:hover:text-slate-950"
-              key={option}
-              type="button"
-              onMouseDown={(event) => event.preventDefault()}
-              onClick={() => {
-                setValue(option);
-                setOpen(false);
-              }}
-            >
-              <span>{option}</span>
-              {value === option ? <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> : null}
-            </button>
-          ))}
-        </div>
-      ) : null}
+        <option className="bg-slate-950 text-white light:bg-white light:text-slate-950" value="">Select (optional)</option>
+        {options.map((option) => (
+          <option className="bg-slate-950 text-white light:bg-white light:text-slate-950" key={option} value={option}>{option}</option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-silver/60 transition group-focus-within:text-cyan light:text-slate-500" size={18} aria-hidden="true" />
     </Field>
   );
 }
@@ -215,7 +191,7 @@ export function ContactForm() {
         <Field label="Email address">
           <input className={fieldClass} placeholder="Email address" name="email" type="email" autoComplete="email" required />
         </Field>
-        <Field label="Phone / WhatsApp" className="md:col-span-2">
+        <Field label="Phone / WhatsApp (optional)" className="md:col-span-2">
           <input className={fieldClass} placeholder="Phone / WhatsApp" name="phone" type="tel" autoComplete="tel" />
         </Field>
       </div>
