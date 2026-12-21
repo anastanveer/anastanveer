@@ -38,7 +38,13 @@ export async function GET() {
     })
     .join("\n");
 
-  const lastBuildDate = published.length ? toRfc822(published[0].publishedAt) : new Date().toUTCString();
+  // Editing an existing article changes the feed even when no newer article is added.
+  // Use real content dates; scheduled edits and build time must not create freshness.
+  const lastContentChange = published
+    .flatMap((post) => [post.publishedAt, post.updatedAt])
+    .filter((date) => isPublished(date))
+    .sort(compareNewestFirst)[0];
+  const lastBuildDate = lastContentChange ? toRfc822(lastContentChange) : null;
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"
@@ -51,7 +57,7 @@ export async function GET() {
     <link>${absoluteUrl("/blog/")}</link>
     <description>Web development insights for Dubai, UAE, UK and Canadian businesses — Laravel, WordPress, Shopify, performance and SEO.</description>
     <language>en</language>
-    <lastBuildDate>${lastBuildDate}</lastBuildDate>
+    ${lastBuildDate ? `<lastBuildDate>${lastBuildDate}</lastBuildDate>` : ""}
     <atom:link href="${absoluteUrl("/feed.xml")}" rel="self" type="application/rss+xml"/>
     <generator>Anas Tanveer Portfolio — Next.js</generator>
     <managingEditor>info@anastanveer.com (Anas Tanveer)</managingEditor>

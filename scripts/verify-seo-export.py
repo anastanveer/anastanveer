@@ -1,5 +1,8 @@
 """Check the static SEO contract after npm run build (Python standard library)."""
 import json
+import os
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -103,6 +106,29 @@ for item in rss_items:
     assert guid and guid.rstrip("/") == link.rstrip("/"), (link, "RSS permalink target mismatch")
     if link in rss_guid_baseline:
         assert guid == rss_guid_baseline[link], (link, "Existing RSS reader identity changed")
+
+# A revision to an older article must advance the feed's channel date without
+# changing its publication date or reader identity. Compare against the actual
+# exported article metadata so a feed sorted by publication alone cannot pass.
+def content_date(value):
+    if len(value) == 10:
+        value += "T00:00:00+04:00"
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+build_now = datetime.fromisoformat(os.environ["SITE_BUILD_NOW"].replace("Z", "+00:00")) if os.environ.get("SITE_BUILD_NOW") else datetime.now(timezone.utc)
+if build_now.tzinfo is None:
+    build_now = build_now.replace(tzinfo=timezone.utc)
+content_dates = []
+for link in rss_links:
+    article_page = pages[urlsplit(link).path]
+    nodes = [node for schema in article_page.schemas for node in schema.get("@graph", [schema])]
+    article = next(node for node in nodes if node.get("@type") in ("Article", "BlogPosting"))
+    content_dates.extend(date for key in ("datePublished", "dateModified")
+                         if article.get(key) and (date := content_date(article[key])) <= build_now)
+if content_dates:
+    assert parsedate_to_datetime(rss.findtext("./channel/lastBuildDate")) == max(content_dates), "RSS channel date ignores a published article revision"
+else:
+    assert rss.find("./channel/lastBuildDate") is None, "Empty feed must not invent freshness"
 
 for path, page in pages.items():
     nodes = [item for schema in page.schemas for item in schema.get("@graph", [schema])]
