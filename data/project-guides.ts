@@ -22,7 +22,8 @@ export const projectGuides: Record<string, ProjectGuide> = {
     ],
     example: { label: "Illustrative acceptance scenario", text: "For a quotation SaaS, a member of Company A creates a draft, a manager approves it and the customer receives one notification. Company B cannot view it. A failed notification is visible to the operator and can be retried without creating a second quotation. This is a planning example, not a claimed customer result." },
     brief: ["First customer and workflow:", "Account boundary and user roles:", "Trial, billing and cancellation rules:", "Background jobs and failure handling:", "Acceptance scenarios and reviewer:", "Ownership, hosting and ongoing budget:"],
-    proof: { label: "Review Laravel development services", href: "/laravel-developer-dubai/" }
+    proof: { label: "Review Laravel development services", href: "/laravel-developer-dubai/" },
+    reference: { label: "Explore SaaS development for your project", href: "/saas-developer-dubai/" }
   },
   "dashboard-development-dubai": {
     title: "Define a dashboard your team can accept",
