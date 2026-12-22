@@ -1,0 +1,7 @@
+import_row,account_id,source_order_id,status,order_value_aed,completed_at,expected_included,reason
+1,A,ORD-101,completed,120,2026-12-10T10:00:00+04:00,yes,Unique completed order for Account A in December 2026 Asia/Dubai
+2,A,ORD-101,completed,120,2026-12-10T10:00:00+04:00,no,Repeated source identity from a retry
+3,A,ORD-102,cancelled,80,,no,Cancelled order
+4,A,ORD-103,pending,45,,no,Pending order
+5,B,ORD-201,completed,200,2026-12-12T10:00:00+04:00,no,Another account
+6,A,ORD-104,completed,70,2026-12-31T20:10:00Z,no,1 January 2027 in Asia/Dubai outside December reporting period

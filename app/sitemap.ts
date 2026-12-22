@@ -23,7 +23,7 @@ const pageUpdates: Record<string, string> = {
   "/": "2026-12-15",
   "/services": "2026-12-12",
   "/ai-automation-dubai": "2026-12-15",
-  "/dashboard-development-dubai": "2026-12-22",
+  "/dashboard-development-dubai": "2026-12-23",
   "/work": "2026-12-15",
   "/portfolio": "2026-12-15",
   "/case-studies": "2026-12-15",
