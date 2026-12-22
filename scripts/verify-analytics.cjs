@@ -42,6 +42,13 @@ function load(file, overrides={}) {
 cache.config = load('lib/analytics-config.ts');
 const analytics = load('lib/analytics.ts');
 cache['@/lib/analytics'] = analytics;
+const initialEvents = calls.length;
+analytics.trackDashboardBriefExport('copy');
+analytics.trackDashboardBriefExport('copy');
+check(calls.length === initialEvents + 1 && calls.at(-1)[1] === 'planning_brief_export', 'Brief export is deduplicated engagement, not a lead');
+check(calls.at(-1)[2].asset_name === 'dashboard_brief' && calls.at(-1)[2].export_format === 'copy', 'Brief export sends fixed labels only');
+analytics.trackDashboardBriefExport('txt');
+check(calls.length === initialEvents + 2 && calls.at(-1)[2].export_format === 'txt', 'Download has a distinct fixed export format');
 function click(href, options={}) {
   const link = options.link || new Anchor(href);
   const child = new Element(); child.anchor = link;
@@ -121,6 +128,7 @@ check(privateStorage.dataLayer.length===0,'QA campaign remains suppressed when b
 const savedLocation=window.location;
 window.location=new URL('https://anastanveer.com/contact/?utm_source=analytics_qa');
 const qaEvents=calls.length;analytics.trackLead('project_enquiry',{ok:true},{success:true});
+clock += 2000;analytics.trackDashboardBriefExport('copy');
 check(calls.length===qaEvents,'Successful QA submissions are not production conversion events');
 window.location=savedLocation;
 window['ga-disable-G-3DEZL0WXWD']=true;analytics.trackLead('project_enquiry',{ok:true},{success:true});

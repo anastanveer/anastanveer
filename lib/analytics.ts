@@ -7,6 +7,7 @@ type AnalyticsWindow = Window & {
 const successfulReceipts = new WeakSet<object>();
 const handledClicks = new WeakSet<Event>();
 const lastActivation = new WeakMap<Element, number>();
+const lastBriefExport = new Map<string, number>();
 
 function event(name: string, params: Record<string, string>): boolean {
   if (typeof window === "undefined") return false;
@@ -44,6 +45,14 @@ function event(name: string, params: Record<string, string>): boolean {
 export function trackLead(formName: FormName, response: { ok: boolean }, result: { success?: unknown }) {
   if (response.ok !== true || result.success !== true || successfulReceipts.has(response)) return;
   if (event("generate_lead", { form_name: formName })) successfulReceipts.add(response);
+}
+
+// Asset engagement only: never an enquiry, and never includes the brief contents.
+export function trackDashboardBriefExport(format: "copy" | "txt") {
+  const now = Date.now();
+  const previous = lastBriefExport.get(format);
+  if (previous !== undefined && now - previous < 1500) return;
+  if (event("planning_brief_export", { asset_name: "dashboard_brief", export_format: format })) lastBriefExport.set(format, now);
 }
 
 export function trackLinkActivation(activation: MouseEvent) {

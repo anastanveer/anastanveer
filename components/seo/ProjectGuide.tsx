@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projectGuides } from "@/data/project-guides";
+import { DashboardBriefBuilder } from "@/components/seo/DashboardBriefBuilder";
 
 export function ProjectGuide({ slug }: { slug: string }) {
   const guide = projectGuides[slug];
@@ -29,6 +30,7 @@ export function ProjectGuide({ slug }: { slug: string }) {
         <pre className="mt-4 whitespace-pre-wrap break-words font-sans text-sm leading-8 text-silver/80 light:text-slate-700">{guide.brief.join("\n")}</pre>
         <p className="mt-3 text-xs leading-6 text-silver/70 light:text-slate-600">Start with public URLs and anonymised examples. Private access can be arranged after the initial discussion.</p>
       </details>
+      {slug === "dashboard-development-dubai" && <DashboardBriefBuilder />}
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <Link className="site-button" href="/contact/#project-enquiry">Discuss your project <ArrowUpRight size={16} aria-hidden="true" /></Link>
         <Link className="text-sm font-semibold text-cyan underline underline-offset-4 light:text-blue-700" href={guide.proof.href}>{guide.proof.label}</Link>
