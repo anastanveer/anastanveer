@@ -1098,8 +1098,8 @@ export function siteJsonLd() {
     name: "ARS Developer Ltd",
     alternateName: "Anas Tanveer UK Web Developer",
     url: "https://arsdeveloper.co.uk",
-    telephone: "+447478034328",
-    email: "info@anastanveer.com",
+    telephone: "+971542435418",
+    email: "info@arsdeveloper.co.uk",
     priceRange: "££",
     address: {
       "@type": "PostalAddress",
