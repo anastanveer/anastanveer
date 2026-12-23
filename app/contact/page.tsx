@@ -50,12 +50,19 @@ export default function ContactPage() {
             <p className="text-sm font-semibold text-emerald light:text-emerald-700">Currently available for new projects</p>
             <span className="hidden text-silver/30 light:text-slate-300 sm:block">|</span>
             <span className="flex items-center gap-2 text-sm text-silver/62 light:text-slate-500">
-              <Clock size={14} /> Usually replies within 4 hours
+              <Clock size={14} /> Scope agreed before work starts
             </span>
           </div>
-
-
-
+          <section aria-labelledby="project-next-steps-title" className="mt-6 rounded-2xl border border-white/15 p-5 text-white light:border-slate-200 light:text-slate-950 md:p-6">
+            <h2 id="project-next-steps-title" className="font-display text-xl font-semibold">A clear first step for your project</h2>
+            <ol className="mt-4 grid list-decimal gap-5 pl-5 text-base leading-relaxed lg:grid-cols-3 lg:gap-8">
+              <li><strong>Send one problem.</strong> Describe the current platform, what is manual or broken, and the outcome you need. An approximate budget and target date help establish fit.</li>
+              <li><strong>Confirm the first milestone.</strong> We discuss scope, access, deliverables, exclusions and the checks that show the work is ready.</li>
+              <li><strong>Review the written proposal.</strong> Confirm pricing, dependencies, source ownership and support before development starts. Third-party costs are identified separately.</li>
+            </ol>
+            <p className="mt-4 text-sm leading-relaxed text-silver/75 light:text-slate-600">For the first message, use an anonymised description. Keep passwords, customer records and confidential documents out of the enquiry form.</p>
+            <a href="#project-enquiry" className="site-text-link mt-3 inline-flex min-h-11 items-center">Send a project enquiry <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </section>
           <section id="hiring-enquiries" aria-labelledby="hiring-enquiries-title" className="premium-card glass mt-6 rounded-2xl p-5 text-white light:text-slate-950">
             <h2 id="hiring-enquiries-title" className="font-display text-xl font-semibold">Hiring for your team?</h2>
             <p className="mt-2 text-base leading-relaxed">Review my CV and project experience, then email the role, employment type, location or remote arrangement, and your interview process. Client projects can use the project enquiry form below.</p>

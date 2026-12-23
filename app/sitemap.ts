@@ -20,7 +20,7 @@ const pageUpdates: Record<string, string> = {
   "/web-developer-canada": "2026-12-21",
   "/laravel-developer-uk": "2026-12-21",
   "/web-developer-uae": "2026-12-09",
-  "/": "2026-12-15",
+  "/": "2026-12-23",
   "/services": "2026-12-12",
   "/ai-automation-dubai": "2026-12-15",
   "/dashboard-development-dubai": "2026-12-23",
@@ -33,7 +33,7 @@ const pageUpdates: Record<string, string> = {
   "/hire-laravel-developer": "2026-12-09",
   "/web-developer-pakistan": "2026-12-09",
   "/freelance-web-developer-dubai": "2026-12-12",
-  "/contact": "2026-12-20",
+  "/contact": "2026-12-23",
   "/resume": "2026-12-20",
 };
 

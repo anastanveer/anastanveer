@@ -28,6 +28,30 @@ import { compareNewestFirst, isPublished } from "@/lib/publishing";
 import { jsonLdForPage, faqSchema } from "@/lib/seo";
 const homeFaqs = homeFaqItems.map(({q,a}) => ({question:q,answer:a}));
 
+const projectStarts = [
+  {
+    title: "Improve an existing Laravel application",
+    problem: "A broken feature, an unreliable integration or a release that needs a clear owner.",
+    firstStep: "Agree the issue to reproduce, the access needed and acceptance checks for the first fix.",
+    href: "/laravel-developer-dubai/",
+    label: "Explore Laravel support",
+  },
+  {
+    title: "Bring business reports into one dashboard",
+    problem: "Your team is copying figures between spreadsheets or questioning which report is correct.",
+    firstStep: "Choose one report, its source records and the totals that must reconcile before expanding the build.",
+    href: "/dashboard-development-dubai/#dashboard-acceptance-example",
+    label: "Try the dashboard example",
+  },
+  {
+    title: "Improve a Shopify fulfilment workflow",
+    problem: "Packing, order documents or app limits are adding manual steps to the store operation.",
+    firstStep: "Map the current order-to-fulfilment flow and agree the theme, app or custom integration work it needs.",
+    href: "/shopify-app-development/",
+    label: "Explore Shopify workflow development",
+  },
+];
+
 const popularServiceLinks: Array<{ label: string; href: string }> = [
   { label: "Custom Software Development", href: "/custom-software-development/" },
   { label: "Fix an AI-Built Website", href: "/fix-ai-generated-website/" },
@@ -65,6 +89,26 @@ export default function HomePage() {
     <JsonLd data={faqSchema(homeFaqs)} id="faq-json-ld" />
     <Hero />
     <TrustBar />
+    <section className="section-pad pt-0" aria-labelledby="project-starts-title">
+      <div className="site-container">
+        <p className="site-kicker">Start with one business problem</p>
+        <h2 id="project-starts-title" className="mt-3 font-display text-3xl text-white light:text-slate-950 md:text-4xl">What would you like to improve first?</h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-silver/80 light:text-slate-600">Work directly with a Dubai-based developer. Start with a defined first milestone, then expand when the workflow, ownership and costs are clear.</p>
+        <div className="mt-6 grid gap-5 lg:grid-cols-3">
+          {projectStarts.map((start) => <article key={start.href} className="flex h-full flex-col rounded-2xl border border-white/15 bg-white/[0.025] p-5 light:border-slate-200 light:bg-white md:p-6">
+            <h3 className="font-display text-xl font-semibold text-white light:text-slate-950">{start.title}</h3>
+            <p className="mt-3 text-base leading-relaxed text-silver/80 light:text-slate-600">{start.problem}</p>
+            <p className="mb-4 mt-4 text-sm leading-relaxed text-silver/75 light:text-slate-600"><strong className="text-white light:text-slate-950">First milestone:</strong> {start.firstStep}</p>
+            <Link prefetch={false} href={start.href} className="site-text-link mt-auto inline-flex min-h-11 items-center gap-2">{start.label}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </article>)}
+        </div>
+        <div className="mt-5 text-sm leading-relaxed text-silver/75 light:text-slate-600">
+          <p>Have a different project?</p>
+          <Link href="/contact/#project-enquiry" className="site-text-link inline-flex min-h-11 items-center">Send the problem and desired outcome</Link>
+          <p>Pricing and timelines are agreed against the scope; third-party subscriptions are identified separately.</p>
+        </div>
+      </div>
+    </section>
     <div className="home-depth-story" data-section-design="material-2026-12-09">
     <section className="section-pad editorial-work work-chapter" id="selected-work">
       <div className="site-container">
