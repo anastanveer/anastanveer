@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 // Unknown modification dates are omitted rather than assigning false freshness.
 const pageUpdates: Record<string, string> = {
   "/custom-software-development": "2026-12-04",
-  "/laravel-developer-dubai": "2026-12-09",
+  "/laravel-developer-dubai": "2026-12-23",
   "/erp-development-uae": "2026-12-12",
   "/crm-development-dubai": "2026-12-04",
   "/fix-ai-generated-website": "2026-12-04",
@@ -27,7 +27,7 @@ const pageUpdates: Record<string, string> = {
   "/work": "2026-12-15",
   "/portfolio": "2026-12-15",
   "/case-studies": "2026-12-15",
-  "/fullstack-developer-dubai": "2026-12-21",
+  "/fullstack-developer-dubai": "2026-12-23",
   "/wordpress-developer-dubai": "2026-12-21",
   "/shopify-developer-dubai": "2026-12-09",
   "/hire-laravel-developer": "2026-12-09",

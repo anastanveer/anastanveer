@@ -31,6 +31,7 @@ const upgrades: Record<string, IntentUpgrade> = {
       ]
     },
     decisionGuide: [
+      { need: "Backend-only Laravel maintenance or API work", approach: "Use the Laravel service when the interface is already covered. Keep this full-stack scope for a connected frontend and backend release.", href: "/laravel-developer-dubai/", label: "Laravel application and API work" },
       { need: "A reporting or operations application", approach: "Review the records, user roles and decisions the system must support before specifying screens.", href: "/case-studies/business-finance-dashboard-analytics/", label: "Review a business dashboard project" },
       { need: "An application that connects existing tools", approach: "Define data ownership, API permissions, mapping and error handling before implementation.", href: "/api-integration-services/", label: "API integration services" },
       { need: "A business website rather than a custom app", approach: "Compare the pages, content, enquiry journey and ongoing responsibilities before requesting a quote.", href: "/blog/website-cost-dubai-2026/", label: "Website cost and quote checklist" }
@@ -136,6 +137,7 @@ const upgrades: Record<string, IntentUpgrade> = {
     keywords: ["hire Laravel developer Dubai", "Laravel developer Dubai", "Laravel development Dubai", "Laravel maintenance Dubai", "Laravel API integration"],
     introAddition: "You can hire a Laravel developer for a defined application build, an API integration or maintenance of an existing platform. Start with one workflow, the current Laravel version, access arrangements and the acceptance checks that will prove the change works. The scope should identify discovery, implementation, testing and handover separately.",
     decisionGuide: [
+      { need: "A React interface and Laravel backend in one release", approach: "Choose a full-stack engagement when the same delivery must cover the user interface, backend and database. Agree one complete user journey and its acceptance checks.", href: "/fullstack-developer-dubai/", label: "Laravel and React full-stack development" },
       { need: "Fix or maintain an existing Laravel application", approach: "Review failing requests, logs, framework version and a staging copy before estimating changes.", href: "/hire-laravel-developer/", label: "Hire for existing Laravel work" },
       { need: "Connect a CRM, payment provider or external API", approach: "Define credentials ownership, data mapping, retries and error handling before integration.", href: "/api-integration-services/", label: "API integration services" },
       { need: "Build a new operational system", approach: "Map roles, records and approval rules, then test a small working release with the intended users.", href: "/custom-software-development/", label: "Custom software development" }
