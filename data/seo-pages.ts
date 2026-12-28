@@ -1601,7 +1601,7 @@ const existingSeoServicePages: SeoServicePage[] = [
       { question: "Do you write tests for Laravel applications?", answer: "Yes. All critical business logic receives feature and unit tests. Test coverage is agreed as part of the project scope — not an afterthought. For UK businesses, tested code reduces risk, makes onboarding new developers faster, and prevents regression bugs." }
     ],
     related: [
-      { label: "Web Developer UK", href: "/web-developer-uk" },
+      { label: "Web Developer UK", href: "/blog/web-developer-uk-cities-guide/" },
       { label: "Web Developer London", href: "/web-developer-london" },
       { label: "Laravel Developer Dubai", href: "/laravel-developer-dubai" },
       { label: "ERP Development UAE", href: "/erp-development-uae" },

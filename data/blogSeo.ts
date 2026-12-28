@@ -1313,7 +1313,7 @@ export const blogSeoContent: Record<string, BlogSeoContent> = {
       { label: "WordPress Developer Dubai", href: "/wordpress-developer-dubai" },
       { label: "WordPress Developer London", href: "/wordpress-developer-london" },
       { label: "WordPress Developer UK", href: "/wordpress-developer-uk" },
-      { label: "Web Developer UK", href: "/web-developer-uk" },
+      { label: "Web Developer UK", href: "/blog/web-developer-uk-cities-guide/" },
       { label: "Website Speed Optimisation Dubai", href: "/website-speed-optimization-dubai" },
       { label: "Hire a WordPress developer", href: "/contact" }
     ]
@@ -1423,7 +1423,7 @@ export const blogSeoContent: Record<string, BlogSeoContent> = {
       { label: "Freelance web developer Dubai", href: "/freelance-web-developer-dubai" },
       { label: "Web developer UAE", href: "/web-developer-uae" },
       { label: "Web Developer London", href: "/web-developer-london" },
-      { label: "Web Developer UK", href: "/web-developer-uk" },
+      { label: "Web Developer UK", href: "/blog/web-developer-uk-cities-guide/" },
       { label: "Web Developer Canada", href: "/web-developer-canada" },
       { label: "Web Developer Toronto", href: "/web-developer-toronto" },
       { label: "View full portfolio", href: "/portfolio" }
@@ -1471,7 +1471,7 @@ export const blogSeoContent: Record<string, BlogSeoContent> = {
     relatedLinks: [
       { label: "Services overview", href: "/services" },
       { label: "Pricing and engagement options", href: "/pricing" },
-      { label: "Web Developer UK", href: "/web-developer-uk" },
+      { label: "Web Developer UK", href: "/blog/web-developer-uk-cities-guide/" },
       { label: "Web Developer Canada", href: "/web-developer-canada" },
       { label: "Contact for a project brief", href: "/contact" }
     ]
@@ -2003,7 +2003,7 @@ export const blogSeoContent: Record<string, BlogSeoContent> = {
     relatedLinks: [
       { label: "Freelance Web Developer Dubai", href: "/freelance-web-developer-dubai" },
       { label: "Web Developer UAE", href: "/web-developer-uae" },
-      { label: "Freelance Web Developer UK", href: "/web-developer-uk" },
+      { label: "Freelance Web Developer UK", href: "/blog/web-developer-uk-cities-guide/" },
       { label: "Freelance Web Developer Canada", href: "/web-developer-canada" },
       { label: "Contact for a project", href: "/contact" }
     ]

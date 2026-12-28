@@ -168,7 +168,7 @@ export function CostEstimator() {
                 <MessageCircle size={16} /> Get exact quote on WhatsApp
               </a>
               <a
-                href="/contact"
+                href="/contact/"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-silver/85 transition hover:border-cyan/35 hover:text-cyan light:border-slate-200 light:bg-white light:text-slate-700"
               >
                 Send full brief
