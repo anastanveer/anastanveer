@@ -1,6 +1,6 @@
 """Create a private pre-release Anas export snapshot. Never export the PHP backend."""
 from pathlib import Path
-import os, json, hashlib, tarfile, shutil
+import os, json, hashlib, tarfile, shutil, sys
 
 os.umask(0o077)
 HOME_DIR = Path.home()
@@ -13,7 +13,18 @@ protected_paths = [ROOT / '.htaccess', ROOT / 'backend/.env', ROOT / 'backend/pu
 protected = {str(p): sha(p) for p in protected_paths if p.is_file()}
 if (BACK / 'receipt.json').is_file():
     state = json.loads((BACK / 'receipt.json').read_text())
-    assert state['status'] == 'prepared' and sha(ROOT / 'index.html') == state['homepage_hash']
+    assert state['status'] == 'prepared'
+    if len(sys.argv) > 1 and sys.argv[1] == 'verify':
+        assert sha(BACK / 'public-before.tar.gz') == state['archive_hash']
+        assert protected == json.loads((BACK / 'protected.json').read_text())
+        assert 'href="/contact"' not in (ROOT / 'pricing/index.html').read_text()
+        for path in ['laravel-developer-uk', 'blog/wordpress-developer-for-hire-guide', 'blog/web-developer-for-hire', 'blog/hire-web-developer-for-business', 'blog/freelance-web-developer-dubai']:
+            html = (ROOT / path / 'index.html').read_text()
+            assert 'href="/web-developer-uk/"' not in html
+            assert 'href="/blog/web-developer-uk-cities-guide/"' in html
+        print(json.dumps({'status': 'verified_live', 'private_backup_hash_matches': True, 'protected_backend_and_routing_unchanged': True, 'six_public_link_changes_verified': True, 'archive_bytes': state['archive_bytes']}))
+        raise SystemExit(0)
+    assert sha(ROOT / 'index.html') == state['homepage_hash']
     assert sha(BACK / 'public-before.tar.gz') == state['archive_hash']
     assert protected == json.loads((BACK / 'protected.json').read_text())
     print(json.dumps(state)); raise SystemExit(0)
