@@ -1,3 +1,9 @@
+## 2026-12-30 — Compatible contact-backend PHP security updates
+
+- Update the backend lockfile within the existing root requirements, including Laravel 12.78.0, EmailValidator 4.0.7 and Guzzle 7.19.2. Frontend, enquiry validation, recipients and environment are unchanged.
+- Add eight isolated contact-security regressions; ten backend tests / 48 assertions pass with array-only mail, mocked verification and no external requests. Updated locked production audit reports zero known advisories.
+- Publication uses an exact-lock production-only vendor archive, private isolated staging, route/bootstrap/platform checks, atomic directory exchange and guarded rollback. No database, key, frontend routing or SEO changes. The release receipt must confirm installed versions before marking this live. Evidence: owner audit outputs/security-hardening-2026-12-30.
+
 ## 2026-12-30 — Protect the private contact application directory
 
 - Deny direct access to the backend application with backend/.htaccess; retain the public entry point with the matching backend/public/.htaccess allow rule. Frontend root routing is unchanged; /api/contact keeps its existing contract.
