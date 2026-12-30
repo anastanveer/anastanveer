@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Snapshot only the authorised Anas public export
+      - name: Verify the scoped Anas release and retained private backup
         env:
           SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -37,4 +37,4 @@ jobs:
           printf '\n' >> "$key_file"
           ssh-keygen -y -f "$key_file" >/dev/null 2>&1
           cp deploy/namecheap-host-key.pub "$known_file"
-          ssh -i "$key_file" -p "$SSH_PORT" -o HostKeyAlias=owner-cpanel -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" python3 < .github/scripts/buyer_intent_backup.py
+          ssh -i "$key_file" -p "$SSH_PORT" -o HostKeyAlias=owner-cpanel -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" python3 - verify < .github/scripts/buyer_intent_backup.py
