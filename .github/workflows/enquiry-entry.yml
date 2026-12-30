@@ -1,0 +1,68 @@
+name: Owner requested Anas enquiry entry
+on:
+  push:
+    branches: [qa/anas-enquiry-entry-20261230]
+    paths:
+      - .github/workflows/enquiry-entry.yml
+      - .github/scripts/enquiry_entry.py
+      - .github/scripts/build_entry_zip.py
+permissions:
+  contents: read
+concurrency:
+  group: deploy-namecheap
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 83640064c16736d3a12cf7074f882b3e4bfa2389
+          path: candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Build reviewed source and verify SEO/privacy/design
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          npm ci
+          node scripts/verify-analytics.cjs
+          node scripts/check-recaptcha.cjs
+          npm run build
+          npm run typecheck
+          python3 scripts/verify-seo-export.py
+          python3 scripts/verify-analytics-export.py
+          node scripts/verify-design.cjs
+          python3 scripts/verify-design-export.py
+      - name: Bundle selected public documents and runtime files only
+        run: python3 .github/scripts/build_entry_zip.py
+      - name: Publish scoped static export with private rollback and backend guards
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: "21098"
+        run: |
+          set -euo pipefail
+          test "$SSH_USER" = "arsdojcg"
+          key_file="$RUNNER_TEMP/anas-wordpress-key"
+          known_file="$RUNNER_TEMP/anas-wordpress-hosts"
+          trap 'rm -f "$key_file" "$known_file"' EXIT
+          umask 077
+          if printf '%s' "$SSH_KEY" | grep -q 'BEGIN .*PRIVATE KEY'; then
+            printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$key_file"
+          else
+            printf '%s' "$SSH_KEY" | tr -d '[:space:]' | base64 -d > "$key_file"
+          fi
+          printf '\n' >> "$key_file"
+          ssh-keygen -y -f "$key_file" >/dev/null 2>&1
+          cp deploy/namecheap-host-key.pub "$known_file"
+          ssh -i "$key_file" -p "$SSH_PORT" -o HostKeyAlias=owner-cpanel -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" "test -d '/home/arsdojcg/seo-fix-backups' && test ! -e '/home/arsdojcg/seo-fix-backups/20261230-anas-entry.zip'"
+          scp -i "$key_file" -P "$SSH_PORT" -o HostKeyAlias=owner-cpanel -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$RUNNER_TEMP/enquiry-entry.zip" "$SSH_USER@$SSH_HOST:/home/arsdojcg/seo-fix-backups/20261230-anas-entry.zip"
+          digest="$(sha256sum "$RUNNER_TEMP/enquiry-entry.zip" | cut -d ' ' -f 1)"
+          ssh -i "$key_file" -p "$SSH_PORT" -o HostKeyAlias=owner-cpanel -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" python3 - "$digest" < .github/scripts/enquiry_entry.py
