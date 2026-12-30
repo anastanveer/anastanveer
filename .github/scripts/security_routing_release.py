@@ -26,4 +26,11 @@ code=r"require '/home/arsdojcg/anastanveer.com/backend/vendor/autoload.php'; $ap
 r=subprocess.run(['/usr/local/bin/php','-r',code],stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True)
 if r.returncode==0:result['backend_flags']=json.loads(r.stdout)
 else:result['backend_flags']={'status':'unverified'}
+saved=Path('/home/arsdojcg/seo-fix-backups/20261230-anas-private-backend-v2/prepared.json')
+if saved.is_file():
+ before=json.loads(saved.read_text())['protected'];changed=[]
+ for name,expected in before.items():
+  path=Path(name);current=hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+  if current!=expected:changed.append({'path':name,'before_sha256':expected,'current_sha256':current})
+ result['prior_protected_differences']=changed
 print(json.dumps(result))
