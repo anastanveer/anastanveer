@@ -30,7 +30,9 @@ def parse(doc):
 
 def run(args,cwd,env=None):
  r=subprocess.run(args,cwd=str(cwd),env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True)
- assert r.returncode==0,'Private PHP/runtime check failed; output withheld: '+str(args[1:2])
+ if r.returncode!=0 and BACK.exists():
+  diagnostic=BACK/'last-runtime-error.txt';diagnostic.write_text(r.stdout+'\n'+r.stderr);os.chmod(str(diagnostic),0o600)
+ assert r.returncode==0,'Private PHP/runtime check failed; output retained privately: '+str(args[1:2])
  return r.stdout
 def runtime(root,env=None):
  code="require "+repr(str(root/'vendor/autoload.php'))+"; $app=require "+repr(str(root/'bootstrap/app.php'))+"; $app->make(Illuminate\\Contracts\\Console\\Kernel::class)->bootstrap(); echo json_encode(['production'=>$app->environment('production'),'debug'=>(bool)config('app.debug'),'config_cached'=>$app->configurationIsCached(),'cache'=>config('cache.default'),'session'=>config('session.driver'),'laravel'=>Illuminate\\Foundation\\Application::VERSION]);"
@@ -43,7 +45,7 @@ def tree(root):
  return {str(p.relative_to(root)):sha(p.read_bytes()) for p in root.rglob('*') if p.is_file()}
 def protected():
  paths=[APP/'.env',APP/'composer.json',APP/'artisan',WEB/'.htaccess',WEB/'index.php',WEB/'robots.txt',WEB/'sitemap.xml',APP/'.htaccess',APP/'public/.htaccess']
- for folder in ['app','config','routes','resources']:
+ for folder in ['app','config','routes','resources','database/content']:
   paths.extend(p for p in (APP/folder).rglob('*') if p.is_file())
  paths.extend(p for p in (APP/'bootstrap').rglob('*') if p.is_file() and 'cache' not in p.relative_to(APP/'bootstrap').parts)
  for folder in SPEC['asset_dirs']:
@@ -98,6 +100,8 @@ new_lock=(CAND/'composer.lock').read_bytes();assert sha(new_lock)==SPEC['after_l
 new_versions=versions(CAND);assert new_versions==SPEC['production_versions'],'Installed production packages differ from reviewed lock'
 candidate_tree=tree(CAND/'vendor')
 for name in ['app','config','routes','resources']:(CAND/name).symlink_to(APP/name,target_is_directory=True)
+if (APP/'database/content').is_dir():
+ (CAND/'database').mkdir();(CAND/'database/content').symlink_to(APP/'database/content',target_is_directory=True)
 (CAND/'composer.json').write_bytes((APP/'composer.json').read_bytes());(CAND/'artisan').write_bytes((APP/'artisan').read_bytes())
 (CAND/'bootstrap/cache').mkdir(parents=True)
 for p in (APP/'bootstrap').iterdir():
