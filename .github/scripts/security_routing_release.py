@@ -1,8 +1,8 @@
 """Deny private application directories, preserving the existing public entry point."""
 from pathlib import Path
-import base64,hashlib,json,os,urllib.request,urllib.error
-ROOT=Path('/home/arsdojcg/anastanveer.com');BACK=Path('/home/arsdojcg/seo-fix-backups/20261230-anas-private-backend')
-SPECS={'backend/public/.htaccess': {'before_sha256': 'b7e379c77639fd56144947dbae84c84eb466d9c686ea81f2f013ae85421da923', 'after_sha256': 'cf9eb25dbe2ee251647d959f80bc6ccd5903dcbf7d6638d61735b5fffab3cc23'}, 'backend/.htaccess': {'before_sha256': None, 'after_sha256': '8508593bb654b06b46714536e11a6b446cbb35b28bcffbf97e17d7e247782793'}};PAYLOADS={'backend/public/.htaccess': 'IyBUaGlzIGlzIHRoZSBwdWJsaWMgZW50cnkgcG9pbnQ7IHRoZSBwYXJlbnQgYXBwbGljYXRpb24gZGlyZWN0b3J5IGlzIHByaXZhdGUuClJlcXVpcmUgYWxsIGdyYW50ZWQKCjxJZk1vZHVsZSBtb2RfcmV3cml0ZS5jPgogICAgPElmTW9kdWxlIG1vZF9uZWdvdGlhdGlvbi5jPgogICAgICAgIE9wdGlvbnMgLU11bHRpVmlld3MgLUluZGV4ZXMKICAgIDwvSWZNb2R1bGU+CgogICAgUmV3cml0ZUVuZ2luZSBPbgoKICAgICMgSGFuZGxlIEF1dGhvcml6YXRpb24gSGVhZGVyCiAgICBSZXdyaXRlQ29uZCAle0hUVFA6QXV0aG9yaXphdGlvbn0gLgogICAgUmV3cml0ZVJ1bGUgLiogLSBbRT1IVFRQX0FVVEhPUklaQVRJT046JXtIVFRQOkF1dGhvcml6YXRpb259XQoKICAgICMgSGFuZGxlIFgtWFNSRi1Ub2tlbiBIZWFkZXIKICAgIFJld3JpdGVDb25kICV7SFRUUDp4LXhzcmYtdG9rZW59IC4KICAgIFJld3JpdGVSdWxlIC4qIC0gW0U9SFRUUF9YX1hTUkZfVE9LRU46JXtIVFRQOlgtWFNSRi1Ub2tlbn1dCgogICAgIyBSZWRpcmVjdCBUcmFpbGluZyBTbGFzaGVzIElmIE5vdCBBIEZvbGRlci4uLgogICAgUmV3cml0ZUNvbmQgJXtSRVFVRVNUX0ZJTEVOQU1FfSAhLWQKICAgIFJld3JpdGVDb25kICV7UkVRVUVTVF9VUkl9ICguKykvJAogICAgUmV3cml0ZVJ1bGUgXiAlMSBbTCxSPTMwMV0KCiAgICAjIFNlbmQgUmVxdWVzdHMgVG8gRnJvbnQgQ29udHJvbGxlci4uLgogICAgUmV3cml0ZUNvbmQgJXtSRVFVRVNUX0ZJTEVOQU1FfSAhLWQKICAgIFJld3JpdGVDb25kICV7UkVRVUVTVF9GSUxFTkFNRX0gIS1mCiAgICBSZXdyaXRlUnVsZSBeIGluZGV4LnBocCBbTF0KPC9JZk1vZHVsZT4K', 'backend/.htaccess': 'IyBLZWVwIGFwcGxpY2F0aW9uIHNvdXJjZSwgY29uZmlndXJhdGlvbiwgc3RvcmFnZSBhbmQgZGF0YWJhc2VzIHByaXZhdGUuCiMgVGhlIGV4aXN0aW5nIHB1YmxpYy8gZGlyZWN0b3J5IGV4cGxpY2l0bHkgcGVybWl0cyBpdHMgd2ViIGVudHJ5IHBvaW50LgpSZXF1aXJlIGFsbCBkZW5pZWQK'}
+import base64,hashlib,json,os,urllib.request,urllib.error,time
+ROOT=Path('/home/arsdojcg/anastanveer.com');BACK=Path('/home/arsdojcg/seo-fix-backups/20261230-anas-private-backend-v2')
+SPECS={'backend/public/.htaccess': {'before_sha256': 'b7e379c77639fd56144947dbae84c84eb466d9c686ea81f2f013ae85421da923', 'after_sha256': '9a3b3465365bbcb8d98ce52129642d0dc81303dd009f236d7bbb709c51c1d2b4'}, 'backend/.htaccess': {'before_sha256': None, 'after_sha256': '4c0315900bc88e56eeb046e2b541b603da47b4ac5afcb4c17a4e8dc46f791540'}};PAYLOADS={'backend/public/.htaccess': 'IyBUaGlzIGlzIHRoZSBwdWJsaWMgZW50cnkgcG9pbnQ7IHRoZSBwYXJlbnQgYXBwbGljYXRpb24gZGlyZWN0b3J5IGlzIHByaXZhdGUuCk9yZGVyIGRlbnksYWxsb3cKQWxsb3cgZnJvbSBhbGwKCjxJZk1vZHVsZSBtb2RfcmV3cml0ZS5jPgogICAgPElmTW9kdWxlIG1vZF9uZWdvdGlhdGlvbi5jPgogICAgICAgIE9wdGlvbnMgLU11bHRpVmlld3MgLUluZGV4ZXMKICAgIDwvSWZNb2R1bGU+CgogICAgUmV3cml0ZUVuZ2luZSBPbgoKICAgICMgSGFuZGxlIEF1dGhvcml6YXRpb24gSGVhZGVyCiAgICBSZXdyaXRlQ29uZCAle0hUVFA6QXV0aG9yaXphdGlvbn0gLgogICAgUmV3cml0ZVJ1bGUgLiogLSBbRT1IVFRQX0FVVEhPUklaQVRJT046JXtIVFRQOkF1dGhvcml6YXRpb259XQoKICAgICMgSGFuZGxlIFgtWFNSRi1Ub2tlbiBIZWFkZXIKICAgIFJld3JpdGVDb25kICV7SFRUUDp4LXhzcmYtdG9rZW59IC4KICAgIFJld3JpdGVSdWxlIC4qIC0gW0U9SFRUUF9YX1hTUkZfVE9LRU46JXtIVFRQOlgtWFNSRi1Ub2tlbn1dCgogICAgIyBSZWRpcmVjdCBUcmFpbGluZyBTbGFzaGVzIElmIE5vdCBBIEZvbGRlci4uLgogICAgUmV3cml0ZUNvbmQgJXtSRVFVRVNUX0ZJTEVOQU1FfSAhLWQKICAgIFJld3JpdGVDb25kICV7UkVRVUVTVF9VUkl9ICguKykvJAogICAgUmV3cml0ZVJ1bGUgXiAlMSBbTCxSPTMwMV0KCiAgICAjIFNlbmQgUmVxdWVzdHMgVG8gRnJvbnQgQ29udHJvbGxlci4uLgogICAgUmV3cml0ZUNvbmQgJXtSRVFVRVNUX0ZJTEVOQU1FfSAhLWQKICAgIFJld3JpdGVDb25kICV7UkVRVUVTVF9GSUxFTkFNRX0gIS1mCiAgICBSZXdyaXRlUnVsZSBeIGluZGV4LnBocCBbTF0KPC9JZk1vZHVsZT4K', 'backend/.htaccess': 'IyBLZWVwIGFwcGxpY2F0aW9uIHNvdXJjZSwgY29uZmlndXJhdGlvbiwgc3RvcmFnZSBhbmQgZGF0YWJhc2VzIHByaXZhdGUuCiMgVGhlIGV4aXN0aW5nIHB1YmxpYy8gZGlyZWN0b3J5IGV4cGxpY2l0bHkgcGVybWl0cyBpdHMgd2ViIGVudHJ5IHBvaW50LgpPcmRlciBkZW55LGFsbG93CkRlbnkgZnJvbSBhbGwK'}
 ORDER=['backend/public/.htaccess','backend/.htaccess']
 sha=lambda x:hashlib.sha256(x).hexdigest()
 def read(path,head=False):
@@ -56,7 +56,14 @@ try:
   assert (sha(old) if old is not None else None)==SPECS[rel]['before_sha256']
   atomic(p,candidates[rel],modes[rel]);changed.append(rel)
  after={p:read(p) for p in paths};assert before==after,'Existing public/API behavior changed'
- denied={p:read(p,True)['status'] for p in ['/backend/database/database.sqlite','/backend/routes/web.php','/backend/config/app.php','/backend/storage/','/backend/']}
+ private_paths=['/backend/database/database.sqlite','/backend/routes/web.php','/backend/config/app.php','/backend/storage/','/backend/']
+ deadline=time.monotonic()+45
+ while True:
+  denied={p:read(p,True)['status'] for p in private_paths}
+  if all(v in [403,404] for v in denied.values()):break
+  if time.monotonic()>=deadline:break
+  assert read('/api/contact')==before['/api/contact'],'Contact route changed while access rules propagate'
+  time.sleep(2)
  print(json.dumps({'private_head_statuses':denied}))
  assert all(v in [403,404] for v in denied.values()),'Private directory not denied'
  assert protected()==state
