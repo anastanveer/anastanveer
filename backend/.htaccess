@@ -1,0 +1,4 @@
+# Keep application source, configuration, storage and databases private.
+# The existing public/ directory explicitly permits its web entry point.
+Order deny,allow
+Deny from all

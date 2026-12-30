@@ -1,3 +1,9 @@
+## 2026-12-30 — Protect the private contact application directory
+
+- Deny direct access to the backend application with backend/.htaccess; retain the public entry point with the matching backend/public/.htaccess allow rule. Frontend root routing is unchanged; /api/contact keeps its existing contract.
+- Validation: real Apache/TLS fixture preserves eight public/API routes and denies nine private/encoded-case variants; 178-page production export and sitemap preserved; TypeScript passes. Live guarded publication preserves seven public/API paths and denies five private HEAD paths. No private file body, real form or analytics submission.
+- Release: two exact file hashes, private originals and scoped rollback. Integrity checks exclude generated PHP error logs only; source, configuration, frontend rules and environment are unchanged. Evidence: owner audit outputs/security-hardening-2026-12-30.
+
 ## 2026-12-30 — Buyer-focused dashboard overview and real modification dates
 
 - Existing dashboard page: replace only the repeated overview opener with a concrete reporting-discrepancy brief; original hero, WordPress overview, metadata, schema and contact links preserved.
