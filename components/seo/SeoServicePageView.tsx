@@ -157,6 +157,12 @@ const brandLabels: Record<string, string> = {
 };
 
 export function SeoServicePageView({ page }: { page: SeoServicePage }) {
+  const overviewIntro = page.slug === "wordpress-developer-dubai"
+    ? [
+        "Does your WordPress form say “sent” while your inbox stays empty? Share the public page URL, what happened and when you last received an enquiry. Please leave out passwords and customer details. I’ll explain how to check the form, email delivery and CRM routing before recommending a repair.",
+        ...page.intro.slice(1)
+      ]
+    : page.intro;
   const path = `/${page.slug}`;
   const heads = serviceHeadings(page.navLabel, page.slug);
   const depth = serviceDepth[page.slug] ?? [];
@@ -231,7 +237,7 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
               <div className="relative">
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan">Service overview</p>
                 <div className="service-intro mt-5 space-y-5 text-base leading-8 text-silver/76 light:text-slate-600">
-                  {page.intro.map((paragraph) => (
+                  {overviewIntro.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
