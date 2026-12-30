@@ -1,3 +1,10 @@
+## 2026-12-30 — Buyer-focused dashboard overview and real modification dates
+
+- Existing dashboard page: replace only the repeated overview opener with a concrete reporting-discrepancy brief; original hero, WordPress overview, metadata, schema and contact links preserved.
+- Sitemap: date the dashboard update and the separately verified WordPress update to their actual 30 December revision, without changing URLs.
+- Validation: production build and TypeScript; 178-page semantic preservation; SEO/internal-link/tracking/privacy checks; six isolated phone/tablet/desktop JS-on/off dashboard-to-contact scenarios. No form submission or real tracking event.
+- Risk: shared template, exact-slug branch only. No new dependency, route, form, script, price or style. Rollback: focused revert after checking later source drift; private export backup before publication. Report: outputs/buyer-intent-release-2026-12-30 in the owner audit workspace.
+
 ## 2026-12-18 — Finish audited descriptions and preserve a legacy pricing link
 
 - Supply five complete, individually written descriptions for Home, Laravel UK, Contact, Resume and the UK hiring guide; preserve current titles, canonicals, indexing rules, schema and all visual content. Other descriptions retain the existing formatter.

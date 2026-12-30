@@ -162,7 +162,12 @@ export function SeoServicePageView({ page }: { page: SeoServicePage }) {
         "Does your WordPress form say “sent” while your inbox stays empty? Share the public page URL, what happened and when you last received an enquiry. Please leave out passwords and customer details. I’ll explain how to check the form, email delivery and CRM routing before recommending a repair.",
         ...page.intro.slice(1)
       ]
-    : page.intro;
+    : page.slug === "dashboard-development-dubai"
+      ? [
+          "Does your dashboard disagree with the spreadsheet or report your team trusts? Share the metric, source systems and a fictional or anonymised example of the difference. I can help define which records count, who should see them and how the first release can be checked before quoting the build.",
+          ...page.intro.slice(1)
+        ]
+      : page.intro;
   const path = `/${page.slug}`;
   const heads = serviceHeadings(page.navLabel, page.slug);
   const depth = serviceDepth[page.slug] ?? [];
