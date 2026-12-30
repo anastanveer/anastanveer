@@ -22,7 +22,7 @@ export function Hero() {
             <p className="site-kicker">Built around your business</p>
             <h1 id="home-title"><TextReveal text="Custom software." className="visual-hero-line" /><TextReveal text="Practical AI." className="visual-hero-line" delay={.1} /><TextReveal text="A clearer way to work." className="visual-hero-line visual-hero-line--serif" delay={.2} /></h1>
             <p className="visual-hero-intro">I’m Anas Tanveer. I build business websites, ecommerce stores and software that connect your tools, reduce manual work and help your team serve customers.</p>
-            <div className="visual-hero-actions"><Link href="/contact/" className="site-button">Discuss a Project <ArrowUpRight size={18} /></Link><Link href="#selected-work" className="site-text-link">Explore My Work <ArrowDown size={17} /></Link></div>
+            <div className="visual-hero-actions"><Link href="/contact/#project-enquiry" className="site-button">Discuss a Project <ArrowUpRight size={18} /></Link><Link href="#selected-work" className="site-text-link">Explore My Work <ArrowDown size={17} /></Link></div>
             <p className="visual-hero-note">Share your problem, existing website or project brief. We’ll discuss scope before work starts.</p>
           </div>
           <figure className="hero-product-scene hero-art-scene" aria-label="Connected by design, custom concept artwork">
